@@ -1,0 +1,5 @@
+class EventSong < ApplicationRecord
+  belongs_to :event
+  belongs_to :song
+  belongs_to :user
+end
