@@ -3,4 +3,6 @@ class Comment < ApplicationRecord
   belongs_to :event
 
   has_one :comment_moderation
+
+  validates :content, presence: true
 end

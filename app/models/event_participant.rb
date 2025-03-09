@@ -4,5 +4,7 @@ class EventParticipant < ApplicationRecord
 
   has_many :event_songs
 
-  enum :role, [ :organizer, :performer, :moderator, :uest ]
+  enum :role, organizer: 0, performer: 1, moderator: 2, guest: 3
+
+  validates :role, presence: true, inclusion: { in: roles.keys }
 end

@@ -17,8 +17,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   create_table "comment_moderations", force: :cascade do |t|
     t.bigint "comment_id", null: false
     t.bigint "moderator_id", null: false
-    t.integer "action"
-    t.text "reason"
+    t.integer "action", default: 1, null: false
+    t.text "reason", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["comment_id"], name: "index_comment_moderations_on_comment_id"
@@ -28,7 +28,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   create_table "comments", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "event_id", null: false
-    t.text "content"
+    t.text "content", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_comments_on_event_id"
@@ -37,9 +37,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
 
   create_table "event_participants", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.integer "role"
-    t.boolean "is_private"
-    t.boolean "is_commenting_disabled"
+    t.integer "role", default: 3, null: false
+    t.boolean "is_private", default: false
+    t.boolean "is_commenting_disabled", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
@@ -50,7 +50,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   create_table "event_songs", force: :cascade do |t|
     t.bigint "song_id", null: false
     t.bigint "event_participant_id", null: false
-    t.boolean "is_performed"
+    t.boolean "is_performed", default: false
     t.integer "order"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -61,17 +61,17 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "events", force: :cascade do |t|
-    t.string "title"
+    t.string "title", null: false
     t.text "description"
-    t.datetime "start_time"
-    t.datetime "end_time"
+    t.datetime "start_time", null: false
+    t.datetime "end_time", null: false
     t.bigint "location_id", null: false
-    t.integer "status"
+    t.integer "status", default: 0
     t.bigint "user_id", null: false
     t.bigint "current_song_id"
     t.bigint "current_performer_id"
-    t.integer "mode"
-    t.boolean "comments_enabled"
+    t.integer "mode", default: 1
+    t.boolean "comments_enabled", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["current_performer_id"], name: "index_events_on_current_performer_id"
@@ -90,12 +90,12 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "locations", force: :cascade do |t|
-    t.string "name"
-    t.text "address"
-    t.string "city"
-    t.string "country"
-    t.decimal "lat", precision: 9, scale: 6
-    t.decimal "lng", precision: 9, scale: 6
+    t.string "name", null: false
+    t.text "address", null: false
+    t.string "city", null: false
+    t.string "country", null: false
+    t.decimal "lat", precision: 9, scale: 6, null: false
+    t.decimal "lng", precision: 9, scale: 6, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -103,7 +103,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   create_table "ratings", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "song_id", null: false
-    t.integer "rating"
+    t.integer "rating", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["song_id"], name: "index_ratings_on_song_id"
@@ -111,11 +111,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "songs", force: :cascade do |t|
-    t.string "title"
-    t.string "artist"
+    t.string "title", null: false
+    t.string "artist", null: false
     t.text "lyrics"
     t.text "chords"
-    t.string "genre"
+    t.string "genre", null: false
     t.float "rating"
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
@@ -124,7 +124,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "name"
+    t.string "name", null: false
     t.string "bio"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
