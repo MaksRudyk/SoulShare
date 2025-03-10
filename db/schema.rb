@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_10_193004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -44,6 +44,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
     t.index ["event_id"], name: "index_event_participants_on_event_id"
+    t.index ["user_id", "event_id"], name: "index_event_participants_on_user_id_and_event_id", unique: true
     t.index ["user_id"], name: "index_event_participants_on_user_id"
   end
 
@@ -51,7 +52,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.bigint "song_id", null: false
     t.bigint "event_participant_id", null: false
     t.boolean "is_performed", default: false
-    t.integer "order"
+    t.integer "order", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
@@ -86,6 +87,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["song_id"], name: "index_favorites_on_song_id"
+    t.index ["user_id", "song_id"], name: "index_favorites_on_user_id_and_song_id", unique: true
     t.index ["user_id"], name: "index_favorites_on_user_id"
   end
 
@@ -107,6 +109,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["song_id"], name: "index_ratings_on_song_id"
+    t.index ["user_id", "song_id"], name: "index_ratings_on_user_id_and_song_id", unique: true
     t.index ["user_id"], name: "index_ratings_on_user_id"
   end
 
@@ -117,7 +120,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.text "chords"
     t.string "genre", null: false
     t.float "rating"
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_songs_on_user_id"

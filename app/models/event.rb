@@ -13,4 +13,8 @@ class Event < ApplicationRecord
   validates :title, presence: true, length: { in: 2..255 }
   validates :status, presence: true, inclusion: { in: statuses.keys }
   validates :mode, presence: true, inclusion: { in: modes.keys }
+  validates :start_time, presence: true
+  validates :end_time, presence: true
+  validates :location, presence: true
+  validates :user, presence: true
 end

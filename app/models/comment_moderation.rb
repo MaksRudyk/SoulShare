@@ -5,4 +5,6 @@ class CommentModeration < ApplicationRecord
 
   validates :reason, presence: true
   validates :action, presence: true, inclusion: { in: actions.keys }
+  validates :comment, presence: true
+  validates :moderator, presence: true
 end

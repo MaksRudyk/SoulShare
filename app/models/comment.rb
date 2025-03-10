@@ -5,4 +5,6 @@ class Comment < ApplicationRecord
   has_one :comment_moderation
 
   validates :content, presence: true
+  validates :user, presence: true
+  validates :event, presence: true
 end
