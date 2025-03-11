@@ -2,7 +2,7 @@ class Song < ApplicationRecord
   belongs_to :user
 
   has_many :event_songs, dependent: :nullify
-  has_many :favorites, dependent: :nullify
+  has_many :favorites, dependent: :destroy
   has_many :ratings, dependent: :destroy
 
   validates :title, presence: true, length: { in: 2..255 }
