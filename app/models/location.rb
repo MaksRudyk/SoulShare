@@ -1,5 +1,5 @@
 class Location < ApplicationRecord
-  has_many :events
+  has_many :events, dependent: :nullify
 
   validates :name, presence: true, length: { in: 2..255 }
   validates :address, presence: true, length: { in: 2..255 }

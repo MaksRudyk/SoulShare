@@ -1,10 +1,11 @@
 class CreateEventParticipants < ActiveRecord::Migration[7.2]
   def change
+    create_enum :event_participant_role, [ "organizer", "performer", "moderator", "guest" ]
+
     create_table :event_participants do |t|
-      # t.references :event, null: false, foreign_key: true
       t.references :user, null: false, foreign_key: true
-      t.integer :role, null: false, default: 3
-      t.boolean :is_private, default: false
+      t.enum :role, enum_type: "event_participant_role", default: "guest", null: false
+      t.boolean :is_private, null: false, default: false
       t.boolean :is_commenting_disabled, default: false
 
       t.timestamps

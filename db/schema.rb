@@ -10,14 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_03_10_193004) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  # Custom types defined in this database.
+  # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "comment_moderation_action", ["remove", "block", "unblock"]
+  create_enum "event_mode", ["automatic", "controlled"]
+  create_enum "event_participant_role", ["organizer", "performer", "moderator", "guest"]
+  create_enum "event_status", ["planned", "ongoing", "completed", "canceled"]
 
   create_table "comment_moderations", force: :cascade do |t|
     t.bigint "comment_id", null: false
     t.bigint "moderator_id", null: false
-    t.integer "action", default: 1, null: false
+    t.enum "action", default: "block", null: false, enum_type: "comment_moderation_action"
     t.text "reason", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -37,8 +44,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_10_193004) do
 
   create_table "event_participants", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.integer "role", default: 3, null: false
-    t.boolean "is_private", default: false
+    t.enum "role", default: "guest", null: false, enum_type: "event_participant_role"
+    t.boolean "is_private", default: false, null: false
     t.boolean "is_commenting_disabled", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -64,14 +71,14 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_10_193004) do
   create_table "events", force: :cascade do |t|
     t.string "title", null: false
     t.text "description"
-    t.datetime "start_time", null: false
-    t.datetime "end_time", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
     t.bigint "location_id", null: false
-    t.integer "status", default: 0
+    t.enum "status", default: "planned", null: false, enum_type: "event_status"
     t.bigint "user_id", null: false
     t.bigint "current_song_id"
     t.bigint "current_performer_id"
-    t.integer "mode", default: 1
+    t.enum "mode", default: "automatic", null: false, enum_type: "event_mode"
     t.boolean "comments_enabled", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

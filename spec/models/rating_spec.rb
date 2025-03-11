@@ -9,18 +9,22 @@ RSpec.describe Rating, type: :model do
       rating = Rating.new(rating: 3, song: song, user: user)
       expect(rating).to be_valid
     end
+
     it 'is not valid without a rating' do
       rating = Rating.new(song: song, user: user)
       expect(rating).to be_invalid
     end
+
     it 'is not valid without a song' do
       rating = Rating.new(rating: 3, user: user)
       expect(rating).to be_invalid
     end
+
     it 'is not valid without a user' do
       rating = Rating.new(rating: 3, song: song)
       expect(rating).to be_invalid
     end
+
     it 'is not valid with a duplicate song and user' do
       Rating.create(rating: 3, song: song, user: user)
       rating = Rating.new(rating: 3, song: song, user: user)

@@ -9,14 +9,17 @@ RSpec.describe Favorite, type: :model do
       favorite = Favorite.new(song: song, user: user)
       expect(favorite).to be_valid
     end
+
     it 'is not valid without a song' do
       favorite = Favorite.new(user: user)
       expect(favorite).to be_invalid
     end
+
     it 'is not valid without a user' do
       favorite = Favorite.new(song: song)
       expect(favorite).to be_invalid
     end
+
     it 'is not valid with a duplicate song and user' do
       Favorite.create(song: song, user: user)
       favorite = Favorite.new(song: song, user: user)

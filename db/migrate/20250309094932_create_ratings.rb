@@ -7,5 +7,7 @@ class CreateRatings < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
+
+    add_index :ratings, [ :user_id, :song_id ], unique: true
   end
 end

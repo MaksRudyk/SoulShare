@@ -9,18 +9,22 @@ RSpec.describe Song, type: :model do
       song = Song.new(title: 'Test Title', artist: 'Test Artist', genre: 'Test Genre', rating: 3, user: user)
       expect(song).to be_valid
     end
+
     it 'is not valid without a title' do
       song = Song.new(artist: 'Test Artist', genre: 'Test Genre', rating: 3)
       expect(song).to be_invalid
     end
+
     it 'is not valid without an artist' do
       song = Song.new(title: 'Test Title', genre: 'Test Genre')
       expect(song).to be_invalid
     end
+
     it 'is not valid without a genre' do
       song = Song.new(title: 'Test Title', artist: 'Test Artist')
       expect(song).to be_invalid
     end
+
     it 'rating needs to be between 0 and 5' do
       song = Song.new(title: 'Test Title', artist: 'Test Artist', genre: 'Test Genre', rating: 6, user: user)
       expect(song).to be_invalid

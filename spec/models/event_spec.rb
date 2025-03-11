@@ -9,27 +9,32 @@ RSpec.describe Event, type: :model do
 
   context 'validations' do
     it 'is valid with valid attributes' do
-      event = Event.new(title: 'Test title', description: 'Test description', start_time: DateTime.now, end_time: DateTime.now, user: user, location: location, status: :completed, mode: :automatic)
+      event = Event.new(title: 'Test title', description: 'Test description', starts_at: DateTime.now, ends_at: DateTime.now, user: user, location: location, status: :completed, mode: :automatic)
       expect(event).to be_valid
     end
+
     it 'is not valid without a title' do
-      event = Event.new(description: 'Test description', start_time: DateTime.now, end_time: DateTime.now, user: user, location: location)
+      event = Event.new(description: 'Test description', starts_at: DateTime.now, ends_at: DateTime.now, user: user, location: location)
       expect(event).to be_invalid
     end
-    it 'is not valid without a start_time' do
-      event = Event.new(title: 'Test title', description: 'Test description', end_time: DateTime.now, user: user, location: location)
+
+    it 'is not valid without a starts_at' do
+      event = Event.new(title: 'Test title', description: 'Test description', ends_at: DateTime.now, user: user, location: location)
       expect(event).to be_invalid
     end
-    it 'is not valid without an end_time' do
-      event = Event.new(title: 'Test title', description: 'Test description', start_time: DateTime.now, user: user, location: location)
+
+    it 'is not valid without an ends_at' do
+      event = Event.new(title: 'Test title', description: 'Test description', starts_at: DateTime.now, user: user, location: location)
       expect(event).to be_invalid
     end
+
     it 'is not valid without a user' do
-      event = Event.new(title: 'Test title', description: 'Test description', start_time: DateTime.now, end_time: DateTime.now, location: location)
+      event = Event.new(title: 'Test title', description: 'Test description', starts_at: DateTime.now, ends_at: DateTime.now, location: location)
       expect(event).to be_invalid
     end
+
     it 'is not valid without a location' do
-      event = Event.new(title: 'Test title', description: 'Test description', start_time: DateTime.now, end_time: DateTime.now, user: user)
+      event = Event.new(title: 'Test title', description: 'Test description', starts_at: DateTime.now, ends_at: DateTime.now, user: user)
       expect(event).to be_invalid
     end
   end
