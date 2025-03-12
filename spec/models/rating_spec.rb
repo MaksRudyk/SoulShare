@@ -1,34 +1,29 @@
 require 'rails_helper'
 
 RSpec.describe Rating, type: :model do
-  let(:user) { User.new(name: 'Test Name', bio: 'Test Bio') }
-  let(:song) { Song.new(title: 'Test Title', author: 'Test author', genre: 'Test Genre', rating: 3, user: user) }
+  let(:user) { create(:user) }
+  let(:song) { create(:song) }
 
   context 'validations' do
     it 'is valid with valid attributes' do
-      rating = Rating.new(rating: 3, song: song, user: user)
-      expect(rating).to be_valid
+      expect(build(:rating)).to be_valid
     end
 
     it 'is not valid without a rating' do
-      rating = Rating.new(song: song, user: user)
-      expect(rating).to be_invalid
+      expect(build(:rating, rating: nil)).to be_invalid
     end
 
     it 'is not valid without a song' do
-      rating = Rating.new(rating: 3, user: user)
-      expect(rating).to be_invalid
+      expect(build(:rating, song: nil)).to be_invalid
     end
 
     it 'is not valid without a user' do
-      rating = Rating.new(rating: 3, song: song)
-      expect(rating).to be_invalid
+      expect(build(:rating, user: nil)).to be_invalid
     end
 
     it 'is not valid with a duplicate song and user' do
-      Rating.create(rating: 3, song: song, user: user)
-      rating = Rating.new(rating: 3, song: song, user: user)
-      expect(rating).to be_invalid
+      create(:rating, song: song, user: user)
+      expect(build(:rating, song: song, user: user)).to be_invalid
     end
   end
 end

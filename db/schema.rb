@@ -26,6 +26,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.bigint "moderator_id", null: false
     t.enum "action", default: "block", null: false, enum_type: "comment_moderation_action"
     t.text "reason", null: false
+    t.text "comment_text", null: false
+    t.string "user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["comment_id"], name: "index_comment_moderations_on_comment_id"
@@ -59,10 +61,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
 
   create_table "event_songs", force: :cascade do |t|
     t.bigint "song_id"
-    t.bigint "event_participant_id", null: false
+    t.bigint "event_participant_id"
     t.boolean "is_performed", default: false
     t.integer "order", null: false
     t.string "song_name", null: false
+    t.string "event_participant_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
@@ -113,7 +116,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "ratings", force: :cascade do |t|
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.bigint "song_id", null: false
     t.integer "rating", null: false
     t.datetime "created_at", null: false
@@ -131,6 +134,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.string "genre", null: false
     t.float "rating"
     t.bigint "user_id"
+    t.string "user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_songs_on_user_id"

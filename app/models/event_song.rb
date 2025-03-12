@@ -5,4 +5,5 @@ class EventSong < ApplicationRecord
 
   validates :order, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :song_name, presence: true
+  validates :event_participant_name, presence: true
 end

@@ -10,4 +10,5 @@ class EventParticipant < ApplicationRecord
   validates :role, presence: true, inclusion: { in: roles.keys }
   validates :event, uniqueness: { scope: :user }
   validates :user_name, presence: true
+  validates :event_name, presence: true
 end
