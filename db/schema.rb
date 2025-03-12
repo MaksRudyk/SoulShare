@@ -79,7 +79,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.text "description"
     t.datetime "starts_at", null: false
     t.datetime "ends_at", null: false
-    t.bigint "location_id", null: false
+    t.bigint "location_id"
     t.enum "status", default: "planned", null: false, enum_type: "event_status"
     t.bigint "user_id", null: false
     t.bigint "current_song_id"

@@ -21,7 +21,7 @@ RSpec.describe Song, type: :model do
     end
 
     it 'rating needs to be between 0 and 5' do
-      expect(sbuild(:song, rating: 6, user: user)ong).to be_invalid
+      expect(build(:song, rating: 6, user: user)).to be_invalid
     end
   end
 end
