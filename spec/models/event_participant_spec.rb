@@ -7,7 +7,7 @@ RSpec.describe EventParticipant, type: :model do
 
   context 'validations' do
     it 'is valid with valid attributes' do
-      event_participant = EventParticipant.new(event: event, user: user)
+      event_participant = EventParticipant.new(event: event, user: user, user_name: user.name)
       expect(event_participant).to be_valid
     end
 

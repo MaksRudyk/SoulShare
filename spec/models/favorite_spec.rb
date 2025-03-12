@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Favorite, type: :model do
   let(:user) { User.new(name: 'Test Name', bio: 'Test Bio') }
-  let(:song) { Song.new(title: 'Test Title', artist: 'Test Artist', genre: 'Test Genre', rating: 3, user: user) }
+  let(:song) { Song.new(title: 'Test Title', author: 'Test author', genre: 'Test Genre', rating: 3, user: user) }
 
   context 'validations' do
     it 'is valid with valid attributes' do

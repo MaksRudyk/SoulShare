@@ -6,7 +6,7 @@ class Event < ApplicationRecord
 
   has_many :event_songs, dependent: :destroy
   has_many :songs, through: :event_songs
-  has_many :event_participants, dependent: :destroy
+  has_many :event_participants, dependent: :nullify
   has_many :users, through: :event_participants
 
   enum :status, planned: "planned", ongoing: "ongoing", completed: "completed", canceled: "canceled"

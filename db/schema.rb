@@ -43,23 +43,26 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "event_participants", force: :cascade do |t|
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.enum "role", default: "guest", null: false, enum_type: "event_participant_role"
     t.boolean "is_private", default: false, null: false
     t.boolean "is_commenting_disabled", default: false
+    t.string "user_name", null: false
+    t.string "event_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "event_id", null: false
+    t.bigint "event_id"
     t.index ["event_id"], name: "index_event_participants_on_event_id"
     t.index ["user_id", "event_id"], name: "index_event_participants_on_user_id_and_event_id", unique: true
     t.index ["user_id"], name: "index_event_participants_on_user_id"
   end
 
   create_table "event_songs", force: :cascade do |t|
-    t.bigint "song_id", null: false
+    t.bigint "song_id"
     t.bigint "event_participant_id", null: false
     t.boolean "is_performed", default: false
     t.integer "order", null: false
+    t.string "song_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
@@ -122,7 +125,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
 
   create_table "songs", force: :cascade do |t|
     t.string "title", null: false
-    t.string "artist", null: false
+    t.string "author", null: false
     t.text "lyrics"
     t.text "chords"
     t.string "genre", null: false
