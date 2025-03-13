@@ -3,7 +3,6 @@ require 'rails_helper'
 RSpec.describe EventSong, type: :model do
   let(:user) { create(:user) }
   let(:song) { create(:song, user: user) }
-  let(:location) { create(:location) }
   let(:event) { create(:event) }
   let(:event_participant) { create(:event_participant) }
 

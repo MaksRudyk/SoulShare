@@ -2,7 +2,6 @@ require 'rails_helper'
 
 RSpec.describe EventParticipant, type: :model do
   let(:user) { create(:user) }
-  let(:location) { create(:location) }
   let(:event) { create(:event) }
 
   context 'validations' do

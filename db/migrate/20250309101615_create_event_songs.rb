@@ -6,7 +6,6 @@ class CreateEventSongs < ActiveRecord::Migration[7.2]
       t.boolean :is_performed, default: false
       t.integer :order, null: false
       t.string :song_name, null: false
-      t.string :event_participant_name, null: false
 
       t.timestamps
     end

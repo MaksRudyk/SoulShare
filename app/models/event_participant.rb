@@ -4,6 +4,8 @@ class EventParticipant < ApplicationRecord
 
   has_many :songs, through: :event_songs
   has_many :event_songs, dependent: :nullify
+  has_many :comments, dependent: :nullify
+  has_many :comment_moderations, dependent: :nullify
 
   enum :role, organizer: "organizer", performer: "performer", moderator: "moderator", guest: "guest"
 

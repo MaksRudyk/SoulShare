@@ -8,7 +8,7 @@ class CreateCommentModerations < ActiveRecord::Migration[7.2]
       t.enum :action, enum_type: "comment_moderation_action", default: "block", null: false
       t.text :reason, null: false
       t.text :comment_text, null: false
-      t.string :user_name, null: false
+      t.string :comment_user_name, null: false
 
       t.timestamps
     end
