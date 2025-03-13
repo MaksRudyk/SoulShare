@@ -39,3 +39,4 @@
 
 # Ignore coverage reports.
 /coverage/
+.vscode
