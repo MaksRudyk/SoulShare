@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe Comment, type: :model do
-  let(:user) { create(:user) }
-  let(:event) { create(:event) }
+  let(:event_participant) { create(:event_participant) }
+  let(:event) { build(:event) }
 
   context 'validations' do
     it 'is valid with valid attributes' do
@@ -11,10 +11,6 @@ RSpec.describe Comment, type: :model do
 
     it 'is not valid without content' do
       expect(build(:comment, content: nil)).to be_invalid
-    end
-
-    it 'is not valid without a user' do
-      expect(build(:comment, user: nil)).to be_invalid
     end
 
     it 'is not valid without an event' do

@@ -1,5 +1,5 @@
 class Event < ApplicationRecord
-  belongs_to :location
+  belongs_to :location, optional: true
   belongs_to :user
   belongs_to :current_song, class_name: "EventSong", optional: true
   belongs_to :current_performer, class_name: "EventParticipant", optional: true

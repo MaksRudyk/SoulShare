@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_14_134702) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -35,14 +35,14 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "comments", force: :cascade do |t|
-    t.bigint "user_id"
+    t.bigint "event_participant_id"
     t.bigint "event_id", null: false
     t.text "content", null: false
     t.string "user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_comments_on_event_id"
-    t.index ["user_id"], name: "index_comments_on_user_id"
+    t.index ["event_participant_id"], name: "index_comments_on_event_participant_id"
   end
 
   create_table "event_participants", force: :cascade do |t|
@@ -132,7 +132,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.text "lyrics"
     t.text "chords"
     t.string "genre", null: false
-    t.float "rating"
+    t.float "rating", default: 0.0, null: false
     t.bigint "user_id"
     t.string "user_name", null: false
     t.datetime "created_at", null: false
@@ -145,12 +145,19 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.string "bio"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "comment_moderations", "comments"
   add_foreign_key "comment_moderations", "event_participants", column: "moderator_id"
+  add_foreign_key "comments", "event_participants"
   add_foreign_key "comments", "events"
-  add_foreign_key "comments", "users"
   add_foreign_key "event_participants", "events"
   add_foreign_key "event_participants", "users"
   add_foreign_key "event_songs", "event_participants"

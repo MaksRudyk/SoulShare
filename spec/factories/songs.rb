@@ -4,7 +4,7 @@ FactoryBot.define do
     author { 'Test Author' }
     genre { 'Test Genre' }
     rating { 3 }
-    association :user
+    user
 
     after(:build) do |song|
       song.update(user_name: song.user.name)
