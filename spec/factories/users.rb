@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :user do
     # Devise
-    name { "Test name" }
-    sequence(:email) { |n| "user#{n}@example.com" }
+    name { Faker::Name.name }
+    email { Faker::Internet.email }
     password { "password" }
     password_confirmation { "password" }
     bio { "Test bio" }
