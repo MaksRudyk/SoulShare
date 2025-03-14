@@ -6,7 +6,7 @@ class CreateSongs < ActiveRecord::Migration[7.2]
       t.text :lyrics
       t.text :chords
       t.string :genre, null: false
-      t.float :rating, default: 0.0, null: false
+      t.float :rating
       t.references :user, foreign_key: true
       t.string :user_name, null: false
 
