@@ -7,35 +7,35 @@ RSpec.describe Location, type: :model do
     end
 
     it 'is not valid without a name' do
-      expect(build(:location, name: nil)).to be_invalid
+      expect(build(:location, :without_name)).to be_invalid
     end
 
     it 'is not valid without an address' do
-      expect(build(:location, address: nil)).to be_invalid
+      expect(build(:location, :without_address)).to be_invalid
     end
 
     it 'is not valid without a city' do
-      expect(build(:location, city: nil)).to be_invalid
+      expect(build(:location, :without_city)).to be_invalid
     end
 
     it 'is not valid without a country' do
-      expect(build(:location, country: nil)).to be_invalid
+      expect(build(:location, :without_country)).to be_invalid
     end
 
     it 'is not valid without a lat' do
-      expect(build(:location, lat: nil)).to be_invalid
+      expect(build(:location, :without_lat)).to be_invalid
     end
 
     it 'is not valid without a lng' do
-      expect(build(:location, lng: nil)).to be_invalid
+      expect(build(:location, :without_lng)).to be_invalid
     end
 
     it 'is not valid with a non-numeric lat' do
-      expect(build(:location, lat: 'Test Lat')).to be_invalid
+      expect(build(:location, lat: Faker::Lorem.character)).to be_invalid
     end
 
     it 'is not valid with a non-numeric lng' do
-      expect(build(:location, lng: 'Test Lng')).to be_invalid
+      expect(build(:location, lng: Faker::Lorem.character)).to be_invalid
     end
   end
 end

@@ -1,7 +1,15 @@
 FactoryBot.define do
   factory :user do
     # Devise
-    name { "Test name" }
-    bio { "Test bio" }
+    name { Faker::Name.name }
+    bio { Faker::Lorem.paragraph }
+
+    trait :without_name do
+      name { nil }
+    end
+
+    trait :without_bio do
+      bio { nil }
+    end
   end
 end

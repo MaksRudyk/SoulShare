@@ -1,7 +1,15 @@
 FactoryBot.define do
   factory :event_participant do
-    association :event
-    association :user
+    event
+    user
+
+    trait :without_event do
+      event { nil }
+    end
+
+    trait :without_user do
+      user { nil }
+    end
 
     after(:build) do |event_participant|
       event_participant.update(
