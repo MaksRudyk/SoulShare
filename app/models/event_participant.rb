@@ -13,4 +13,6 @@ class EventParticipant < ApplicationRecord
   validates :event, uniqueness: { scope: :user }
   validates :user_name, presence: true
   validates :event_name, presence: true
+  validates :is_private, inclusion: { in: [ true, false ] }
+  validates :is_commenting_disabled, inclusion: { in: [ true, false ] }
 end

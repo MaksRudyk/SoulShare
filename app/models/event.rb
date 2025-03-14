@@ -18,4 +18,5 @@ class Event < ApplicationRecord
   validates :mode, presence: true, inclusion: { in: modes.keys }
   validates :starts_at, presence: true
   validates :ends_at, presence: true
+  validates :comments_enabled, inclusion: { in: [ true, false ] }
 end
