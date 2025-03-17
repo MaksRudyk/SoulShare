@@ -10,10 +10,6 @@ RSpec.describe Comment, type: :model do
       expect(build(:comment, :without_content)).to be_invalid
     end
 
-    it 'is not valid without a user' do
-      expect(build(:comment, :without_user)).to be_invalid
-    end
-
     it 'is not valid without an event' do
       expect(build(:comment, :without_event)).to be_invalid
     end

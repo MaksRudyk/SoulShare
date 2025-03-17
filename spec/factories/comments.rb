@@ -2,14 +2,10 @@ FactoryBot.define do
   factory :comment do
     content { Faker::Lorem.paragraph }
     event
-    user
+    event_participant
 
     trait :without_content do
       content { nil }
-    end
-
-    trait :without_user do
-      user { nil }
     end
 
     trait :without_event do
@@ -17,7 +13,7 @@ FactoryBot.define do
     end
 
     after(:build) do |comment|
-      comment.update(user_name: comment.user.name) unless comment.user.nil?
+      comment.update(user_name: comment.event_participant.user.name) unless comment.event_participant.user.nil?
     end
   end
 end

@@ -31,11 +31,11 @@ RSpec.describe Location, type: :model do
     end
 
     it 'is not valid with a non-numeric lat' do
-      expect(build(:location, lat: Faker::Lorem.character)).to be_invalid
+      expect(build(:location, lat: Faker::Lorem.paragraph)).to be_invalid
     end
 
     it 'is not valid with a non-numeric lng' do
-      expect(build(:location, lng: Faker::Lorem.character)).to be_invalid
+      expect(build(:location, lng: Faker::Lorem.paragraph)).to be_invalid
     end
   end
 end
