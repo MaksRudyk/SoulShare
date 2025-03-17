@@ -1,6 +1,5 @@
 FactoryBot.define do
   factory :user do
-    # Devise
     name { Faker::Name.name }
     bio { Faker::Lorem.paragraph }
 
