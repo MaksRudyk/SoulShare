@@ -17,7 +17,5 @@ RSpec.describe EventSong, type: :model do
     it 'is not valid without an order' do
       expect(build(:event_song, :without_order)).to be_invalid
     end
-
-
   end
 end

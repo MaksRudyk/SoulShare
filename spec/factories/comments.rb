@@ -11,6 +11,5 @@ FactoryBot.define do
     trait :without_event do
       event { nil }
     end
-
   end
 end

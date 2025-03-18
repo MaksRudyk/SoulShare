@@ -15,6 +15,5 @@ FactoryBot.define do
     trait :without_reason do
       reason { nil }
     end
-
   end
 end

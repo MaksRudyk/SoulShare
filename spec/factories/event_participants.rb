@@ -10,6 +10,5 @@ FactoryBot.define do
     trait :without_user do
       user { nil }
     end
-
   end
 end

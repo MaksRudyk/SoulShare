@@ -13,7 +13,6 @@ RSpec.describe Rating, type: :model do
     it 'is not valid without a song' do
       expect(build(:rating, :without_song)).to be_invalid
     end
-
   end
 
   context 'duplications' do

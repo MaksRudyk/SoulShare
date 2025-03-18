@@ -17,6 +17,5 @@ FactoryBot.define do
     trait :without_genre do
       genre { nil }
     end
-
   end
 end

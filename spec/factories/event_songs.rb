@@ -16,6 +16,5 @@ FactoryBot.define do
     trait :without_order do
       order { nil }
     end
-
   end
 end
