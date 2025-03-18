@@ -18,10 +18,10 @@ RSpec.describe EventParticipant, type: :model do
   context 'duplications' do
     let(:user) { create(:user) }
     let(:event) { create(:event) }
-    before { create(:event_participant, user: user, event: event, user_name: user.name, event_name: event.title) }
+    before { create(:event_participant, user: user, event: event) }
 
     it 'is not valid with a duplicate user' do
-      expect(build(:event_participant, user: user, event: event, user_name: user.name, event_name: event.title)).to be_invalid
+      expect(build(:event_participant, user: user, event: event)).to be_invalid
     end
   end
 end

@@ -8,10 +8,6 @@ FactoryBot.define do
       song { nil }
     end
 
-    trait :without_user do
-      user { nil }
-    end
-
     trait :without_rating do
       rating { nil }
     end

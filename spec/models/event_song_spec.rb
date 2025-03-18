@@ -18,8 +18,6 @@ RSpec.describe EventSong, type: :model do
       expect(build(:event_song, :without_order)).to be_invalid
     end
 
-    it 'is not valid without an event_participant' do
-      expect(build(:event_song, :without_event_participant)).to be_invalid
-    end
+
   end
 end

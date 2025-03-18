@@ -17,9 +17,5 @@ FactoryBot.define do
       order { nil }
     end
 
-    trait :without_event_participant do
-      event_participant { nil }
-    end
-
   end
 end

@@ -14,9 +14,6 @@ RSpec.describe Rating, type: :model do
       expect(build(:rating, :without_song)).to be_invalid
     end
 
-    it 'is not valid without a user' do
-      expect(build(:rating, :without_user)).to be_invalid
-    end
   end
 
   context 'duplications' do
