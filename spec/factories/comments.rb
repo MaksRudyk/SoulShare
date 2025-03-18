@@ -4,8 +4,5 @@ FactoryBot.define do
     event
     user
 
-    after(:build) do |comment|
-      comment.update(user_name: comment.user.name) unless comment.user.nil?
-    end
   end
 end

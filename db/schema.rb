@@ -26,8 +26,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.bigint "moderator_id", null: false
     t.enum "action", default: "block", null: false, enum_type: "comment_moderation_action"
     t.text "reason", null: false
-    t.text "comment_text", null: false
-    t.string "comment_user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["comment_id"], name: "index_comment_moderations_on_comment_id"
@@ -35,10 +33,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "comments", force: :cascade do |t|
-    t.bigint "user_id"
+    t.bigint "user_id", null: false
     t.bigint "event_id", null: false
     t.text "content", null: false
-    t.string "user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_comments_on_event_id"
@@ -46,12 +43,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "event_participants", force: :cascade do |t|
-    t.bigint "user_id"
+    t.bigint "user_id", null: false
     t.enum "role", default: "guest", null: false, enum_type: "event_participant_role"
     t.boolean "is_private", default: false, null: false
     t.boolean "is_commenting_disabled", default: false
-    t.string "user_name", null: false
-    t.string "event_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id"
@@ -61,11 +56,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
   end
 
   create_table "event_songs", force: :cascade do |t|
-    t.bigint "song_id"
+    t.bigint "song_id", null: false
     t.bigint "event_participant_id"
     t.boolean "is_performed", default: false
     t.integer "order", null: false
-    t.string "song_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "event_id", null: false
@@ -134,7 +128,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_09_112622) do
     t.string "genre", null: false
     t.float "rating"
     t.bigint "user_id"
-    t.string "user_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_songs_on_user_id"

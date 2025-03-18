@@ -6,8 +6,5 @@ FactoryBot.define do
     rating { 3 }
     association :user
 
-    after(:build) do |song|
-      song.update(user_name: song.user.name)
-    end
   end
 end

@@ -1,6 +1,6 @@
 class EventParticipant < ApplicationRecord
-  belongs_to :event, optional: true
-  belongs_to :user, optional: true
+  belongs_to :event
+  belongs_to :user
 
   has_many :songs, through: :event_songs
   has_many :event_songs, dependent: :nullify
@@ -11,6 +11,4 @@ class EventParticipant < ApplicationRecord
 
   validates :role, presence: true, inclusion: { in: roles.keys }
   validates :event, uniqueness: { scope: :user }
-  validates :user_name, presence: true
-  validates :event_name, presence: true
 end
