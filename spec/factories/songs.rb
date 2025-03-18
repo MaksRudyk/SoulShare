@@ -1,10 +1,22 @@
 FactoryBot.define do
   factory :song do
-    title { 'Test Title' }
-    author { 'Test Author' }
-    genre { 'Test Genre' }
+    title { Faker::Music.album }
+    author { Faker::Music.band }
+    genre { Faker::Music.genre }
     rating { 3 }
-    association :user
+    user
+
+    trait :without_title do
+      title { nil }
+    end
+
+    trait :without_author do
+      author { nil }
+    end
+
+    trait :without_genre do
+      genre { nil }
+    end
 
   end
 end

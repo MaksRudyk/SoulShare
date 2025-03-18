@@ -3,7 +3,7 @@ class CreateEventSongs < ActiveRecord::Migration[7.2]
     create_table :event_songs do |t|
       t.references :song, null: false, foreign_key: true
       t.references :event_participant, foreign_key: true
-      t.boolean :is_performed, default: false
+      t.boolean :is_performed, null: false, default: false
       t.integer :order, null: false
 
       t.timestamps
