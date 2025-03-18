@@ -5,6 +5,4 @@ class CommentModeration < ApplicationRecord
 
   validates :reason, presence: true
   validates :action, presence: true, inclusion: { in: actions.keys }
-  validates :comment_text, presence: true
-  validates :comment_user_name, presence: true
 end
