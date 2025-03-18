@@ -3,13 +3,8 @@ FactoryBot.define do
     # Devise
     name { Faker::Name.name }
     email { Faker::Internet.email }
-    password { password_value }
-    password_confirmation { password_value }
+    password { Faker::Internet.password(min_length: 6) }
     bio { "Test bio" }
-
-    transient do
-      password_value { Faker::Internet.password(min_length: 6) }
-    end
 
     trait :without_name do
       name { nil }
@@ -17,6 +12,14 @@ FactoryBot.define do
 
     trait :without_bio do
       bio { nil }
+    end
+
+    trait :without_email do
+      email { nil }
+    end
+
+    trait :without_password do
+      password { nil }
     end
   end
 end
