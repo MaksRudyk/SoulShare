@@ -5,11 +5,20 @@
 
     <div class="sm:mx-auto sm:w-full sm:max-w-sm">
       <h2 class="mt-10 font-bold tracking-tight text-center text-2xl/9">Edit account</h2>
-
     </div>
 
     <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
       <form class="space-y-6">
+
+        <div>
+          <div class="flex justify-center">
+            <%= image_tag resource.user_avatar, class: "rounded-full size-25" %>
+          </div>
+
+          <div class="mt-1 w-full text-center">
+            <%= f.file_field :avatar, accept: 'image/jpeg,  image/png', class: "block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-accent" %>
+          </div>
+        </div>
 
         <div>
           <%= f.label :name, class: "block font-medium text-sm/6" %>
@@ -62,10 +71,11 @@
 
       </form>
 
-      <div class="mt-5 text-gray-500 text-sm/6 flex flex-row">Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "ms-1 hover:text-accent" %></div>
+      <div class="flex flex-row mt-5 text-gray-500 text-sm/6">Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "ms-1 hover:text-accent" %></div>
 
       <%= link_to "Back", :back, class: "hover:text-accent text-gray-500 text-sm/6" %>
 
     </div>
+
   </div>
 <% end %>

@@ -10,6 +10,32 @@ class User < ApplicationRecord
   has_many :event_participants, dependent: :nullify
   has_many :comments, through: :event_participants
   has_many :events, dependent: :nullify
+  has_one_attached :avatar
 
   validates :name, presence: true, length: { in: 2..100 }
+
+  after_commit :add_default_avatar, on: %i[create update]
+
+  def user_avatar
+    if avatar.attached?
+    avatar.variant(resize_to_fill: [ 250, nil ]).processed
+    else
+      "/default_avatar.jpg"
+    end
+  end
+
+  private
+
+  def add_default_avatar
+    unless avatar.attached?
+      avatar.attach(
+        io: File.open(
+        Rails.root.join(
+          "app", "assets", "images", "default_avatar.jpg"
+        )
+      ),
+      filename: "default_avatar.jpg",
+      content_type: "image/jpg")
+    end
+  end
 end
