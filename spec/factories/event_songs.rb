@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :event_song do
-    order { 1 }
+    order { Faker::Number.between(from: 1, to: 10) }
     event
     event_participant
     song
