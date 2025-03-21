@@ -4,17 +4,17 @@ import { enter, leave } from 'el-transition'
 
 export default class extends Controller {
   static targets = ["menu", "button", "closed", "opened"]
+  static classes = ["hidden"]
 
-  // call the enter and leave functions
   toggleMenu() {
-    if (this.menuTarget.classList.contains('hidden')) {
+    if (this.menuTarget.classList.contains(this.hiddenClass)) {
       enter(this.menuTarget)
-      this.closedTarget.classList.add('hidden')
-      this.openedTarget.classList.remove('hidden')
+      this.closedTarget.classList.add(this.hiddenClass)
+      this.openedTarget.classList.remove(this.hiddenClass)
     } else {
       leave(this.menuTarget)
-      this.openedTarget.classList.add('hidden')
-      this.closedTarget.classList.remove('hidden')
+      this.openedTarget.classList.add(this.hiddenClass)
+      this.closedTarget.classList.remove(this.hiddenClass)
     }
   }
 }

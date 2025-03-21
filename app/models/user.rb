@@ -14,7 +14,7 @@ class User < ApplicationRecord
 
   validates :name, presence: true, length: { in: 2..100 }
 
-  after_commit :add_default_avatar, on: %i[create update]
+  after_commit :add_default_avatar, on: [ :create, :update ]
 
   def user_avatar
     if avatar.attached?
@@ -27,15 +27,14 @@ class User < ApplicationRecord
   private
 
   def add_default_avatar
-    unless avatar.attached?
       avatar.attach(
         io: File.open(
-        Rails.root.join(
-          "app", "assets", "images", "default_avatar.jpg"
-        )
-      ),
-      filename: "default_avatar.jpg",
-      content_type: "image/jpg")
-    end
+          Rails.root.join(
+            "app", "assets", "images", "default_avatar.jpg"
+          )
+        ),
+        filename: "default_avatar.jpg",
+        content_type: "image/jpg"
+        ) unless avatar.attached?
   end
 end

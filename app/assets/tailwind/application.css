@@ -7,3 +7,23 @@
     --color-secondary: #e4a387;
     --color-accent: #e77d50;
   }
+
+.navbar-button{
+  @apply relative inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-primary focus:outline-hidden focus:ring-inset;
+}
+
+.avatar-button{
+  @apply relative flex text-sm rounded-full focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden;
+}
+
+.text-field{
+  @apply block w-full rounded-md bg-white px-3 py-1.5 text-base outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6;
+}
+
+.submit-button{
+  @apply flex w-full justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.file-field{
+  @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-accent;
+}

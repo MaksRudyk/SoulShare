@@ -12,14 +12,14 @@
         <div>
           <%= f.label :email, class: "block font-medium text-sm/6" %>
           <div class="mt-2">
-            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "block w-full rounded-md bg-white px-3 py-1.5 text-base outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "text-field" %>
           </div>
         </div>
 
         <div>
           <%= f.label :password, class: "block font-medium text-sm/6" %>
           <div class="mt-2">
-            <%= f.password_field :password, autocomplete: "current-password", class: "block w-full rounded-md bg-white px-3 py-1.5 text-base outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary sm:text-sm/6" %>
+            <%= f.password_field :password, autocomplete: "current-password", class: "text-field" %>
           </div>
         </div>
 
@@ -31,7 +31,7 @@
         <% end %>
 
         <div>
-          <%= f.submit "Sign in", class: "flex w-full justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" %>
+          <%= f.submit "Sign in", class: "submit-button" %>
         </div>
       </form>
 
