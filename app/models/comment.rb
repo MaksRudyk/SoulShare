@@ -2,7 +2,7 @@ class Comment < ApplicationRecord
   belongs_to :event_participant, optional: true
   belongs_to :event
 
-  has_one :comment_moderation, dependent: :nullify
+  has_one :comment_moderation, dependent: :destroy
 
   validates :content, presence: true
 end

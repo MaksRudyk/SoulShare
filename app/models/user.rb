@@ -9,7 +9,7 @@ class User < ApplicationRecord
   has_many :songs, dependent: :nullify
   has_many :event_participants, dependent: :nullify
   has_many :comments, through: :event_participants
-  has_many :events, dependent: :nullify
+  has_many :events, dependent: :restrict_with_error
   has_one_attached :avatar
 
   validates :name, presence: true, length: { in: 2..100 }

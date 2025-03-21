@@ -1,13 +1,21 @@
 FactoryBot.define do
   factory :song do
-    title { 'Test Title' }
-    author { 'Test Author' }
-    genre { 'Test Genre' }
-    rating { 3 }
+    title { Faker::Music.album }
+    author { Faker::Music.band }
+    genre { Faker::Music.genre }
+    rating { Faker::Number.between(from: 1, to: 5) }
     user
 
-    after(:build) do |song|
-      song.update(user_name: song.user.name)
+    trait :without_title do
+      title { nil }
+    end
+
+    trait :without_author do
+      author { nil }
+    end
+
+    trait :without_genre do
+      genre { nil }
     end
   end
 end
