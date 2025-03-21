@@ -61,13 +61,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
   end
 
   create_table "comments", force: :cascade do |t|
-    t.bigint "user_id"
+    t.bigint "event_participant_id"
     t.bigint "event_id", null: false
     t.text "content", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_comments_on_event_id"
-    t.index ["user_id"], name: "index_comments_on_user_id"
+    t.index ["event_participant_id"], name: "index_comments_on_event_participant_id"
   end
 
   create_table "event_participants", force: :cascade do |t|
@@ -154,7 +154,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
     t.text "lyrics"
     t.text "chords"
     t.string "genre", null: false
-    t.float "rating"
+    t.float "rating", default: 0.0, null: false
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -179,8 +179,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "comment_moderations", "comments"
   add_foreign_key "comment_moderations", "event_participants", column: "moderator_id"
+  add_foreign_key "comments", "event_participants"
   add_foreign_key "comments", "events"
-  add_foreign_key "comments", "users"
   add_foreign_key "event_participants", "events"
   add_foreign_key "event_participants", "users"
   add_foreign_key "event_songs", "event_participants"
