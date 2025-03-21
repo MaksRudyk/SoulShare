@@ -1,4 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @event %>
+
 <div>
-  <h1 class="font-bold text-4xl">Events#show</h1>
-  <p>Find me in app/views/events/show.html.erb</p>
+  <%= link_to "Edit this event", edit_event_path(@event) %> |
+  <%= link_to "Back to events", events_path %>
+
+  <%= button_to "Destroy this event", @event, method: :delete %>
 </div>
