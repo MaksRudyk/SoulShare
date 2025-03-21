@@ -20,19 +20,20 @@
     <%= form.text_area :description, class: "text-field" %>
   </div>
 
-  <div class="flex flex-row mt-3">
-    <div class="basis-1/2 me-3">
+  <div class="sm:flex sm:flex-row mt-3">
+    <div class="basis-1/2 sm:me-3">
       <%= form.label :starts_at, class: "block font-medium text-sm/6" %>
-      <%= form.time_field :starts_at, class: "text-field" %>
+      <%= form.datetime_field :starts_at, class: "text-field" %>
     </div>
 
-    <div class="basis-1/2 ms-3">
+    <div class="basis-1/2 sm:ms-3">
       <%= form.label :ends_at, class: "block font-medium text-sm/6" %>
-      <%= form.time_field :ends_at, class: "text-field" %>
+      <%= form.datetime_field :ends_at, class: "text-field" %>
     </div>
   </div>
 
   <div class="mt-10">
     <%= form.submit "Create", class: "submit-button" %>
   </div>
+  
 <% end %>
