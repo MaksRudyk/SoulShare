@@ -19,4 +19,23 @@ class Event < ApplicationRecord
   validates :starts_at, presence: true
   validates :ends_at, presence: true
   validates :comments_enabled, inclusion: { in: [ true, false ] }
+
+  validate :starts_at_must_be_before_ends_at
+  validate :times_must_be_in_future
+
+  def starts_at_must_be_before_ends_at
+    if starts_at.present? && ends_at.present? && starts_at >= ends_at
+      errors.add(:starts_at, "needs to be earlier than ending of event")
+    end
+  end
+
+  def times_must_be_in_future
+    if starts_at.present? && starts_at < Time.current
+      errors.add(:starts_at, "must be in the future")
+    end
+
+    if ends_at.present? && ends_at < Time.current
+      errors.add(:ends_at, "must be in the future")
+    end
+  end
 end

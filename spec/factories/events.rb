@@ -2,8 +2,8 @@ FactoryBot.define do
   factory :event do
     title { Faker::Lorem.paragraph }
     description { Faker::Lorem.paragraph(sentence_count: 4) }
-    starts_at { DateTime.now }
-    ends_at { DateTime.now }
+    starts_at { 1.day.from_now }
+    ends_at { 2.day.from_now }
     location
     user
 
