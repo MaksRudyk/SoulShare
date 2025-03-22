@@ -1,53 +1,77 @@
 require 'rails_helper'
 
 RSpec.describe "Events", type: :request do
+  let(:event) { create(:event) }
+  let(:user) { create(:user) }
+
+  before do
+    sign_in user
+  end
+
   describe "GET /index" do
     it "returns http success" do
-      get "/events/index"
-      expect(response).to have_http_status(:success)
+      get events_path
+      expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "returns http success" do
-      get "/events/new"
-      expect(response).to have_http_status(:success)
+      get new_event_path
+      expect(response).to be_successful
     end
   end
 
   describe "GET /show" do
     it "returns http success" do
-      get "/events/show"
-      expect(response).to have_http_status(:success)
+      get event_path(event)
+      expect(response).to be_successful
     end
   end
 
-  describe "GET /create" do
-    it "returns http success" do
-      get "/events/create"
-      expect(response).to have_http_status(:success)
+  describe "POST /create" do
+    context "when event is valid" do
+      it "creates an event and redirects" do
+        post events_path, params: { event: attributes_for(:event) }
+        expect(response).to be_redirect
+      end
+    end
+
+    context "when event is invalid" do
+      it "does not create an event and renders new with unprocessable_entity status" do
+        post events_path, params: { event: attributes_for(:event, :without_title) }
+        expect(response).to be_unprocessable
+      end
     end
   end
 
   describe "GET /edit" do
     it "returns http success" do
-      get "/events/edit"
-      expect(response).to have_http_status(:success)
+      get edit_event_path(event)
+      expect(response).to be_successful
     end
   end
 
-  describe "GET /update" do
-    it "returns http success" do
-      get "/events/update"
-      expect(response).to have_http_status(:success)
+  describe "PATCH /update" do
+    context "when event is valid" do
+      it "updates an event and redirects" do
+        patch event_path(event), params: { event: attributes_for(:event) }
+        expect(response).to be_redirect
+      end
+    end
+
+    context "when event is invalid" do
+      it "does not update an event and renders new with unprocessable_entity status" do
+        patch event_path(event), params: { event: attributes_for(:event, :without_title) }
+        expect(response).to be_unprocessable
+      end
     end
   end
 
-  describe "GET /destroy" do
-    it "returns http success" do
-      get "/events/destroy"
-      expect(response).to have_http_status(:success)
+  describe "DELETE /destroy" do
+    it "deletes an event and redirects" do
+      delete event_path(event)
+      expect(response).to be_redirect
     end
   end
-
 end
