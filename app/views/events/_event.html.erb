@@ -1,18 +1,18 @@
 <div id="<%= dom_id event %>" class="h-full">
   <div class="relative max-lg:row-start-1 h-full">
-    <div class="absolute inset-px rounded-md bg-white"></div>
-    <div class="relative flex h-full flex-col overflow-hidden rounded-md ">
+    <div class="absolute inset-px rounded-md bg-secondary"></div>
+    <div class="relative flex h-full flex-col overflow-hidden rounded-md hover:bg-background transition-colors">
       <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
-        <p class="mt-2 text-lg font-medium tracking-tight text-gray-950 max-lg:text-center"><%= event.title %></p>
+        <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
 
         <% if event.description.present? %>
-          <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= event.description %></p>
+          <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= truncate(event.description, length: 75) %></p>
         <% else %>
           <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
         <% end %>
-        <div class="mt-auto pt-4">
-          <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= event.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
-          <p class="max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= event.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
+        <div class="mt-auto pt-4 text-gray-600">
+          <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= event.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
+          <p class="max-w-lg text-sm/6 max-lg:text-center"><%= event.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
         </div>
       </div>
     </div>

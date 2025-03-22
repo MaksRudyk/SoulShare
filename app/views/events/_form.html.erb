@@ -1,4 +1,5 @@
 <%= form_with(model: event) do |form| %>
+  <h1 class="text-4xl font-bold text-center">Create event</h1>
   <% if event.errors.any? %>
     <div style="color: red">
       <ul>
@@ -32,7 +33,7 @@
   </div>
 
   <div class="mt-10">
-    <%= form.submit "Create", class: "submit-button" %>
+    <%= form.submit class: "submit-button" %>
   </div>
-  
+
 <% end %>

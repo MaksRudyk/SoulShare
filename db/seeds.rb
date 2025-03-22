@@ -13,8 +13,8 @@ user = User.create!(email: 'user@example.com', name: "Username", password: '1234
   Event.create!(
     title: Faker::Lorem.paragraph,
     description: Faker::Lorem.paragraph(sentence_count: 4),
-    starts_at: DateTime.now,
-    ends_at: DateTime.now,
+    starts_at: 1.day.from_now,
+    ends_at: 2.day.from_now,
     user: user
   )
 end
