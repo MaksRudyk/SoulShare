@@ -1,17 +1,37 @@
+<div class="show-buttons sm:flex sm:flex-row mb-5">
+  <%= link_to "Back to events", events_path %>
+</div>
 <div class="relative max-lg:row-start-1 h-full">
   <div class="absolute inset-px rounded-md bg-secondary"></div>
   <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
     <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
-      <div class="mt-2 text-lg font-medium tracking-tight max-lg:text-center flex flex-row show-buttons">
-        <%= truncate(@event.title, length: 100) %>
+      <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center flex flex-row">
+        <%= @event.title %>
+        <div data-controller="dropdown" class="relative ml-3">
 
-        <%= link_to "Edit this event", edit_event_path(@event) %>
-        <%= button_to "Destroy this event", @event, method: :delete, class: "" %>
-        <%= link_to "Back to events", events_path %>
-      </div>
+          <div>
+            <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="avatar-button" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+              <%= image_tag current_user.user_avatar, class: "rounded-full size-11" %>
+            </button>
+          </div>
+
+          <div class="absolute right-0 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1"
+                  data-dropdown-target="menu"
+                  data-transition-enter="transition ease-out duration-100"
+                  data-transition-enter-start="transform opacity-0 scale-95"
+                  data-transition-enter-end="transform opacity-100 scale-100"
+                  data-transition-leave="transition ease-in duration-75"
+                  data-transition-leave-start="transform opacity-100 scale-100"
+                  data-transition-leave-end="transform opacity-0 scale-95">
+            <%= link_to "Edit this event", edit_event_path(@event), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+            <%= link_to "Destroy this event", @event, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+          </div>
+
+        </div>
+      </p>
 
       <% if @event.description.present? %>
-        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= truncate(@event.description, length: 75) %></p>
+        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= @event.description %></p>
       <% else %>
         <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
       <% end %>
@@ -23,4 +43,6 @@
     </div>
   </div>
   <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+</div>
+<div class="show-buttons sm:flex sm:flex-row mt-5 justify-center">
 </div>
