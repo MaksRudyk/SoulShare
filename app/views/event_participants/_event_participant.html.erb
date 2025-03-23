@@ -1,1 +1,13 @@
-<%= event_participant.user.name %>
+<div class="flex flex-row justify-between items-center mt-3 hover:bg-accent hover:text-white transition-colors rounded-md py-3 px-3">
+  <div class="flex flex-row items-center">
+    <%= image_tag event_participant.user.user_avatar, class: "rounded-full size-11" %>
+    <div class="ms-3 font-medium">
+
+      <%= event_participant.user.name %>
+    </div>
+  </div>
+
+  <div class="text-gray-500">
+    <%= event_participant.role %>
+  </div>
+</div>

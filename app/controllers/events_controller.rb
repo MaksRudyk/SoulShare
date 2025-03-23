@@ -13,6 +13,7 @@ class EventsController < ApplicationController
   def show
     @event_participant = EventParticipant.new
     @event_participants = @event.event_participants
+    @current_user_participant = current_user.event_participants.find_by(event: @event)
   end
 
   def create

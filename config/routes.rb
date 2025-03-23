@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   resources :events do
-    resources :event_participants
+    resources :event_participants do
+      member do
+        delete :leave_event
+      end
+    end
   end
   devise_for :users, controllers: { sessions: "users/sessions" }
 

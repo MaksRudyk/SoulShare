@@ -35,11 +35,11 @@
       </div>
 
       <% if @event.description.present? %>
-        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= @event.description %></p>
+        <p class="mt-2 max-w-lg text-sm/6 text-gray-500 max-lg:text-center"><%= @event.description %></p>
       <% else %>
-        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
+        <p class="mt-2 max-w-lg text-sm/6 text-gray-500 max-lg:text-center">No description</p>
       <% end %>
-      <div class="mt-auto pt-4 text-gray-600">
+      <div class="mt-auto pt-4 text-gray-500">
         <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= @event.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
         <p class="max-w-lg text-sm/6 max-lg:text-center"><%= @event.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
       </div>
@@ -48,11 +48,54 @@
   </div>
   <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
 </div>
-<%= render partial: "event_participants/form_button", locals: { event: @event, event_participant: @event_participant } %>
-<% @event_participants.each do |event_participant| %>
-  <div>
-    <%= link_to event_event_participant_path(event_participant) do %>
-      <%= render event_participant %>
+<% if user_signed_in? %>
+  <div class="my-5">
+    <% if @current_user_participant.nil? %>
+      <%= render partial: "event_participants/form_button", locals: { event: @event, event_participant: @event_participant } %>
+    <% else %>
+      <%= link_to "Leave this event", event_event_participant_path(@event, @current_user_participant), data: { "turbo-method": :delete }, class: "submit-button" %>
     <% end %>
   </div>
+<% else %>
+  <div class="my-5">
+    You need to sign in to join this event
+  </div>
 <% end %>
+<div class="flex flex-row">
+  <div class="relative basis-1/2 max-lg:row-start-1 h-full">
+    <div class="relative max-lg:row-start-1 h-full">
+      <div class="absolute inset-px rounded-md bg-secondary"></div>
+      <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
+        <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
+          <h1 class="text-2xl font-bold">Songs</h1>
+        </div>
+      </div>
+    </div>
+    <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+  </div>
+  <div class="px-3"></div>
+  <div class="relative basis-1/2 max-lg:row-start-1 h-full">
+    <div class="relative max-lg:row-start-1 h-full">
+      <div class="absolute inset-px rounded-md bg-secondary"></div>
+      <div class="relative flex h-full flex-col overflow-hidden rounded-md">
+        <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
+          <div class="flex flex-row items-center">
+            <h1 class="text-2xl font-bold">Participants </h1>
+            <div class="text-xl text-gray-500 ms-4"><%= @event_participants.count%></div>
+          </div>
+          <% unless @event_participants.empty? %>
+            <% @event_participants.each do |event_participant| %>
+              <%= link_to event_event_participant_path(@event, event_participant) do %>
+                <%= render event_participant %>
+              <% end %>
+            <% end %>
+          <% else %>
+            <div class="flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3">
+              No participants yet
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+  </div>
