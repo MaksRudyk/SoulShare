@@ -9,7 +9,7 @@
   }
 
 .navbar-button{
-  @apply relative inline-flex items-center justify-center p-2 -400 rounded-md hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-primary focus:outline-hidden focus:ring-inset;
+  @apply relative inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-primary focus:outline-hidden focus:ring-inset;
 }
 
 .avatar-button{

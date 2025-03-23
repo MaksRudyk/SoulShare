@@ -1,0 +1,16 @@
+<%= form_with(model: [ event, event_participant ]) do |form| %>
+  <% if event_participant.errors.any? %>
+    <div style="color: red">
+      <ul>
+        <% event_participant.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :role %>
+    <%= form.select :role, EventParticipant.roles.keys %>
+  </div>
+  <%= form.submit "Update participant", class: "submit-button" %>
+<% end %>

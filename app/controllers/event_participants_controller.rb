@@ -1,7 +1,7 @@
 class EventParticipantsController < ApplicationController
   before_action :set_event_participant, only: [ :edit, :update, :destroy, :show ]
-  before_action :set_event, only: [ :create, :destroy, :show ]
-  before_action :set_current_user_participant, only: [ :destroy ]
+  before_action :set_event, only: [ :create, :destroy, :show, :leave ]
+  before_action :set_current_user_participant, only: [ :leave ]
   before_action :authenticate_user!
 
   def new
@@ -28,6 +28,7 @@ class EventParticipantsController < ApplicationController
   end
 
   def edit
+    @event = @event_participant.event
   end
 
   def update
@@ -43,14 +44,14 @@ class EventParticipantsController < ApplicationController
   end
 
   def destroy
-    @current_user_participant.destroy!
+    @event_participant.destroy!
     respond_to do |format|
-      format.html { redirect_to @event, notice: "You successfully left the event." }
+      format.html { redirect_to @event, notice: "You successfully deleted participant." }
       format.json { head :no_content }
     end
   end
 
-  def leave_event
+  def leave
     if @current_user_participant
       @current_user_participant.destroy!
       respond_to do |format|

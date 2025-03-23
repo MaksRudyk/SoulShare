@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   resources :events do
     resources :event_participants do
       member do
-        delete :leave_event
+        delete :leave
       end
     end
   end
