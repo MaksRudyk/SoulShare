@@ -11,6 +11,8 @@ class EventsController < ApplicationController
   end
 
   def show
+    @event_participant = EventParticipant.new
+    @event_participants = @event.event_participants
   end
 
   def create

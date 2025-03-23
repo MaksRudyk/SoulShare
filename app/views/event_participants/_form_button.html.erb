@@ -1,0 +1,18 @@
+<%= form_with(model: [ event, event_participant ]) do |form| %>
+  <% if event_participant.errors.any? %>
+    <div style="color: red">
+      <ul>
+        <% event_participant.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form.hidden_field :event_id, value: event.id %>
+
+  <div class="mt-10">
+    <%= form.submit "Join event", class: "submit-button" %>
+  </div>
+
+<% end %>

@@ -48,5 +48,11 @@
   </div>
   <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
 </div>
-<div class="show-buttons sm:flex sm:flex-row mt-5 justify-center">
-</div>
+<%= render partial: "event_participants/form_button", locals: { event: @event, event_participant: @event_participant } %>
+<% @event_participants.each do |event_participant| %>
+  <div>
+    <%= link_to event_event_participant_path(event_participant) do %>
+      <%= render event_participant %>
+    <% end %>
+  </div>
+<% end %>
