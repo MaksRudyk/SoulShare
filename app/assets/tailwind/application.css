@@ -29,11 +29,18 @@
 }
 
 .show-buttons a, .show-buttons button{
-  @apply flex w-35 items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  @apply flex w-40 items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
 
 .actions-button a, .actions-button button{
   @apply flex sm:w-35 w-full items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+.select-menu select{
+  @apply border bg-white border-gray-500 text-sm rounded-lg focus:ring-accent focus:border-accent block w-full p-2.5;
+}
+.select-menu select option{
+  @apply focus:bg-accent
 }
 
 .file-field{

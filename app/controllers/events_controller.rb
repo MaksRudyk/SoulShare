@@ -12,8 +12,13 @@ class EventsController < ApplicationController
 
   def show
     @event_participant = EventParticipant.new
-    @event_participants = @event.event_participants
+    @event_participants_count = @event.event_participants.count
     @current_user_participant = current_user.event_participants.find_by(event: @event)
+    if @current_user_participant.organizer?
+      @event_participants = @event.event_participants
+    else
+      @event_participants = @event.event_participants.reject { |event_participant| event_participant.is_private? }
+    end
   end
 
   def create
