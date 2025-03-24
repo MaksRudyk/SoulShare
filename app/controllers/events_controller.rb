@@ -14,7 +14,7 @@ class EventsController < ApplicationController
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
     @current_user_participant = current_user.event_participants.find_by(event: @event)
-    if @current_user_participant.organizer?
+    if @current_user_participant.present? && @current_user_participant.organizer?
       @event_participants = @event.event_participants
     else
       @event_participants = @event.event_participants.reject { |event_participant| event_participant.is_private? }
@@ -26,6 +26,7 @@ class EventsController < ApplicationController
     @event.user = current_user
     respond_to do |format|
       if @event.save
+        EventParticipant.create(user: current_user, role: "organizer", event: @event)
         format.html { redirect_to @event, notice: "Event was successfully created." }
         format.json { render :show, status: :created, location: @event }
       else
