@@ -10,5 +10,5 @@ class EventParticipant < ApplicationRecord
   enum :role, organizer: "organizer", performer: "performer", moderator: "moderator", guest: "guest"
 
   validates :role, presence: true, inclusion: { in: roles.keys }
-  validates :event, uniqueness: { scope: :user }
+  validates :event, uniqueness: { scope: :user, message: "already joined this event" }
 end

@@ -23,9 +23,48 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "GET /show" do
-    it "returns http success" do
-      get event_path(event)
-      expect(response).to be_successful
+    context "when user is not a participant" do
+      it "returns http success and excludes private participants" do
+        create(:event_participant, event: event, is_private: true)
+        create(:event_participant, event: event, is_private: false)
+
+        get event_path(event)
+        expect(response).to be_successful
+
+        expect(assigns(:event_participants).count).to eq(1)
+        expect(assigns(:event_participants).first.is_private).to be_falsey
+        expect(assigns(:event_participants_count)).to eq(2)
+      end
+    end
+
+    context "when user is an organizer" do
+      it "returns http success and includes all participants" do
+        create(:event_participant, event: event, user: user, role: "organizer")
+        create(:event_participant, event: event, is_private: true)
+        create(:event_participant, event: event, is_private: false)
+
+        get event_path(event)
+        expect(response).to be_successful
+
+        expect(assigns(:event_participants).count).to eq(3)
+        expect(assigns(:event_participants_count)).to eq(3)
+        expect(assigns(:current_user_participant).role).to eq("organizer")
+      end
+    end
+
+    context "when user is a non-organizer participant" do
+      it "returns http success and excludes private participants" do
+        create(:event_participant, event: event, is_private: false, user: user, role: "guest")
+        create(:event_participant, event: event, is_private: true)
+        create(:event_participant, event: event, is_private: false)
+
+        get event_path(event)
+        expect(response).to be_successful
+
+        expect(assigns(:event_participants).count).to eq(2)
+        expect(assigns(:event_participants_count)).to eq(3)
+        expect(assigns(:current_user_participant).role).to eq("guest")
+      end
     end
   end
 
