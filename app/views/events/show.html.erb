@@ -63,19 +63,7 @@
             <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
               <div class="text-lg font-medium">Your profile in this event:</div>
               <%= link_to event_event_participant_path(@event, @current_user_participant) do %>
-                <div class="flex flex-row justify-between items-center mt-3 hover:bg-accent hover:text-white transition-colors rounded-md py-3 px-3">
-                  <div class="flex flex-row items-center">
-                    <%= image_tag @current_user_participant.user.user_avatar, class: "rounded-full size-11" %>
-                    <div class="ms-3 font-medium">
-
-                      <%= @current_user_participant.user.name %>
-                    </div>
-                  </div>
-
-                  <div class="text-gray-500">
-                    <%= @current_user_participant.role %>
-                  </div>
-                </div>
+                <%= render @current_user_participant %>
               <% end %>
             </div>
           </div>

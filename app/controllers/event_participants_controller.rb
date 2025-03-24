@@ -34,7 +34,7 @@ class EventParticipantsController < ApplicationController
   def update
     respond_to do |format|
       if @event_participant.update(event_participant_params)
-        format.html { redirect_to event_event_participant_path(@event_participant.event, @event_participant), notice: "Participant was successfully updated."  }
+        format.html { redirect_to event_event_participant_path(@event_participant.event, @event_participant), notice: "Participant was successfully updated." }
         format.json { render :show, status: :ok, location: @event_participant }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -67,6 +67,7 @@ class EventParticipantsController < ApplicationController
   end
 
   private
+
     # Use callbacks to share common setup or constraints between actions.
     def set_event_participant
       @event_participant = EventParticipant.find(params[:id])

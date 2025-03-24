@@ -2,9 +2,11 @@
   <div class="flex flex-row items-center">
     <%= image_tag event_participant.user.user_avatar, class: "rounded-full size-11" %>
     <div class="ms-3 font-medium">
-
       <%= event_participant.user.name %>
     </div>
+    <% if event_participant.is_private? %>
+      <div class="text-gray-500 ms-1">(private)</div>
+    <% end %>
   </div>
 
   <div class="text-gray-500">
