@@ -68,20 +68,20 @@ class EventParticipantsController < ApplicationController
 
   private
 
-    # Use callbacks to share common setup or constraints between actions.
-    def set_event_participant
-      @event_participant = EventParticipant.find(params[:id])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_event_participant
+    @event_participant = EventParticipant.find(params[:id])
+  end
 
-    def set_event
-      @event = Event.find(params[:event_id])
-    end
+  def set_event
+    @event = Event.find(params[:event_id])
+  end
 
-    def set_current_user_participant
-      @current_user_participant = current_user.event_participants.find_by(event: @event)
-    end
-    # Only allow a list of trusted parameters through.
-    def event_participant_params
-      params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled)
-    end
+  def set_current_user_participant
+    @current_user_participant = current_user.event_participants.find_by(event: @event)
+  end
+  # Only allow a list of trusted parameters through.
+  def event_participant_params
+    params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled)
+  end
 end
