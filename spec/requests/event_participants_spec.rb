@@ -9,13 +9,6 @@ RSpec.describe "EventParticipants", type: :request do
     sign_in user
   end
 
-  describe "GET /show" do
-    it "returns http success" do
-      get event_event_participant_path(event, event_participant)
-      expect(response).to render_template :show
-    end
-  end
-
   describe "POST /create" do
     context "when event is valid" do
       it "creates an event participant and redirects" do
@@ -30,7 +23,6 @@ RSpec.describe "EventParticipants", type: :request do
         expect(response).to redirect_to(event)
         expect(EventParticipant.count).to eq(1)
         expect(flash[:alert]).to eq "Error when joining event"
-
       end
     end
     context "when event is invalid" do
@@ -39,7 +31,6 @@ RSpec.describe "EventParticipants", type: :request do
         expect(response).to redirect_to(event)
         expect(EventParticipant.count).to eq(0)
         expect(flash[:alert]).to eq "Error when joining event"
-
       end
     end
   end
@@ -55,7 +46,7 @@ RSpec.describe "EventParticipants", type: :request do
     context "when participant is valid" do
       it "updates a participant and redirects" do
         patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, event_id: event.id, user_id: user.id) }
-        expect(response).to redirect_to(event_event_participant_path(event, event_participant))
+        expect(response).to redirect_to(event_path(event))
         expect(flash[:notice]).to eq "Participant was successfully updated"
       end
     end

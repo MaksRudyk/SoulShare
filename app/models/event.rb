@@ -38,4 +38,16 @@ class Event < ApplicationRecord
       errors.add(:ends_at, "must be in the future")
     end
   end
+
+  def update_status
+    now = Time.current
+    new_status = if now < starts_at
+                   :planned
+    elsif now.between?(starts_at, ends_at)
+                   :ongoing
+    elsif now > ends_at
+                   :completed
+    end
+    update(status: new_status) if status != new_status.to_s
+  end
 end

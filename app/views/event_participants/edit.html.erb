@@ -1,11 +1,13 @@
-<div class="show-buttons sm:flex sm:flex-row mb-5">
-  <%= link_to "Back to participant", event_event_participant_path(@event, @event_participant) %>
+<div class="flex">
+  <%= link_to event_path(@event) do %>
+    <%= render partial: "shared/back_button" %>
+  <% end %>
 </div>
 <div class="flex flex-col justify-center min-h-full px-6 lg:px-8">
   <div class="mt-10 flex flex-col">
 
     <div>
-      <h1 class="text-4xl font-bold text-center">Edit participant <%= @event_participant.user.name %></h1>
+      <h1 class="text-4xl font-bold text-center mb-5">Edit participant <%= @event_participant.user.name %></h1>
       <%= render "form", event: @event, event_participant: @event_participant %>
     </div>
 

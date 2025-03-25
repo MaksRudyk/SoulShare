@@ -1,6 +1,6 @@
 class EventParticipantsController < ApplicationController
-  before_action :set_event_participant, only: [ :edit, :update, :destroy, :show ]
-  before_action :set_event, only: [ :create, :destroy, :show, :leave, :update ]
+  before_action :set_event_participant, only: [ :edit, :update, :destroy ]
+  before_action :set_event, only: [ :create, :destroy, :leave, :update ]
   before_action :set_current_user_participant, only: [ :leave ]
   before_action :authenticate_user!
 
@@ -27,7 +27,7 @@ class EventParticipantsController < ApplicationController
   def update
     respond_to do |format|
       if @event_participant.update(event_participant_params)
-        format.html { redirect_to event_event_participant_path(@event_participant.event, @event_participant), notice: "Participant was successfully updated" }
+        format.html { redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated" }
         format.json { render :show, status: :ok, location: @event_participant }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -61,7 +61,6 @@ class EventParticipantsController < ApplicationController
 
   private
 
-  # Use callbacks to share common setup or constraints between actions.
   def set_event_participant
     @event_participant = EventParticipant.find(params[:id])
   end
@@ -73,7 +72,7 @@ class EventParticipantsController < ApplicationController
   def set_current_user_participant
     @current_user_participant = current_user.event_participants.find_by(event: @event)
   end
-  # Only allow a list of trusted parameters through.
+
   def event_participant_params
     params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled, :event_id, :user_id)
   end

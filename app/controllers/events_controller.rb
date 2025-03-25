@@ -1,6 +1,7 @@
 class EventsController < ApplicationController
   before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :update_event_status, only: [:show] # rubocop:disable Layout/SpaceInsideArrayLiteralBrackets
 
   def index
     @events = Event.all
@@ -62,13 +63,15 @@ class EventsController < ApplicationController
 
   private
 
-  # Use callbacks to share common setup or constraints between actions.
   def set_event
     @event = Event.find(params[:id])
   end
 
-  # Only allow a list of trusted parameters through.
+  def update_event_status
+    @event.update_status
+  end
+
   def event_params
-    params.require(:event).permit(:title, :description, :starts_at, :ends_at)
+    params.require(:event).permit(:title, :description, :starts_at, :ends_at, :status)
   end
 end

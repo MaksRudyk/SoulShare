@@ -46,3 +46,17 @@
 .file-field{
   @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-accent;
 }
+
+.more-icon {
+  @apply rounded-full hover:bg-accent transition-colors aspect-square w-10 flex justify-center items-center;
+}
+.more-icon i {
+  @apply text-primary transition-colors group-hover:text-white;
+}
+
+.back-icon{
+  @apply rounded-md hover:bg-accent hover:border-accent border-2 border-primary transition-colors aspect-square w-10 flex justify-center items-center;
+}
+.back-icon i {
+  @apply text-primary transition-colors group-hover:text-white;
+}

@@ -1,16 +1,20 @@
-<div class="show-buttons sm:flex sm:flex-row mb-5">
-  <%= link_to "Back to events", events_path %>
+<div class="flex">
+  <%= link_to events_path do %>
+    <%= render partial: "shared/back_button" %>
+  <% end %>
 </div>
-<div class="relative max-lg:row-start-1 h-full">
+<div class="relative max-lg:row-start-1 h-full mt-5">
   <div class="absolute inset-px rounded-md bg-secondary"></div>
   <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
     <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
       <div class="mt-2 tracking-tight max-lg:text-center sm:flex sm:flex-row sm:justify-between">
 
-        <div class="text-lg font-medium">
-          <%= @event.title %>
+        <div class="flex flex-row items-center">
+          <p class="text-lg font-medium"><%= @event.title %></p>
+          <p class="<%= status_color(@event.status) %> ms-3 px-2 py-1 text-white font-medium rounded-md">
+            <%= @event.status %>
+          </p>
         </div>
-
         <div data-controller="dropdown" class="relative ml-3">
 
           <div class="actions-button">
@@ -27,8 +31,28 @@
                   data-transition-leave="transition ease-in duration-75"
                   data-transition-leave-start="transform opacity-100 scale-100"
                   data-transition-leave-end="transform opacity-0 scale-95">
-            <%= link_to "Edit this event", edit_event_path(@event), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
-            <%= link_to "Destroy this event", @event, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+
+            <%= link_to edit_event_path(@event), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-pen text-primary me-1"></i>
+              Edit this event
+            <% end %>
+
+            <% unless @event.canceled? %>
+              <%= link_to event_path(@event, event: { status: "canceled" }), data: { "turbo-method": :patch }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do%>
+                <i class="fa-solid fa-ban text-primary me-1"></i>
+                Cancel this event
+              <% end %>
+              <% else %>
+              <%= link_to event_path(@event, event: { status: "planned" }), data: { "turbo-method": :patch }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do%>
+                <i class="fa-solid fa-check text-primary me-1"></i>
+                Uncancel this event
+              <% end %>
+            <% end %>
+
+            <%= link_to @event, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-trash text-primary me-1"></i>
+              Destroy this event
+            <% end %>
           </div>
 
         </div>
@@ -59,12 +83,10 @@
       <div class="relative h-full mt-3">
         <div class="relative h-full">
           <div class="absolute inset-px rounded-md bg-secondary"></div>
-          <div class="relative flex h-full flex-col overflow-hidden rounded-md">
+          <div class="relative flex h-full flex-col rounded-md">
             <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
               <div class="text-lg font-medium">Your profile in this event:</div>
-              <%= link_to event_event_participant_path(@event, @current_user_participant) do %>
-                <%= render @current_user_participant %>
-              <% end %>
+              <%= render @current_user_participant %>
             </div>
           </div>
         </div>
@@ -79,7 +101,7 @@
     You need to sign in to join this event
   </div>
 <% end %>
-<div class="flex flex-row">
+<div class="md:flex md:flex-row">
   <div class="relative basis-1/2 max-lg:row-start-1 h-full">
     <div class="relative max-lg:row-start-1 h-full">
       <div class="absolute inset-px rounded-md bg-secondary"></div>
@@ -91,11 +113,11 @@
     </div>
     <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
   </div>
-  <div class="px-3"></div>
-  <div class="relative basis-1/2 max-lg:row-start-1 h-full">
+  <div class="md:px-3 md:block hidden"></div>
+  <div class="relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0">
     <div class="relative max-lg:row-start-1 h-full">
       <div class="absolute inset-px rounded-md bg-secondary"></div>
-      <div class="relative flex h-full flex-col overflow-hidden rounded-md">
+      <div class="relative flex h-full flex-col rounded-md">
         <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
           <div class="flex flex-row items-center">
             <h1 class="text-2xl font-bold">Participants </h1>
@@ -104,9 +126,7 @@
           <% unless @event_participants.empty? %>
 
             <% @event_participants.each do |event_participant| %>
-              <%= link_to event_event_participant_path(@event, event_participant) do %>
-                <%= render event_participant %>
-              <% end %>
+              <%= render event_participant %>
             <% end %>
 
           <% else %>
