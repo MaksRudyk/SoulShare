@@ -3,23 +3,23 @@ require 'rails_helper'
 RSpec.describe "EventParticipants", type: :request do
   let(:event) { create(:event) }
   let(:user) { create(:user) }
-  let(:event_participant) { create(:event_participant, event: event, user: user) }
+  let(:event_participant) { create(:event_participant, event: event, user: user, role: "organizer") }
 
   before do
     sign_in user
   end
 
   describe "POST /create" do
-    context "when event is valid" do
-      it "creates an event participant and redirects" do
-        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant) }
+    context "when participant is valid" do
+      it "creates a participant and redirects" do
+        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant, event_id: event.id) }
         expect(response).to redirect_to(event)
         expect(EventParticipant.count).to eq(1)
         expect(flash[:notice]).to eq "You successfully joined the event"
       end
       it "throws an error when already joined the event" do
         create(:event_participant, event: event, user: user)
-        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant) }
+        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant, event_id: event.id) }
         expect(response).to redirect_to(event)
         expect(EventParticipant.count).to eq(1)
         expect(flash[:alert]).to eq "Error when joining event"
@@ -27,7 +27,7 @@ RSpec.describe "EventParticipants", type: :request do
     end
     context "when event is invalid" do
       it "does not create an participant and renders new with unprocessable_entity status" do
-        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant, :invalid) }
+        post event_event_participants_path(event), params: { event_participant: attributes_for(:event_participant, :without_event) }
         expect(response).to redirect_to(event)
         expect(EventParticipant.count).to eq(0)
         expect(flash[:alert]).to eq "Error when joining event"

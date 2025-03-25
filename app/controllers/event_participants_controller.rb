@@ -1,7 +1,8 @@
 class EventParticipantsController < ApplicationController
   before_action :set_event_participant, only: [ :edit, :update, :destroy ]
   before_action :set_event, only: [ :create, :destroy, :leave, :update ]
-  before_action :set_current_user_participant, only: [ :leave ]
+  before_action :set_current_user_participant, only: [ :leave, :update ]
+  before_action :check_role, only: [ :edit, :update ]
   before_action :authenticate_user!
 
   def show
@@ -10,7 +11,6 @@ class EventParticipantsController < ApplicationController
   def create
     @event_participant = EventParticipant.new(event_participant_params)
     @event_participant.user = current_user
-    @event_participant.event = @event
     respond_to do |format|
       if @event_participant.save
         format.html { redirect_to @event, notice: "You successfully joined the event" }
@@ -27,8 +27,11 @@ class EventParticipantsController < ApplicationController
   end
 
   def update
+    permitted_params = event_participant_params
+    permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer?
+
     respond_to do |format|
-      if @event_participant.update(event_participant_params)
+      if @event_participant.update(permitted_params)
         format.html { redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated" }
         format.json { render :show, status: :ok, location: @event_participant }
       else
@@ -75,7 +78,13 @@ class EventParticipantsController < ApplicationController
     @current_user_participant = current_user.event_participants.find_by(event: @event)
   end
 
+  def check_role
+    event = Event.find(params[:event_id])
+    current_user_participant = current_user.event_participants.find_by(event: event)
+    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.organizer?
+  end
+
   def event_participant_params
-    params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled)
+    params.require(:event_participant).permit(:is_private, :is_commenting_disabled, :event_id)
   end
 end
