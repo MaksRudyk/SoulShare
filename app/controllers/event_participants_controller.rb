@@ -74,6 +74,6 @@ class EventParticipantsController < ApplicationController
   end
 
   def event_participant_params
-    params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled, :event_id, :user_id)
+    params.require(:event_participant).permit(:role, :event_id, :user_id)
   end
 end
