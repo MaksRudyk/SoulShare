@@ -9,6 +9,8 @@ class EventParticipantsController < ApplicationController
 
   def create
     @event_participant = EventParticipant.new(event_participant_params)
+    @event_participant.user = current_user
+    @event_participant.event = @event
     respond_to do |format|
       if @event_participant.save
         format.html { redirect_to @event, notice: "You successfully joined the event" }
@@ -74,6 +76,6 @@ class EventParticipantsController < ApplicationController
   end
 
   def event_participant_params
-    params.require(:event_participant).permit(:role, :event_id, :user_id)
+    params.require(:event_participant).permit(:role, :is_private, :is_commenting_disabled)
   end
 end
