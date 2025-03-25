@@ -14,7 +14,7 @@
         <%= event_participant.role %>
       </div>
     </div>
-    <% if user_signed_in? %>
+    <% if user_signed_in? && @current_user_participant.present? && (@current_user_participant.organizer? || @current_user_participant.eql?(event_participant)) %>
       <div data-controller="dropdown" class="relative ml-3">
 
         <div type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="event-action-button" class="more-icon group">

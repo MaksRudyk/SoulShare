@@ -81,7 +81,8 @@ class EventParticipantsController < ApplicationController
   def check_role
     event = Event.find(params[:event_id])
     current_user_participant = current_user.event_participants.find_by(event: event)
-    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.organizer?
+    event_participant = EventParticipant.find(params[:id])
+    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.organizer? || event_participant.eql?(current_user_participant)
   end
 
   def event_participant_params
