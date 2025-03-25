@@ -1,6 +1,7 @@
 class EventsController < ApplicationController
   before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
     @events = Event.all
@@ -68,6 +69,12 @@ class EventsController < ApplicationController
 
   def set_event
     @event = Event.find(params[:id])
+  end
+
+  def check_role
+    event = Event.find(params[:id])
+    current_user_participant = current_user.event_participants.find_by(event: event)
+    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.present? && current_user_participant.organizer?
   end
 
   def event_params

@@ -45,14 +45,14 @@ RSpec.describe "EventParticipants", type: :request do
   describe "PATCH /update" do
     context "when participant is valid" do
       it "updates a participant and redirects" do
-        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, event_id: event.id, user_id: user.id) }
+        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, event_id: event.id) }
         expect(response).to redirect_to(event_path(event))
         expect(flash[:notice]).to eq "Participant was successfully updated"
       end
     end
     context "when event is invalid" do
       it "does not update the participant and renders edit with unprocessable_entity status" do
-        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, :invalid, event_id: event.id, user_id: user.id) }
+        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, :invalid, event_id: event.id) }
         expect(response).to be_unprocessable
         expect(response).to render_template(:edit)
       end
@@ -68,18 +68,21 @@ RSpec.describe "EventParticipants", type: :request do
   end
 
   describe "DELETE /leave" do
-    let(:other_event_participant) { create(:event_participant, event: event) }
+    let(:other_user) { create(:user) }
+    let(:other_event_participant) { create(:event_participant, event: event, user: other_user, role: "guest") }
 
     it "deletes a participant that is current user and redirects" do
-      delete leave_event_event_participant_path(event, event_participant)
+      sign_out user
+      sign_in other_user
+      delete leave_event_event_participant_path(event, other_event_participant)
       expect(response).to redirect_to(event)
       expect(flash[:notice]).to eq "You successfully left the event"
     end
 
     it "does not delete the participant and renders edit with unprocessable_entity status" do
-      delete leave_event_event_participant_path(event, other_event_participant)
+      delete leave_event_event_participant_path(event, event_participant)
       expect(response).to redirect_to(redirect_to(event))
-      expect(flash[:alert]).to eq "You are not a participant of this event"
+      expect(flash[:alert]).to eq "You can't leave the event"
     end
   end
 end

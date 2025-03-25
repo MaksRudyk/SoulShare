@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.describe "Events", type: :request do
   let(:event) { create(:event) }
   let(:user) { create(:user) }
+  let(:event_participant) { create(:event_participant, event: event, user: user, role: "organizer") }
+
 
   before do
     sign_in user
@@ -86,6 +88,7 @@ RSpec.describe "Events", type: :request do
 
   describe "GET /edit" do
     it "returns http success" do
+      create(:event_participant, event: event, user: user, role: "organizer")
       get edit_event_path(event)
       expect(response).to be_successful
     end
@@ -101,6 +104,7 @@ RSpec.describe "Events", type: :request do
 
     context "when event is invalid" do
       it "does not update an event and renders new with unprocessable_entity status" do
+        create(:event_participant, event: event, user: user, role: "organizer")
         patch event_path(event), params: { event: attributes_for(:event, :without_title) }
         expect(response).to be_unprocessable
       end

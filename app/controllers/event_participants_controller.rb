@@ -50,7 +50,7 @@ class EventParticipantsController < ApplicationController
   end
 
   def leave
-    if @current_user_participant
+    if @current_user_participant && !(@current_user_participant.organizer?)
       @current_user_participant.destroy!
       respond_to do |format|
         format.html { redirect_to @event, notice: "You successfully left the event" }
@@ -58,7 +58,7 @@ class EventParticipantsController < ApplicationController
       end
     else
       respond_to do |format|
-        format.html { redirect_to @event, alert: "You are not a participant of this event" }
+        format.html { redirect_to @event, alert: "You can't leave the event" }
         format.json { render json: { error: "Participant not found" }, status: :not_found }
       end
     end
