@@ -1,7 +1,6 @@
 class EventsController < ApplicationController
   before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action :authenticate_user!, except: [ :index, :show ]
-  before_action :update_event_status, only: [:show] # rubocop:disable Layout/SpaceInsideArrayLiteralBrackets
 
   def index
     @events = Event.all
@@ -14,7 +13,11 @@ class EventsController < ApplicationController
   def show
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
-    @current_user_participant = current_user.event_participants.find_by(event: @event)
+
+    if user_signed_in?
+      @current_user_participant = current_user.event_participants.find_by(event: @event)
+    end
+
     if @current_user_participant.present? && @current_user_participant.organizer?
       @event_participants = @event.event_participants
     else
@@ -65,10 +68,6 @@ class EventsController < ApplicationController
 
   def set_event
     @event = Event.find(params[:id])
-  end
-
-  def update_event_status
-    @event.update_status
   end
 
   def event_params

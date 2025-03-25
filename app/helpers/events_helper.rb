@@ -1,16 +1,12 @@
 module EventsHelper
   def status_color(status)
     case status
-    when "planned"
-      "bg-yellow-500"
-    when "ongoing"
+    when "open"
       "bg-green-500"
-    when "completed"
+    when "draft"
       "bg-gray-500"
     when "canceled"
       "bg-red-500"
-    else
-      "bg-gray-500"
     end
   end
 end

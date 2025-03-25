@@ -7,14 +7,33 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456') if Rails.env.development?
+current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456') if Rails.env.development?
+users = []
+10.times do
+  users << User.create!(email: Faker::Internet.email, name: Faker::Name.name, password: '123456', password_confirmation: '123456') if Rails.env.development?
+end
 
 10.times do
-  Event.create!(
+  event = Event.create!(
     title: Faker::Lorem.paragraph,
     description: Faker::Lorem.paragraph(sentence_count: 4),
     starts_at: 1.day.from_now,
     ends_at: 2.day.from_now,
-    user: user
+    user: current_user,
+    status: Event.statuses.keys.sample
+  )
+
+  10.times do |i|
+    EventParticipant.create!(
+      user: users[i],
+      event: event,
+      role: EventParticipant.roles.keys.sample
+    )
+  end
+
+  EventParticipant.create!(
+    user: current_user,
+    event: event,
+    role: "organizer"
   )
 end

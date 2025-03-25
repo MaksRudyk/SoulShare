@@ -3,9 +3,9 @@
     <div class="absolute inset-px rounded-md bg-secondary"></div>
     <div class="relative flex h-full flex-col overflow-hidden rounded-md hover:bg-background transition-colors">
       <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
-        <div class="flex flex-row">
+        <div class="flex flex-row justify-between">
           <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
-          <p class="<%= status_color(event.status) %> ms-3 px-2 py-1 text-white font-medium rounded-md">
+          <p class="<%= status_color(event.status) %> ms-3 px-2 py-1 text-white font-medium rounded-md self-start">
             <%= event.status %>
           </p>
         </div>

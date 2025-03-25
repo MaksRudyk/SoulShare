@@ -43,9 +43,9 @@
                 Cancel this event
               <% end %>
               <% else %>
-              <%= link_to event_path(@event, event: { status: "planned" }), data: { "turbo-method": :patch }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do%>
+              <%= link_to event_path(@event, event: { status: "open" }), data: { "turbo-method": :patch }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do%>
                 <i class="fa-solid fa-check text-primary me-1"></i>
-                Uncancel this event
+                Open this event
               <% end %>
             <% end %>
 

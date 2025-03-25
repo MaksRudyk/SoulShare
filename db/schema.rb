@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_25_175027) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -19,7 +19,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
   create_enum "comment_moderation_action", ["remove", "block", "unblock"]
   create_enum "event_mode", ["automatic", "controlled"]
   create_enum "event_participant_role", ["organizer", "performer", "moderator", "guest"]
-  create_enum "event_status", ["planned", "ongoing", "completed", "canceled"]
+  create_enum "event_status", ["draft", "open", "canceled"]
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -102,7 +102,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_19_134246) do
     t.datetime "starts_at", null: false
     t.datetime "ends_at", null: false
     t.bigint "location_id"
-    t.enum "status", default: "planned", null: false, enum_type: "event_status"
+    t.enum "status", default: "draft", null: false, enum_type: "event_status"
     t.bigint "user_id", null: false
     t.bigint "current_song_id"
     t.bigint "current_performer_id"
