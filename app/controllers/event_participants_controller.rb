@@ -31,10 +31,16 @@ class EventParticipantsController < ApplicationController
     permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer?
 
     respond_to do |format|
-      if @event_participant.update(permitted_params)
-        format.html { redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated" }
-        format.json { render :show, status: :ok, location: @event_participant }
+      if @current_user_participant != @event_participant
+        if @event_participant.update(permitted_params)
+          format.html { redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated" }
+          format.json { render :show, status: :ok, location: @event_participant }
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+          format.json { render json: @event_participant.errors, status: :unprocessable_entity }
+        end
       else
+        flash[:alert] = "You can't edit your role"
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @event_participant.errors, status: :unprocessable_entity }
       end
