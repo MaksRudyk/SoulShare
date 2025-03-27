@@ -45,9 +45,9 @@ RSpec.describe "Events", type: :request do
 
     context "when user is an organizer" do
       it "returns http success and includes all participants" do
-        create(:event_participant, event: event, user: user, role: "organizer")
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :organizer, event: event, user: user)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
         expect(response).to be_successful
@@ -60,9 +60,9 @@ RSpec.describe "Events", type: :request do
 
     context "when user is a non-organizer participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, event: event, is_private: false, user: user, role: "guest")
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :guest, event: event, is_private: false, user: user)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
         expect(response).to be_successful
@@ -114,6 +114,7 @@ RSpec.describe "Events", type: :request do
       it "does not update an event and renders new with unprocessable_entity status" do
         create(:event_participant, event: event, user: user, role: "organizer")
         patch event_path(event), params: { event: attributes_for(:event, :without_title) }
+
         expect(response).to be_unprocessable
       end
     end
