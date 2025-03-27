@@ -28,6 +28,7 @@ class User < ApplicationRecord
 
   def add_default_avatar
     return if avatar.attached?
+
     avatar.attach(
       io: File.open(
         Rails.root.join(

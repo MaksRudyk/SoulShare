@@ -20,47 +20,35 @@
           </div>
         </div>
 
-        <div class="mb-0">
-          <%= f.input :name,
+        <%= f.input :name,
                       required: false,
                       label_html: { class: "block font-medium text-sm/6" },
                       input_html: { autofocus: true, autocomplete: "name", class: "text-field" } %>
-        </div>
 
-        <div class="mb-0">
-          <%= f.input :email,
+        <%= f.input :email,
                       as: :email,
                       label_html: { class: "block font-medium text-sm/6 mt-3" },
                       input_html: { autocomplete: "email", class: "text-field" } %>
-        </div>
 
         <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
           <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
         <% end %>
 
-        <div class="mb-0">
-          <%= f.input :password,
+        <%= f.input :password,
                       label_html: { class: "block font-medium text-sm/6 mt-3" },
                       input_html: { autocomplete: "new-password", class: "text-field" },
                       hint: (@minimum_password_length ? "#{@minimum_password_length} characters minimum" : nil) %>
-        </div>
 
-        <div class="mb-0">
-          <%= f.input :password_confirmation,
+        <%= f.input :password_confirmation,
                       label_html: { class: "block font-medium text-sm/6 mt-3" },
                       input_html: { autocomplete: "new-password", class: "text-field" } %>
-        </div>
 
-        <div class="mb-0">
-          <%= f.input :current_password,
+        <%= f.input :current_password,
                       label_html: { class: "block font-medium text-sm/6 mt-3" },
                       input_html: { autocomplete: "current-password", class: "text-field" },
                       wrapper_html: { class: "mb-5" } %>
-        </div>
 
-        <div>
-          <%= f.button :submit, "Update", class: "submit-button" %>
-        </div>
+        <%= f.button :submit, "Update", class: "submit-button" %>
       </div>
 
       <div class="flex flex-row mt-5 text-gray-500 text-sm/6">
