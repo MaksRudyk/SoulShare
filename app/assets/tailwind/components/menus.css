@@ -1,0 +1,7 @@
+@layer components {
+
+  .dropdown-menu {
+    @apply absolute right-0 z-10 w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden;
+  }
+
+}
