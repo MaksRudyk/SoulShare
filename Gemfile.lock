@@ -1,3 +1,12 @@
+GIT
+  remote: https://github.com/loqimean/simple_form.git
+  revision: 58cfb2f1ec6f047f6852ca6600c84bd8cd28b37a
+  branch: main
+  specs:
+    simple_form (5.3.1)
+      actionpack (>= 5.2)
+      activemodel (>= 5.2)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -295,9 +304,6 @@ GEM
       ffi (~> 1.12)
       logger
     securerandom (0.4.1)
-    simple_form (5.3.1)
-      actionpack (>= 5.2)
-      activemodel (>= 5.2)
     simplecov (0.22.0)
       docile (~> 1.1)
       simplecov-html (~> 0.11)
@@ -366,6 +372,7 @@ DEPENDENCIES
   factory_bot_rails
   fake_picture
   faker
+  i18n
   image_processing (~> 1.2)
   importmap-rails
   inline_svg
@@ -375,7 +382,7 @@ DEPENDENCIES
   rails-controller-testing
   rspec-rails
   rubocop-rails-omakase
-  simple_form
+  simple_form!
   simplecov
   sprockets-rails
   stimulus-rails
