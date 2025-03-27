@@ -1,28 +1,24 @@
-<nav data-controller="navbar" data-navbar-hidden-class="hidden" class="shadow-sm sticky top-0 bg-background">
-  <div class="px-2 mx-auto max-w-7xl sm:px-6 lg:px-8">
-    <div class="relative flex items-center justify-between h-16">
+<header>
+  <nav data-controller="navbar" data-navbar-hidden-class="hidden" class="shadow-sm sticky top-0 bg-background">
+    <div class="px-2 mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <div class="relative flex items-center justify-between h-16">
 
-      <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+        <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
 
-        <button data-target="navbar.button" data-action="click->navbar#toggleMenu" type="button" class="navbar-button" aria-controls="mobile-menu" aria-expanded="false">
+          <button data-target="navbar.button" data-action="click->navbar#toggleMenu" type="button" class="navbar-button" aria-controls="mobile-menu" aria-expanded="false">
 
-          <svg class="stroke-primary size-6" data-navbar-target="closed" fill="none" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true" data-slot="icon">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
+            <%= inline_svg_tag 'svg/closed_navbar.svg', class: 'stroke-primary size-6', data: { navbar_target: 'closed' } %>
+            <%= inline_svg_tag 'svg/opened_navbar.svg', class: 'hidden stroke-primary size-6', data: { navbar_target: 'opened' } %>
 
-          <svg class="hidden stroke-primary size-6" data-navbar-target="opened" fill="none" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true" data-slot="icon">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
+          </button>
 
-        </button>
-
-      </div>
-
-      <div class="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
-
-        <div class="flex items-center shrink-0">
-          <%= link_to "SoulShare", root_path, class: "flex items-center text-2xl font-black whitespace-nowrap"%>
         </div>
+
+        <div class="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
+
+          <div class="flex items-center shrink-0">
+            <%= link_to "SoulShare", root_path, class: "flex items-center text-2xl font-black whitespace-nowrap"%>
+          </div>
 
         <div class="hidden sm:ml-6 sm:block">
           <div class="flex space-x-4">
@@ -31,19 +27,19 @@
           </div>
         </div>
 
-      </div>
+        </div>
 
-      <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-        <% if user_signed_in? %>
-          <div data-controller="dropdown" class="relative ml-3">
+        <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+          <% if user_signed_in? %>
+            <div data-controller="dropdown" class="relative ml-3">
 
-            <div>
-              <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="avatar-button" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
-                <%= image_tag current_user.user_avatar, class: "rounded-full size-11" %>
-              </button>
-            </div>
+              <div>
+                <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="avatar-button" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                  <%= image_tag current_user.user_avatar, class: "rounded-full size-11" %>
+                </button>
+              </div>
 
-            <div class="absolute right-0 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1"
+              <div class="absolute right-0 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1"
                   data-dropdown-target="menu"
                   data-transition-enter="transition ease-out duration-100"
                   data-transition-enter-start="transform opacity-0 scale-95"
@@ -52,21 +48,21 @@
                   data-transition-leave-start="transform opacity-100 scale-100"
                   data-transition-leave-end="transform opacity-0 scale-95">
 
-              <%= link_to "User Profile", edit_user_registration_path, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
-              <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+                <%= link_to "User Profile", edit_user_registration_path, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+                <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
+              </div>
+
             </div>
+          <% else %>
+            <%= link_to "Log in", new_user_session_path, class: "px-4 me-3 py-1 font-medium text-primary transition-colors border-2 border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
+            <%= link_to "Sign up", new_user_registration_path, class: "px-4 py-1 font-medium text-white transition-colors border-2 bg-primary border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
+          <% end %>
+        </div>
 
-          </div>
-        <% else %>
-          <%= link_to "Log in", new_user_session_path, class: "px-4 me-3 py-1 font-medium text-primary transition-colors border-2 border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
-          <%= link_to "Sign up", new_user_registration_path, class: "px-4 py-1 font-medium text-white transition-colors border-2 bg-primary border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
-        <% end %>
       </div>
-
     </div>
-  </div>
 
-  <div class="hidden sm:hidden" id="mobile-menu"
+    <div class="hidden sm:hidden" id="mobile-menu"
         data-navbar-target="menu"
         data-transition-enter="transition ease-out duration-100"
         data-transition-enter-start="transform opacity-0 translate-y-4"
@@ -76,10 +72,11 @@
         data-transition-leave-end="transform opacity-0 translate-y-4">
 
     <div class="px-2 pt-2 pb-3 space-y-1">
-      <%= link_to "Events", events_path, class: "block px-3 py-2 text-base font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white" %>
+      <a href="#" class="block px-3 py-2 text-base font-medium rounded-md text-text hover:bg-primary hover:text-white">Events</a>
       <a href="#" class="block px-3 py-2 text-base font-medium rounded-md text-text hover:bg-primary hover:text-white">Songs</a>
     </div>
 
-  </div>
+    </div>
 
-</nav>
+  </nav>
+</header>

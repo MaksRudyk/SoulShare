@@ -127,6 +127,9 @@ GEM
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
       railties (>= 6.0.0)
+    inline_svg (1.10.0)
+      activesupport (>= 3.0)
+      nokogiri (>= 1.6)
     io-console (0.8.0)
     irb (1.15.1)
       pp (>= 0.6.0)
@@ -288,6 +291,9 @@ GEM
       ffi (~> 1.12)
       logger
     securerandom (0.4.1)
+    simple_form (5.3.1)
+      actionpack (>= 5.2)
+      activemodel (>= 5.2)
     simplecov (0.22.0)
       docile (~> 1.1)
       simplecov-html (~> 0.11)
@@ -358,11 +364,13 @@ DEPENDENCIES
   faker
   image_processing (~> 1.2)
   importmap-rails
+  inline_svg
   pg (~> 1.1)
   puma (>= 5.0)
   rails (~> 7.2.2, >= 7.2.2.1)
   rspec-rails
   rubocop-rails-omakase
+  simple_form
   simplecov
   sprockets-rails
   stimulus-rails
