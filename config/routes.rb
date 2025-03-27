@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :events
   devise_for :users
 
   devise_scope :user do
@@ -17,4 +16,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  resources :events
 end

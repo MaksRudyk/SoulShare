@@ -4,6 +4,7 @@ FactoryBot.define do
     description { Faker::Lorem.paragraph(sentence_count: 4) }
     starts_at { 1.day.from_now }
     ends_at { 2.day.from_now }
+    status { Event.statuses.keys.sample }
     location
     user
 

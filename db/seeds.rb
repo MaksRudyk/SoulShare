@@ -10,11 +10,5 @@
 user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456') if Rails.env.development?
 
 10.times do
-  Event.create!(
-    title: Faker::Lorem.paragraph,
-    description: Faker::Lorem.paragraph(sentence_count: 4),
-    starts_at: 1.day.from_now,
-    ends_at: 2.day.from_now,
-    user: user
-  )
+  FactoryBot.create(:event, user: user)
 end

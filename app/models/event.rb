@@ -24,18 +24,15 @@ class Event < ApplicationRecord
   validate :times_must_be_in_future
 
   def starts_at_must_be_before_ends_at
-    if starts_at.present? && ends_at.present? && starts_at >= ends_at
-      errors.add(:starts_at, "needs to be earlier than ending of event")
-    end
+    return unless starts_at.present? && ends_at.present? && starts_at >= ends_at
+
+    errors.add(:starts_at, "needs to be earlier than ending of event")
   end
 
   def times_must_be_in_future
-    if starts_at.present? && starts_at < Time.current
-      errors.add(:starts_at, "must be in the future")
-    end
+    return if starts_at.blank? && ends_at.blank?
 
-    if ends_at.present? && ends_at < Time.current
-      errors.add(:ends_at, "must be in the future")
-    end
+    errors.add(:starts_at, "must be in the future") if starts_at.present? && starts_at < Time.current
+    errors.add(:ends_at, "must be in the future") if ends_at.present? && ends_at < Time.current
   end
 end
