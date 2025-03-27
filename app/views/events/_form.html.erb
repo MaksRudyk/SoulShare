@@ -1,13 +1,4 @@
 <%= simple_form_for(event) do |f| %>
-  <% if event.errors.any? %>
-    <div style="color: red">
-      <ul>
-        <% event.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
 
   <%= f.input :title,
                 label_html: { class: "block font-medium text-sm/6" },
@@ -35,8 +26,11 @@
   </div>
 
   <div class="select-menu">
-    <%= form.label :status, class: "font-medium text-sm/6" %>
-    <%= form.select :status, Event.statuses.keys %>
+    <%= f.input :status,
+                label_html: { class: "font-medium text-sm/6" },
+                collection: Event.statuses.keys,
+                include_blank: false,
+                include_hidden: false %>
   </div>
 
   <%= f.button :submit, class: "submit-button mt-10" %>

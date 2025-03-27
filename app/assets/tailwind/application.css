@@ -4,6 +4,7 @@
 @import "./components/events.css";
 @import "./components/icons.css";
 @import "./components/selects.css";
+@import "./components/simple_form.css";
 
 @theme {
     --color-text: #160f0c;
