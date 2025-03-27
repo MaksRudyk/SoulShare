@@ -14,26 +14,11 @@ users = []
 end
 
 10.times do
-  event = Event.create!(
-    title: Faker::Lorem.paragraph,
-    description: Faker::Lorem.paragraph(sentence_count: 4),
-    starts_at: 1.day.from_now,
-    ends_at: 2.day.from_now,
-    user: current_user,
-    status: Event.statuses.keys.sample
-  )
+  event = FactoryBot.create(:event, user: current_user)
 
   10.times do |i|
-    EventParticipant.create!(
-      user: users[i],
-      event: event,
-      role: EventParticipant.roles.keys.sample
-    )
+    FactoryBot.create(:event_participant, user: users[i], event: event)
   end
 
-  EventParticipant.create!(
-    user: current_user,
-    event: event,
-    role: "organizer"
-  )
+  FactoryBot.create(:event_participant, :organizer, user: current_user, event: event)
 end

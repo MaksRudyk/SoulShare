@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.describe "Events", type: :request do
   let(:event) { create(:event) }
   let(:user) { create(:user) }
+  let(:valid_attributes) { attributes_for(:event) }
+  let(:invalid_attributes) { attributes_for(:event, :without_title) }
   let(:event_participant) { create(:event_participant, event: event, user: user, role: "organizer") }
 
 
@@ -13,6 +15,7 @@ RSpec.describe "Events", type: :request do
   describe "GET /index" do
     it "returns http success" do
       get events_path
+
       expect(response).to be_successful
     end
   end
@@ -20,6 +23,7 @@ RSpec.describe "Events", type: :request do
   describe "GET /new" do
     it "returns http success" do
       get new_event_path
+
       expect(response).to be_successful
     end
   end
@@ -41,9 +45,9 @@ RSpec.describe "Events", type: :request do
 
     context "when user is an organizer" do
       it "returns http success and includes all participants" do
-        create(:event_participant, event: event, user: user, role: "organizer")
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :organizer, event: event, user: user)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
         expect(response).to be_successful
@@ -56,9 +60,9 @@ RSpec.describe "Events", type: :request do
 
     context "when user is a non-organizer participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, event: event, is_private: false, user: user, role: "guest")
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :guest, event: event, is_private: false, user: user)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
         expect(response).to be_successful
@@ -73,14 +77,16 @@ RSpec.describe "Events", type: :request do
   describe "POST /create" do
     context "when event is valid" do
       it "creates an event and redirects" do
-        post events_path, params: { event: attributes_for(:event) }
+        post events_path, params: { event: valid_attributes }
+
         expect(response).to be_redirect
       end
     end
 
     context "when event is invalid" do
       it "does not create an event and renders new with unprocessable_entity status" do
-        post events_path, params: { event: attributes_for(:event, :without_title) }
+        post events_path, params: { event: invalid_attributes }
+
         expect(response).to be_unprocessable
       end
     end
@@ -90,6 +96,7 @@ RSpec.describe "Events", type: :request do
     it "returns http success" do
       create(:event_participant, event: event, user: user, role: "organizer")
       get edit_event_path(event)
+
       expect(response).to be_successful
     end
   end
@@ -97,7 +104,8 @@ RSpec.describe "Events", type: :request do
   describe "PATCH /update" do
     context "when event is valid" do
       it "updates an event and redirects" do
-        patch event_path(event), params: { event: attributes_for(:event) }
+        patch event_path(event), params: { event: valid_attributes }
+
         expect(response).to be_redirect
       end
     end
@@ -106,6 +114,7 @@ RSpec.describe "Events", type: :request do
       it "does not update an event and renders new with unprocessable_entity status" do
         create(:event_participant, event: event, user: user, role: "organizer")
         patch event_path(event), params: { event: attributes_for(:event, :without_title) }
+
         expect(response).to be_unprocessable
       end
     end
@@ -114,6 +123,7 @@ RSpec.describe "Events", type: :request do
   describe "DELETE /destroy" do
     it "deletes an event and redirects" do
       delete event_path(event)
+
       expect(response).to be_redirect
     end
   end

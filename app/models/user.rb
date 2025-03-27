@@ -27,14 +27,16 @@ class User < ApplicationRecord
   private
 
   def add_default_avatar
-      avatar.attach(
-        io: File.open(
-          Rails.root.join(
-            "app", "assets", "images", "default_avatar.jpg"
-          )
-        ),
-        filename: "default_avatar.jpg",
-        content_type: "image/jpg"
-        ) unless avatar.attached?
+    return if avatar.attached?
+
+    avatar.attach(
+      io: File.open(
+        Rails.root.join(
+          "app", "assets", "images", "default_avatar.jpg"
+        )
+      ),
+      filename: "default_avatar.jpg",
+      content_type: "image/jpg"
+      )
   end
 end

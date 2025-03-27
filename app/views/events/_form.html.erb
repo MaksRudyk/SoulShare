@@ -1,43 +1,38 @@
-<%= form_with(model: event) do |form| %>
-  <% if event.errors.any? %>
-    <div style="color: red">
-      <ul>
-        <% event.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<%= simple_form_for(event) do |f| %>
 
-  <div class="mt-3">
-    <%= form.label :title, class: "block font-medium text-sm/6" %>
-    <%= form.text_field :title, class: "text-field" %>
-  </div>
+  <%= f.input :title,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
 
-  <div class="mt-3">
-    <%= form.label :description, class: "block font-medium text-sm/6" %>
-    <%= form.text_area :description, class: "text-field" %>
-  </div>
+  <%= f.input :description,
+                as: :text,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
 
   <div class="sm:flex sm:flex-row mt-3">
     <div class="basis-1/2 sm:me-3">
-      <%= form.label :starts_at, class: "block font-medium text-sm/6" %>
-      <%= form.datetime_field :starts_at, class: "text-field" %>
+      <%= f.input :starts_at,
+                  as: :datetime,
+                  label_html: { class: "block font-medium text-sm/6" },
+                  input_html: { class: "text-field" } %>
     </div>
 
     <div class="basis-1/2 sm:ms-3">
-      <%= form.label :ends_at, class: "block font-medium text-sm/6" %>
-      <%= form.datetime_field :ends_at, class: "text-field" %>
+      <%= f.input :ends_at,
+                  as: :datetime,
+                  label_html: { class: "block font-medium text-sm/6" },
+                  input_html: { class: "text-field" } %>
     </div>
   </div>
 
   <div class="select-menu">
-    <%= form.label :status, class: "font-medium text-sm/6" %>
-    <%= form.select :status, Event.statuses.keys %>
+    <%= f.input :status,
+                label_html: { class: "font-medium text-sm/6" },
+                collection: Event.statuses.keys,
+                include_blank: false,
+                include_hidden: false %>
   </div>
 
-  <div class="mt-10">
-    <%= form.submit class: "submit-button" %>
-  </div>
+  <%= f.button :submit, class: "submit-button mt-10" %>
 
 <% end %>
