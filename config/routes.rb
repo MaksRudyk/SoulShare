@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       end
     end
   end
+  resources :songs
   devise_for :users, controllers: { sessions: "users/sessions" }
 
   devise_scope :user do

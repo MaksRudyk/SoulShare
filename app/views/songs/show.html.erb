@@ -1,0 +1,131 @@
+<div class="flex">
+  <%= link_to songs_path do %>
+    <%= render partial: "shared/back_button" %>
+  <% end %>
+</div>
+<div class="relative max-lg:row-start-1 h-full mt-5">
+  <div class="absolute inset-px rounded-md bg-secondary"></div>
+  <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
+    <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
+      <div class="mt-2 tracking-tight max-lg:text-center sm:flex sm:flex-row sm:justify-between">
+
+        <p class="text-lg font-medium"><%= @song.title %></p>
+
+        <div data-controller="dropdown" class="relative ml-3">
+
+          <div class="actions-button">
+            <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="song-action-button" aria-expanded="false" aria-haspopup="true">
+              Actions
+            </button>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="song-action-button" tabindex="-1"
+                  data-dropdown-target="menu"
+                  data-transition-enter="transition ease-out duration-100"
+                  data-transition-enter-start="transform opacity-0 scale-95"
+                  data-transition-enter-end="transform opacity-100 scale-100"
+                  data-transition-leave="transition ease-in duration-75"
+                  data-transition-leave-start="transform opacity-100 scale-100"
+                  data-transition-leave-end="transform opacity-0 scale-95">
+
+            <%= link_to edit_song_path(@song), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-pen text-primary me-1"></i>
+              Edit this song
+            <% end %>
+
+            <%= link_to @song, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-trash text-primary me-1"></i>
+              Destroy this song
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <% if @song.description.present? %>
+        <p class="mt-2 max-w-lg text-sm/6 text-gray-500 max-lg:text-center"><%= @song.description %></p>
+      <% else %>
+        <p class="mt-2 max-w-lg text-sm/6 text-gray-500 max-lg:text-center">No description</p>
+      <% end %>
+      <div class="mt-auto pt-4 text-gray-500">
+        <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= @song.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
+        <p class="max-w-lg text-sm/6 max-lg:text-center"><%= @song.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
+      </div>
+
+    </div>
+  </div>
+  <div class="pointer-songs-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+</div>
+<% if user_signed_in? %>
+  <div class="my-5">
+
+    <% if @current_user_participant.nil? %>
+      <%= render partial: "song_participants/join_button", locals: { song: @song, song_participant: @song_participant } %>
+    <% else %>
+
+      <%= link_to "Leave this song", leave_song_song_participant_path(@song, @current_user_participant), data: { "turbo-method": :delete }, class: "submit-button" %>
+      <div class="relative h-full mt-3">
+        <div class="relative h-full">
+          <div class="absolute inset-px rounded-md bg-secondary"></div>
+          <div class="relative flex h-full flex-col rounded-md">
+            <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
+              <div class="text-lg font-medium">Your profile in this song:</div>
+              <%= render @current_user_participant %>
+            </div>
+          </div>
+        </div>
+        <div class="pointer-songs-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+      </div>
+
+    <% end %>
+
+  </div>
+<% else %>
+  <div class="my-5">
+    You need to sign in to join this song
+  </div>
+<% end %>
+<div class="md:flex md:flex-row">
+  <div class="relative basis-1/2 max-lg:row-start-1 h-full">
+    <div class="relative max-lg:row-start-1 h-full">
+      <div class="absolute inset-px rounded-md bg-secondary"></div>
+      <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
+        <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
+          <h1 class="text-2xl font-bold">Songs</h1>
+        </div>
+      </div>
+    </div>
+    <div class="pointer-songs-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+  </div>
+  <div class="md:px-3 md:block hidden"></div>
+  <div class="relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0">
+    <div class="relative max-lg:row-start-1 h-full">
+      <div class="absolute inset-px rounded-md bg-secondary"></div>
+      <div class="relative flex h-full flex-col rounded-md">
+        <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
+          <div class="flex flex-row items-center">
+            <h1 class="text-2xl font-bold">Participants </h1>
+            <div class="text-xl text-gray-500 ms-4"><%= @song_participants_count %></div>
+          </div>
+          <% unless @song_participants.empty? %>
+
+            <% @song_participants.each do |song_participant| %>
+              <%= render song_participant %>
+            <% end %>
+
+          <% else %>
+
+            <% if @song_participants_count.eql?(0) %>
+              <div class="flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3">
+                No participants yet
+              </div>
+            <% else %>
+              <div class="flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3">
+                All participants are hiding :)
+              </div>
+            <% end %>
+
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <div class="pointer-songs-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
+  </div>
