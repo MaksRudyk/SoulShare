@@ -1,11 +1,4 @@
 Rails.application.routes.draw do
-  resources :events do
-    resources :event_participants do
-      member do
-        delete :leave
-      end
-    end
-  end
   devise_for :users, controllers: { sessions: "users/sessions" }
 
   devise_scope :user do
@@ -23,4 +16,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  resources :events do
+    resources :event_participants do
+      member do
+        delete :leave
+      end
+    end
+  end
 end
