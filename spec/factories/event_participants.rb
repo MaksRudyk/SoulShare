@@ -17,9 +17,5 @@ FactoryBot.define do
     trait :organizer do
       role { "organizer" }
     end
-
-    trait :invalid do
-      role { nil }
-    end
   end
 end

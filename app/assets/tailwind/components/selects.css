@@ -1,0 +1,10 @@
+@layer components{
+
+  .select-menu select {
+    @apply border bg-white border-gray-500 text-sm rounded-lg focus:ring-accent focus:border-accent block w-full p-2.5;
+  }
+  .select-menu select option {
+    @apply focus:bg-accent
+  }
+
+}

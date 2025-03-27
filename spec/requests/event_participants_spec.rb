@@ -52,7 +52,7 @@ RSpec.describe "EventParticipants", type: :request do
     end
     context "when event is invalid" do
       it "does not update the participant and renders edit with unprocessable_entity status" do
-        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, :invalid, event_id: event.id) }
+        patch event_event_participant_path(event, event_participant), params: { event_participant: attributes_for(:event_participant, event_id: nil) }
         expect(response).to be_unprocessable
         expect(response).to render_template(:edit)
       end

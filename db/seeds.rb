@@ -14,11 +14,11 @@ users = []
 end
 
 10.times do
-  FactoryBot.create(:event, user: current_user)
+  event = FactoryBot.create(:event, user: current_user)
 
   10.times do |i|
-    FactoryBot.create(:event_participant, user: users[i])
+    FactoryBot.create(:event_participant, user: users[i], event: event)
   end
 
-  FactoryBot.create(:event_participant, :organizer, user: current_user, )
+  FactoryBot.create(:event_participant, :organizer, user: current_user, event: event)
 end

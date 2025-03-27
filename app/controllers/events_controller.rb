@@ -67,10 +67,6 @@ class EventsController < ApplicationController
 
   private
 
-  def set_event
-    @event = Event.find(params[:id])
-  end
-
   def check_role
     event = Event.find(params[:id])
     current_user_participant = current_user.event_participants.find_by(event: event)
