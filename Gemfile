@@ -34,7 +34,7 @@ gem "bootsnap", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 gem "fake_picture"
-gem "simple_form"
+gem "simple_form", github: "loqimean/simple_form", branch: "main"
 gem "inline_svg"
 gem "i18n"
 
