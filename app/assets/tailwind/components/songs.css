@@ -1,0 +1,29 @@
+@layer components {
+  .song-grid {
+    @apply grid lg:grid-cols-5 md:grid-cols-2 grid-cols-1 grid-rows-3 gap-5
+  }
+
+  .song-card {
+    @apply h-full;
+  }
+
+  .song-card-container {
+    @apply relative max-lg:row-start-1 h-full;
+  }
+
+  .song-card-background {
+    @apply absolute inset-px rounded-md bg-secondary;
+  }
+
+  .song-card-content {
+    @apply relative flex h-full flex-col overflow-hidden rounded-md hover:bg-background transition-colors;
+  }
+
+  .song-card-inner {
+    @apply px-8 py-3 sm:px-10 text-pretty h-full flex flex-col justify-between;
+  }
+
+  .song-card-overlay {
+    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
+  }
+}

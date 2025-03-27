@@ -15,6 +15,7 @@ end
 
 10.times do
   event = FactoryBot.create(:event, user: current_user)
+  FactoryBot.create(:song, user: current_user)
 
   10.times do |i|
     FactoryBot.create(:event_participant, user: users[i], event: event)

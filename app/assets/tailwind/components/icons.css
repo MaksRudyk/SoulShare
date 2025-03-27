@@ -14,4 +14,8 @@
     @apply text-primary transition-colors group-hover:text-white;
   }
 
+  .footer-icons {
+    @apply mx-2 text-gray-500 transition-colors hover:text-accent
+  }
+
 }

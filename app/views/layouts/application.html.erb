@@ -19,11 +19,11 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="bg-background text-text flex flex-col h-screen justify-between">
+  <body class="bg-background text-text flex flex-col h-screen">
 
     <%= render "layouts/navbar" %>
 
-    <main class="container xl:px-50 mx-auto mt-6 px-1">
+    <main class="container xl:px-50 mx-auto mt-6 px-3 flex-grow">
       <p class="notice"><%= notice %></p>
       <p class="alert"><%= alert %></p>
       <%= yield %>

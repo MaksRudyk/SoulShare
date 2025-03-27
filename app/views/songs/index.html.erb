@@ -1,0 +1,14 @@
+<div class="centered-container">
+<div class="flex flex-row justify-between mb-10">
+  <h1 class="text-4xl font-bold text-center">Songs</h1>
+  <%= link_to new_song_path, class: "create-button" do %>
+    <i class="me-1 fa-solid fa-plus"></i>
+    New song
+  <% end %>
+</div>
+  <div id="songs" class="song-grid">
+
+    <%= render @songs %>
+
+  </div>
+</div>
