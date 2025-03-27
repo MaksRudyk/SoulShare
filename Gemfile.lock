@@ -362,6 +362,7 @@ DEPENDENCIES
   factory_bot_rails
   fake_picture
   faker
+  i18n
   image_processing (~> 1.2)
   importmap-rails
   inline_svg

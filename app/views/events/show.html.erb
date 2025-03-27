@@ -40,8 +40,8 @@
         <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
       <% end %>
       <div class="mt-auto pt-4 text-gray-600">
-        <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= @event.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
-        <p class="max-w-lg text-sm/6 max-lg:text-center"><%= @event.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
+        <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(@event.starts_at, format: :event_start) %></p>
+        <p class="max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(@event.ends_at, format: :event_end) %></p>
       </div>
 
     </div>

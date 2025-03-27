@@ -1,21 +1,23 @@
-<div id="<%= dom_id event %>" class="h-full">
-  <div class="relative max-lg:row-start-1 h-full">
-    <div class="absolute inset-px rounded-md bg-secondary"></div>
-    <div class="relative flex h-full flex-col overflow-hidden rounded-md hover:bg-background transition-colors">
-      <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
-        <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
+<div id="<%= dom_id event %>" class="event-card">
+  <%= link_to event do %>
+    <div class="event-card-container">
+      <div class="event-card-background"></div>
+      <div class="event-card-content">
+        <div class="event-card-inner">
+          <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
 
-        <% if event.description.present? %>
-          <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= truncate(event.description, length: 75) %></p>
-        <% else %>
-          <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
-        <% end %>
-        <div class="mt-auto pt-4 text-gray-600">
-          <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= event.starts_at.strftime("Starts at %d.%m.%Y at %I:%M %p") %></p>
-          <p class="max-w-lg text-sm/6 max-lg:text-center"><%= event.ends_at.strftime("Ends at %d.%m.%Y at %I:%M %p") %></p>
+          <% if event.description.present? %>
+            <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= truncate(event.description, length: 75) %></p>
+          <% else %>
+            <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
+          <% end %>
+          <div class="mt-auto pt-4 text-gray-600">
+            <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(event.starts_at, format: :event_start) %></p>
+            <p class="max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(event.ends_at, format: :event_end) %></p>
+          </div>
         </div>
       </div>
+      <div class="event-card-overlay"></div>
     </div>
-    <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
-  </div>
+  <% end %>
 </div>

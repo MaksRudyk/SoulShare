@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./components/buttons.css";
 @import "./components/fields.css";
+@import "./components/events.css";
 
 @theme {
     --color-text: #160f0c;
