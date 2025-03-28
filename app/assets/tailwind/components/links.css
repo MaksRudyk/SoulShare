@@ -1,0 +1,7 @@
+@layer components {
+
+    .navbar-link {
+        @apply px-3 py-2 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white;
+    }
+
+}
