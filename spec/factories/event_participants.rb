@@ -16,6 +16,7 @@ FactoryBot.define do
 
     trait :organizer do
       role { "organizer" }
+      is_private { false }
     end
 
     trait :guest do

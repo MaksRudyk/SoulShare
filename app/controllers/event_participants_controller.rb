@@ -18,32 +18,25 @@ class EventParticipantsController < ApplicationController
   end
 
   def edit
-    @event_participant = EventParticipant.find(params[:id])
+    @event_participant = resource
     @event = @event_participant.event
   end
 
   def update
     @event = Event.find(params[:event_id])
-    @event_participant = EventParticipant.find(params[:id])
+    @event_participant = resource
     @current_user_participant = current_user.event_participants.find_by(event: @event)
-    permitted_params = event_participant_params
-    permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer? && @current_user_participant != @event_participant
 
-    if @current_user_participant.organizer? || @current_user_participant.eql?(@event_participant)
-      if @event_participant.update(permitted_params)
-        redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated"
-      else
-        render :edit, status: :unprocessable_entity
-      end
+    if @event_participant.update(update_params)
+      redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated"
     else
-      flash[:alert] = "You can't edit this participant"
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @event = Event.find(params[:event_id])
-    @event_participant = EventParticipant.find(params[:id])
+    @event_participant = resource
 
     @event_participant.destroy!
     redirect_to @event, notice: "You successfully deleted participant"
@@ -66,8 +59,21 @@ class EventParticipantsController < ApplicationController
   def check_role
     event = Event.find(params[:event_id])
     current_user_participant = current_user.event_participants.find_by(event: event)
-    event_participant = EventParticipant.find(params[:id])
-    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.organizer? || event_participant.eql?(current_user_participant)
+    event_participant = resource
+
+    return if current_user_participant.organizer? || event_participant.eql?(current_user_participant)
+
+    redirect_to event, notice: "You are not organizer of this event"
+  end
+
+  def update_params
+    permitted_params = event_participant_params
+    permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer? && @current_user_participant != @event_participant
+    permitted_params
+  end
+
+  def resource
+    @event_participant ||= EventParticipant.find(params[:id])
   end
 
   def event_participant_params

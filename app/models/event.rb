@@ -27,4 +27,14 @@ class Event < ApplicationRecord
 
     errors.add(:starts_at, "needs to be earlier than ending of event")
   end
+
+  def visible_participants_for(participant)
+    return event_participants.reject { |event_participant| event_participant.is_private? } if participant.nil?
+
+    if participant&.organizer?
+      event_participants
+    else
+      event_participants.reject { |event_participant| event_participant.is_private? }
+    end
+  end
 end

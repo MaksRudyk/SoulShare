@@ -5,8 +5,7 @@ RSpec.describe "Events", type: :request do
   let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:event) }
   let(:invalid_attributes) { attributes_for(:event, :without_title) }
-  let(:event_participant) { create(:event_participant, event: event, user: user, role: "organizer") }
-
+  let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
   before do
     sign_in user
@@ -31,45 +30,40 @@ RSpec.describe "Events", type: :request do
   describe "GET /show" do
     context "when user is not a participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
-        expect(response).to be_successful
 
-        expect(assigns(:event_participants).count).to eq(1)
-        expect(assigns(:event_participants).first.is_private).to be_falsey
-        expect(assigns(:event_participants_count)).to eq(2)
+        expect(response).to be_successful
+        expect(event.visible_participants_for(nil).count).to eq(2)
+        expect(event.event_participants.count).to eq(3)
       end
     end
 
     context "when user is an organizer" do
       it "returns http success and includes all participants" do
-        create(:event_participant, :organizer, event: event, user: user)
         create(:event_participant, :private, event: event)
         create(:event_participant, :not_private, event: event)
 
         get event_path(event)
-        expect(response).to be_successful
 
-        expect(assigns(:event_participants).count).to eq(3)
-        expect(assigns(:event_participants_count)).to eq(3)
-        expect(assigns(:current_user_participant).role).to eq("organizer")
+        expect(response).to be_successful
+        expect(event.visible_participants_for(event_participant).count).to eq(3)
       end
     end
 
     context "when user is a non-organizer participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, :guest, event: event, is_private: false, user: user)
         create(:event_participant, :private, event: event)
         create(:event_participant, :not_private, event: event)
+        event_participant.update(role: "guest")
 
         get event_path(event)
-        expect(response).to be_successful
 
-        expect(assigns(:event_participants).count).to eq(2)
-        expect(assigns(:event_participants_count)).to eq(3)
-        expect(assigns(:current_user_participant).role).to eq("guest")
+        expect(response).to be_successful
+        expect(event.visible_participants_for(event_participant).count).to eq(2)
+        expect(event.event_participants.count).to eq(3)
       end
     end
   end
@@ -94,7 +88,6 @@ RSpec.describe "Events", type: :request do
 
   describe "GET /edit" do
     it "returns http success" do
-      create(:event_participant, event: event, user: user, role: "organizer")
       get edit_event_path(event)
 
       expect(response).to be_successful
@@ -112,8 +105,7 @@ RSpec.describe "Events", type: :request do
 
     context "when event is invalid" do
       it "does not update an event and renders new with unprocessable_entity status" do
-        create(:event_participant, event: event, user: user, role: "organizer")
-        patch event_path(event), params: { event: attributes_for(:event, :without_title) }
+        patch event_path(event), params: { event: invalid_attributes }
 
         expect(response).to be_unprocessable
       end

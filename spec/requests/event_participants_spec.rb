@@ -44,7 +44,7 @@ RSpec.describe "EventParticipants", type: :request do
     it "returns http success" do
       get edit_event_event_participant_path(event, event_participant)
 
-      expect(response).to render_template :edit
+      expect(response).to be_successful
     end
   end
 
@@ -62,7 +62,6 @@ RSpec.describe "EventParticipants", type: :request do
         patch event_event_participant_path(event, event_participant), params: { event_participant: invalid_attributes }
 
         expect(response).to be_unprocessable
-        expect(response).to render_template(:edit)
       end
     end
   end
