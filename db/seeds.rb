@@ -13,12 +13,10 @@ users = []
   users << User.create!(email: Faker::Internet.email, name: Faker::Name.name, password: '123456', password_confirmation: '123456') if Rails.env.development?
 end
 
-10.times do
-  event = FactoryBot.create(:event, user: current_user)
+event = FactoryBot.create_list(:event, 10, user: current_user)
 
   10.times do |i|
     FactoryBot.create(:event_participant, user: users[i], event: event)
   end
 
   FactoryBot.create(:event_participant, :organizer, user: current_user, event: event)
-end

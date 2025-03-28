@@ -56,7 +56,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @event.destroy!
 
-    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed."
+    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
   end
 
   private
