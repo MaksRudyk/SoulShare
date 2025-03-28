@@ -14,6 +14,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
+    @event_songs = @event.event_songs
 
     if user_signed_in?
       @current_user_participant = current_user.event_participants.find_by(event: @event)

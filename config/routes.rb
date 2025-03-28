@@ -23,6 +23,7 @@ Rails.application.routes.draw do
         delete :leave
       end
     end
+    resources :event_songs
   end
   resources :songs
 end

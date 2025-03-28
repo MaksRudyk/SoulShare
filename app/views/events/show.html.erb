@@ -110,7 +110,19 @@
       <div class="absolute inset-px rounded-md bg-secondary"></div>
       <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
         <div class="py-3 sm:px-8 text-pretty h-full flex flex-col">
-          <h1 class="text-2xl font-bold">Songs</h1>
+          <div class="flex flex-row justify-between">
+            <div class="flex flex-row items-center">
+              <h1 class="text-2xl font-bold">Songs</h1>
+              <div class="text-xl text-gray-500 ms-4"><%= @event.event_songs.count %></div>
+            </div>
+            <%= link_to new_event_event_song_path(@event), class: "create-button" do %>
+              <i class="me-1 fa-solid fa-plus"></i>
+              Add song
+            <% end %>
+          </div>
+          <% @event_songs.each do |event_song| %>
+            <%= render event_song %>
+          <% end %>
         </div>
       </div>
     </div>
