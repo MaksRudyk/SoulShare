@@ -1,0 +1,29 @@
+@layer components {
+    .songs-container {
+      @apply relative basis-1/2 max-lg:row-start-1 h-full;
+    }
+  
+    .songs-inner {
+      @apply relative max-lg:row-start-1 h-full;
+    }
+  
+    .songs-bg {
+      @apply absolute inset-px rounded-md bg-secondary;
+    }
+  
+    .songs-content {
+      @apply relative flex h-full flex-col overflow-hidden rounded-md transition-colors;
+    }
+  
+    .songs-body {
+      @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
+    }
+  
+    .songs-title {
+      @apply text-2xl font-bold;
+    }
+  
+    .songs-overlay {
+      @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
+    }
+  }

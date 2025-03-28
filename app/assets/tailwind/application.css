@@ -9,6 +9,9 @@
 @import "./components/links.css";
 @import "./components/containers.css";
 @import "./components/navbar.css";
+@import "./components/participants.css";
+@import "./components/event_songs.css";
+
 
 @theme {
     --color-text: #160f0c;
