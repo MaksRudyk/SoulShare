@@ -1,15 +1,23 @@
 require 'rails_helper'
 
-# Specs in this file have access to a helper object that includes
-# the SongsHelper. For example:
-#
-# describe SongsHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
-RSpec.describe SongsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+
+describe SongsHelper, type: :helper do
+  describe "#rating_color" do
+    let(:song) { create(:song) }
+
+    let(:expected_colors) do
+      {
+        5 => "bg-green-500",
+        3 => "bg-yellow-500",
+        1 => "bg-red-500"
+      }
+    end
+
+    it "returns correct colors for all ratinges" do
+      expected_colors.each do |rating, color|
+        song.update!(rating: rating)
+        expect(helper.rating_color(song.rating)).to eq(color)
+      end
+    end
+  end
 end

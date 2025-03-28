@@ -5,7 +5,7 @@ RSpec.describe "Events", type: :request do
   let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:event) }
   let(:invalid_attributes) { attributes_for(:event, :without_title) }
-  let(:event_participant) { create(:event_participant, event: event, user: user, role: "organizer") }
+  let(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
 
   before do
@@ -31,8 +31,8 @@ RSpec.describe "Events", type: :request do
   describe "GET /show" do
     context "when user is not a participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, event: event, is_private: true)
-        create(:event_participant, event: event, is_private: false)
+        create(:event_participant, :private, event: event)
+        create(:event_participant, :not_private, event: event)
 
         get event_path(event)
         expect(response).to be_successful
@@ -94,7 +94,7 @@ RSpec.describe "Events", type: :request do
 
   describe "GET /edit" do
     it "returns http success" do
-      create(:event_participant, event: event, user: user, role: "organizer")
+      create(:event_participant, :organizer, event: event, user: user)
       get edit_event_path(event)
 
       expect(response).to be_successful
@@ -104,16 +104,18 @@ RSpec.describe "Events", type: :request do
   describe "PATCH /update" do
     context "when event is valid" do
       it "updates an event and redirects" do
+        create(:event_participant, :organizer, event: event, user: user)
         patch event_path(event), params: { event: valid_attributes }
 
-        expect(response).to be_redirect
+        expect(response).to redirect_to(event)
+        expect(flash[:notice]).to eq "Event was successfully updated"
       end
     end
 
     context "when event is invalid" do
       it "does not update an event and renders new with unprocessable_entity status" do
-        create(:event_participant, event: event, user: user, role: "organizer")
-        patch event_path(event), params: { event: attributes_for(:event, :without_title) }
+        create(:event_participant, :organizer, event: event, user: user)
+        patch event_path(event), params: { event: invalid_attributes }
 
         expect(response).to be_unprocessable
       end
@@ -122,9 +124,10 @@ RSpec.describe "Events", type: :request do
 
   describe "DELETE /destroy" do
     it "deletes an event and redirects" do
+      create(:event_participant, :organizer, event: event, user: user)
       delete event_path(event)
 
-      expect(response).to be_redirect
+      expect(response).to redirect_to(events_path)
     end
   end
 end
