@@ -10,12 +10,10 @@ class EventParticipantsController < ApplicationController
     @event_participant = EventParticipant.new(event_participant_params)
     @event_participant.user = current_user
 
-    respond_to do |format|
-      if @event_participant.save
-        format.html { redirect_to @event, notice: "You successfully joined the event" }
-      else
-        format.html { redirect_to @event, alert: "Error when joining event" }
-      end
+    if @event_participant.save
+      redirect_to @event, notice: "You successfully joined the event"
+    else
+      redirect_to @event, alert: "Error when joining event"
     end
   end
 
@@ -31,17 +29,15 @@ class EventParticipantsController < ApplicationController
     permitted_params = event_participant_params
     permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer? && @current_user_participant != @event_participant
 
-    respond_to do |format|
-      if @current_user_participant.organizer? || @current_user_participant.eql?(@event_participant)
-        if @event_participant.update(permitted_params)
-          format.html { redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated" }
-        else
-          format.html { render :edit, status: :unprocessable_entity }
-        end
+    if @current_user_participant.organizer? || @current_user_participant.eql?(@event_participant)
+      if @event_participant.update(permitted_params)
+        redirect_to event_path(@event_participant.event), notice: "Participant was successfully updated"
       else
-        flash[:alert] = "You can't edit this participant"
-        format.html { render :edit, status: :unprocessable_entity }
+        render :edit, status: :unprocessable_entity
       end
+    else
+      flash[:alert] = "You can't edit this participant"
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -50,9 +46,7 @@ class EventParticipantsController < ApplicationController
     @event_participant = EventParticipant.find(params[:id])
 
     @event_participant.destroy!
-    respond_to do |format|
-      format.html { redirect_to @event, notice: "You successfully deleted participant" }
-    end
+    redirect_to @event, notice: "You successfully deleted participant"
   end
 
   def leave
@@ -61,13 +55,9 @@ class EventParticipantsController < ApplicationController
 
     if @current_user_participant && !(@current_user_participant.organizer?)
       @current_user_participant.destroy!
-      respond_to do |format|
-        format.html { redirect_to @event, notice: "You successfully left the event" }
-      end
+      redirect_to @event, notice: "You successfully left the event"
     else
-      respond_to do |format|
-        format.html { redirect_to @event, alert: "You can't leave the event" }
-      end
+      redirect_to @event, alert: "You can't leave the event"
     end
   end
 
