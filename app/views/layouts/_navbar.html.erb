@@ -22,8 +22,8 @@
 
           <div class="hidden sm:ml-6 sm:block">
             <div class="flex space-x-4">
-              <a href="#" class="px-3 py-2 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white">Events</a>
-              <a href="#" class="px-3 py-2 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white">Songs</a>
+              <%= link_to("Events", "#", class: "navbar-link")%>
+              <%= link_to("Songs", "#", class: "navbar-link")%>
             </div>
           </div>
 
@@ -33,11 +33,9 @@
           <% if user_signed_in? %>
             <div data-controller="dropdown" class="relative ml-3">
 
-              <div>
-                <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="avatar-button" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
-                  <%= image_tag current_user.user_avatar, class: "rounded-full size-11" %>
-                </button>
-              </div>
+              <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="avatar-button" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                <%= image_tag current_user.user_avatar, class: "rounded-full size-11" %>
+              </button>
 
               <div class="dropdown-menu hidden" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1"
                   data-dropdown-target="menu"
@@ -54,8 +52,8 @@
 
             </div>
           <% else %>
-            <%= link_to "Log in", new_user_session_path, class: "px-4 me-3 py-1 font-medium text-primary transition-colors border-2 border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
-            <%= link_to "Sign up", new_user_registration_path, class: "px-4 py-1 font-medium text-white transition-colors border-2 bg-primary border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
+            <%= link_to "Log in", new_user_session_path, class: "log-in-button" %>
+            <%= link_to "Sign up", new_user_registration_path, class: "sign-up-button" %>
           <% end %>
         </div>
 
@@ -72,8 +70,8 @@
         data-transition-leave-end="transform opacity-0 translate-y-4">
 
       <div class="px-2 pt-2 pb-3 space-y-1">
-        <a href="#" class="block px-3 py-2 text-base font-medium rounded-md text-text hover:bg-primary hover:text-white">Events</a>
-        <a href="#" class="block px-3 py-2 text-base font-medium rounded-md text-text hover:bg-primary hover:text-white">Songs</a>
+        <%= link_to("Events", "#", class: "block navbar-link")%>
+        <%= link_to("Songs", "#", class: "block navbar-link")%>
       </div>
 
     </div>
