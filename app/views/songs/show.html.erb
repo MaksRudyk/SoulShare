@@ -7,14 +7,28 @@
   <div class="song-card-background"></div>
   <div class="song-card-content hover:bg-inherit">
     <div class="song-card-inner">
-      <div data-controller="dropdown" class="relative ml-3">
 
-        <div class="actions-button">
-          <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="song-action-button" aria-expanded="false" aria-haspopup="true">
-            Actions
-          </button>
+      <div class="flex flex-row justify-between">
+
+        <div>
+
+          <div class="flex flex-row">
+            <div class="text-2xl font-bold tracking-tight max-lg:text-center"><%= @song.title %></div>
+            <div class="ms-2 text-gray-500 max-lg:text-center text-lg"><i class="fa-solid fa-star"></i><%= @song.rating %></div>
+          </div>
+
+          <div class="mt-2 text-gray-500 max-lg:text-center">Author: <%= @song.author %></div>
+          <div class="mt-2 text-gray-500 max-lg:text-center">Genre: <%= @song.genre %></div>
         </div>
-        <div class="absolute left-1/2 -translate-x-1/2 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="song-action-button" tabindex="-1"
+
+        <div data-controller="dropdown" class="relative ml-3">
+
+          <div class="actions-button">
+            <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="song-action-button" aria-expanded="false" aria-haspopup="true">
+              Actions
+            </button>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="song-action-button" tabindex="-1"
                   data-dropdown-target="menu"
                   data-transition-enter="transition ease-out duration-100"
                   data-transition-enter-start="transform opacity-0 scale-95"
@@ -23,23 +37,24 @@
                   data-transition-leave-start="transform opacity-100 scale-100"
                   data-transition-leave-end="transform opacity-0 scale-95">
 
-          <%= link_to edit_song_path(@song), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
-            <i class="fa-solid fa-pen text-primary me-1"></i>
-            Edit this song
-          <% end %>
+            <%= link_to edit_song_path(@song), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-pen text-primary me-1"></i>
+              Edit this song
+            <% end %>
 
-          <%= link_to @song, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
-            <i class="fa-solid fa-trash text-primary me-1"></i>
-            Destroy this song
-          <% end %>
+            <%= link_to @song, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+              <i class="fa-solid fa-trash text-primary me-1"></i>
+              Destroy this song
+            <% end %>
+          </div>
         </div>
-      </div>
-      <div class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= @song.title %></div>
 
-      <div class="mt-2 text-sm/6 text-gray-600 max-lg:text-center">Author: <%= @song.author %></div>
-      <div class="mt-2 text-sm/6 text-gray-600 max-lg:text-center">Genre: <%= @song.genre %></div>
-      <div class="mt-2 text-sm/6 text-gray-600 max-lg:text-center"><i class="fa-solid fa-star"></i><%= @song.rating %></div>
-      <%= simple_format(@song.lyrics) %>
+      </div>
+
+      <div class="mx-5 text-center">
+        <p class="font-bold text-2xl mb-2">Lyrics</p>
+        <%= simple_format(@song.lyrics) %>
+      </div>
 
     </div>
   </div>

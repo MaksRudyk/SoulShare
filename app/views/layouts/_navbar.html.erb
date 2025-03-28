@@ -75,8 +75,9 @@
         <%= link_to "Events", events_path, class: "px-3 py-2 mb-0 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white" %>
         <%= link_to "Songs", songs_path, class: "px-3 py-2 mb-0 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white" %>
       </div>
-      <%= link_to "Log in", new_user_session_path, class: "px-4 py-1 font-medium text-primary transition-colors border-2 border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
-
+      <% unless user_signed_in? %>
+        <%= link_to "Log in", new_user_session_path, class: "px-4 py-1 font-medium text-primary transition-colors border-2 border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white" %>
+      <% end %>
     </div>
 
   </div>

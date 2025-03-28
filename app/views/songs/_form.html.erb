@@ -1,36 +1,20 @@
-<%= form_with(model: song) do |form| %>
-  <% if song.errors.any? %>
-    <div style="color: red">
-      <ul>
-        <% song.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<%= simple_form_for(@song) do |f| %>
+  <%= f.input :title,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
 
-  <div class="mt-3">
-    <%= form.label :title, class: "block font-medium text-sm/6" %>
-    <%= form.text_field :title, class: "text-field" %>
-  </div>
+  <%= f.input :author,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
 
-  <div class="mt-3">
-    <%= form.label :author, class: "block font-medium text-sm/6" %>
-    <%= form.text_field :author, class: "text-field" %>
-  </div>
+  <%= f.input :genre,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
 
-  <div class="mt-3">
-    <%= form.label :genre, class: "block font-medium text-sm/6" %>
-    <%= form.text_field :genre, class: "text-field" %>
-  </div>
+  <%= f.input :lyrics,
+              as: :text,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
 
-  <div class="mt-3">
-    <%= form.label :lyrics, class: "block font-medium text-sm/6" %>
-    <%= form.text_area :lyrics, class: "text-field" %>
-  </div>
-
-  <div class="mt-10">
-    <%= form.submit class: "submit-button" %>
-  </div>
-
+  <%= f.button :submit, class: "submit-button mt-10" %>
 <% end %>
