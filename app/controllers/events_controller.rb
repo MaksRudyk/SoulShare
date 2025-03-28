@@ -30,13 +30,11 @@ class EventsController < ApplicationController
     @event = Event.new(event_params)
     @event.user = current_user
 
-    respond_to do |format|
-      if @event.save
-        EventParticipant.create(user: current_user, role: "organizer", event: @event)
-        format.html { redirect_to @event, notice: "Event was successfully created" }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-      end
+    if @event.save
+      EventParticipant.create(user: current_user, role: "organizer", event: @event)
+      redirect_to @event, notice: "Event was successfully created"
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -47,12 +45,10 @@ class EventsController < ApplicationController
   def update
     @event = Event.find(params[:id])
 
-    respond_to do |format|
-      if @event.update(event_params)
-        format.html { redirect_to @event, notice: "Event was successfully updated" }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-      end
+    if @event.update(event_params)
+      redirect_to @event, notice: "Event was successfully updated"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -60,9 +56,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @event.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed" }
-    end
+    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed."
   end
 
   private

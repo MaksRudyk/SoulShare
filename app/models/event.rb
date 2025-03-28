@@ -23,7 +23,7 @@ class Event < ApplicationRecord
   validate :starts_at_must_be_before_ends_at
 
   def starts_at_must_be_before_ends_at
-    return unless starts_at.present? && ends_at.present? && starts_at >= ends_at
+    return if starts_at.blank? || ends_at.blank? || starts_at < ends_at
 
     errors.add(:starts_at, "needs to be earlier than ending of event")
   end
