@@ -1,15 +1,13 @@
-<div class="centered-container">
-  <div class="mt-10 flex flex-col">
+<div class="mt-10 flex flex-col">
 
-    <div>
-      <h1 class="text-4xl font-bold text-center">Edit event</h1>
-      <%= render "form", event: @event %>
-    </div>
-
-    <div class="mt-5 flex flex-row justify-between">
-      <%= link_to "Show this event", @event, class: "text-gray-500 hover:text-accent" %>
-      <%= link_to "Back to events", events_path, class: "text-gray-500 hover:text-accent" %>
-    </div>
-
+  <div>
+    <h1 class="text-4xl font-bold text-center">Edit event</h1>
+    <%= render "events/partials/form", event: @event %>
   </div>
+
+  <div class="edit-event-links">
+    <%= link_to "Show this event", @event, class: "text-gray-500 hover:text-accent" %>
+    <%= link_to "Back to events", events_path, class: "text-gray-500 hover:text-accent" %>
+  </div>
+
 </div>

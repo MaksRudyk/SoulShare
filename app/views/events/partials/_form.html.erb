@@ -1,13 +1,4 @@
 <%= simple_form_for(event) do |f| %>
-  <% if event.errors.any? %>
-    <div style="color: red">
-      <ul>
-        <% event.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
 
   <%= f.input :title,
                 label_html: { class: "block font-medium text-sm/6" },

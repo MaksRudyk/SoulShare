@@ -9,6 +9,4 @@
 #   end
 user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456') if Rails.env.development?
 
-10.times do
-  FactoryBot.create(:event, user: user)
-end
+FactoryBot.create_list(:event, 10, user: user)

@@ -1,11 +1,9 @@
-<div class="centered-container">
-  <div class="flex flex-row justify-between mb-10">
-    <h1 class="text-4xl font-bold text-center">Events</h1>
-    <%= link_to "New event", new_event_path, class: "create-button" %>
-  </div>
-  <div id="events" class="event-grid">
+<div class="flex flex-row justify-between mb-10">
+  <h1 class="text-4xl font-bold text-center">Events</h1>
+  <%= link_to "New event", new_event_path, class: "create-button" %>
+</div>
+<div id="events" class="event-grid">
 
-    <%= render @events %>
+  <%= render partial: 'events/partials/event', collection: @events %>
 
-  </div>
 </div>
