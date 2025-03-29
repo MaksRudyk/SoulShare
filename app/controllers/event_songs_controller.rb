@@ -1,5 +1,6 @@
 class EventSongsController < ApplicationController
   before_action :authenticate_user!
+  before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def new
     @event = Event.find(params[:event_id])
@@ -48,6 +49,15 @@ class EventSongsController < ApplicationController
 
   def resource
     @event_song ||= EventSong.find(params[:id])
+  end
+
+  def check_role
+    event = Event.find(params[:event_id])
+    current_user_participant = current_user.event_participants.find_by(event: event)
+
+    return if current_user_participant.present? && current_user_participant.role != "guest"
+
+    redirect_to event, notice: "You don't have permission to edit this event song"
   end
 
   def event_song_params

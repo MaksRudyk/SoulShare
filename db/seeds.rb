@@ -18,6 +18,6 @@ songs = FactoryBot.create_list(:song, 10, user: current_user)
 
   10.times do |j|
     FactoryBot.create(:event_participant, user: users[j], event: events[i])
-    FactoryBot.create(:event_song, event_participant: current_user_participant, event: events[i], song: songs[j])
+    FactoryBot.create(:event_song, event_participant: current_user_participant, event: events[i], song: songs[j], order: j+1)
   end
 end

@@ -7,22 +7,17 @@
   <div class="song-card-background"></div>
   <div class="song-card-content hover:bg-inherit">
     <div class="song-card-inner">
-
-      <div class="flex flex-row justify-between">
-
-        <div class="flex flex-col">
-
-          <div class="flex flex-row items-center">
-            <div class="text-2xl font-bold tracking-tight max-lg:text-center"><%= @song.title %></div>
-            <div class="ms-5 text-gray-500 max-lg:text-center text-lg"><i class="fa-solid fa-star me-1"></i><%= @song.rating %></div>
+      <div class="song-details-row">
+        <div class="song-info-column">
+          <div class="song-title-rating-row">
+            <div class="song-title"><%= @song.title %></div>
+            <div class="song-rating"><i class="fa-solid fa-star me-1"></i><%= @song.rating %></div>
           </div>
-
-          <div class="mt-2 text-gray-500 max-lg:text-center">Author: <%= @song.author %></div>
-          <div class="mt-2 text-gray-500 max-lg:text-center">Genre: <%= @song.genre %></div>
+          <div class="song-author">Author: <%= @song.author %></div>
+          <div class="song-genre">Genre: <%= @song.genre %></div>
         </div>
 
         <div data-controller="dropdown" class="relative ml-3">
-
           <div class="actions-button">
             <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="song-action-button" aria-expanded="false" aria-haspopup="true">
               Actions
@@ -36,26 +31,22 @@
                   data-transition-leave="transition ease-in duration-75"
                   data-transition-leave-start="transform opacity-100 scale-100"
                   data-transition-leave-end="transform opacity-0 scale-95">
-
             <%= link_to edit_song_path(@song), class: "dropdown-item" do %>
               <i class="fa-solid fa-pen text-primary me-1"></i>
               Edit this song
             <% end %>
-
             <%= link_to @song, data: { "turbo-method": :delete }, class: "dropdown-item" do %>
               <i class="fa-solid fa-trash text-primary me-1"></i>
               Destroy this song
             <% end %>
           </div>
         </div>
-
       </div>
 
-      <div class="mx-5 text-center">
-        <p class="font-bold text-2xl mb-2">Lyrics</p>
+      <div class="lyrics-section">
+        <p class="lyrics-title">Lyrics</p>
         <%= simple_format(@song.lyrics) %>
       </div>
-
     </div>
   </div>
   <div class="song-card-overlay"></div>

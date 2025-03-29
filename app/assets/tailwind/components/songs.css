@@ -26,4 +26,41 @@
   .song-card-overlay {
     @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
   }
+
+  .song-details-row {
+    @apply flex flex-row justify-between;
+  }
+  
+  .song-info-column {
+    @apply flex flex-col;
+  }
+  
+  .song-title-rating-row {
+    @apply flex flex-row items-center;
+  }
+  
+  .song-title {
+    @apply text-2xl font-bold tracking-tight max-lg:text-center;
+  }
+  
+  .song-rating {
+    @apply ms-5 text-gray-500 max-lg:text-center text-lg;
+  }
+  
+  .song-author {
+    @apply mt-2 text-gray-500 max-lg:text-center;
+  }
+  
+  .song-genre {
+    @apply mt-2 text-gray-500 max-lg:text-center;
+  }
+  
+  .lyrics-section {
+    @apply mx-5 text-center;
+  }
+  
+  .lyrics-title {
+    @apply font-bold text-2xl mb-2;
+  }
+
 }

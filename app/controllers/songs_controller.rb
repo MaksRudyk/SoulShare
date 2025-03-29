@@ -17,12 +17,10 @@ class SongsController < ApplicationController
     @song = Song.new(song_params)
     @song.user = current_user
 
-    respond_to do |format|
-      if @song.save
-        format.html { redirect_to @song, notice: "Song was successfully created" }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-      end
+    if @song.save
+      redirect_to @song, notice: "Song was successfully created"
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -33,12 +31,10 @@ class SongsController < ApplicationController
   def update
     @song = Song.find(params[:id])
 
-    respond_to do |format|
-      if @song.update(song_params)
-        format.html { redirect_to @song, notice: "Song was successfully updated" }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-      end
+    if @song.update(song_params)
+      redirect_to @song, notice: "Song was successfully updated"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -46,9 +42,8 @@ class SongsController < ApplicationController
     @song = Song.find(params[:id])
 
     @song.destroy!
-    respond_to do |format|
-      format.html { redirect_to songs_path, status: :see_other, notice: "Song was successfully destroyed" }
-    end
+
+    redirect_to songs_path, status: :see_other, notice: "Song was successfully destroyed"
   end
 
   private
