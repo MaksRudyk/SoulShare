@@ -9,6 +9,13 @@ class EventParticipant < ApplicationRecord
 
   enum :role, organizer: "organizer", performer: "performer", moderator: "moderator", guest: "guest"
 
+  ORGANIZER = "organizer".freeze
+  PERFORMER = "performer".freeze
+  MODERATOR = "moderator".freeze
+  GUEST = "guest".freeze
+  PRIVATE = true.freeze
+  NOT_PRIVATE = false.freeze
+
   validates :role, presence: true, inclusion: { in: roles.keys }
   validates :event, uniqueness: { scope: :user, message: "already joined this event" }
 end
