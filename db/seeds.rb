@@ -8,18 +8,13 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456') if Rails.env.development?
-users = []
-10.times do
-  users << User.create!(email: Faker::Internet.email, name: Faker::Name.name, password: '123456', password_confirmation: '123456') if Rails.env.development?
-end
 
-10.times do
-  event = FactoryBot.create(:event, user: current_user)
-  FactoryBot.create(:song, user: current_user)
+users = FactoryBot.create_list(:user, 10)
+events = FactoryBot.create_list(:event, 10, user: current_user)
 
-  10.times do |i|
-    FactoryBot.create(:event_participant, user: users[i], event: event)
+10.times do |i|
+  10.times do |j|
+    FactoryBot.create(:event_participant, user: users[j], event: events[i])
   end
-
-  FactoryBot.create(:event_participant, :organizer, user: current_user, event: event)
+  FactoryBot.create(:event_participant, :organizer, user: current_user, event: events[i])
 end

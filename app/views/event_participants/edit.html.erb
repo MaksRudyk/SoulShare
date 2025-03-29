@@ -8,7 +8,7 @@
 
     <div>
       <h1 class="text-4xl font-bold text-center mb-5">Edit participant <%= @event_participant.user.name %></h1>
-      <%= render "form", event: @event, event_participant: @event_participant %>
+      <%= render "event_participants/partials/form", event: @event, event_participant: @event_participant %>
     </div>
 
   </div>

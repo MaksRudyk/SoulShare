@@ -1,0 +1,25 @@
+<% if user_signed_in? %>
+  <div class="my-5">
+    <% if @current_user_participant.nil? %>
+      <%= render "event_participants/partials/join_button", locals: { event: @event, event_participant: @event_participant } %>
+    <% else %>
+      <%= link_to "Leave this event", leave_event_event_participant_path(@event, @current_user_participant), data: { "turbo-method": :delete }, class: "submit-button" %>
+      <div class="profile-container">
+        <div class="profile-inner">
+          <div class="profile-bg"></div>
+          <div class="profile-content">
+            <div class="profile-body">
+              <div class="profile-title">Your profile in this event:</div>
+              <%= render "event_participants/partials/event_participant", event_participant: @current_user_participant %>
+            </div>
+          </div>
+        </div>
+        <div class="profile-overlay"></div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="my-5">
+    You need to sign in to join this event
+  </div>
+<% end %>

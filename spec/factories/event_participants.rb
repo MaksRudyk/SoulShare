@@ -15,19 +15,20 @@ FactoryBot.define do
     end
 
     trait :organizer do
-      role { "organizer" }
+      role { EventParticipant::ORGANIZER }
+      is_private { EventParticipant::NOT_PRIVATE }
     end
 
     trait :guest do
-      role { "guest" }
+      role { EventParticipant::GUEST }
     end
 
     trait :private do
-      is_private { true }
+      is_private { EventParticipant::PRIVATE }
     end
 
     trait :not_private do
-      is_private { false }
+      is_private { EventParticipant::NOT_PRIVATE }
     end
   end
 end
