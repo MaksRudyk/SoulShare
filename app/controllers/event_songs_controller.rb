@@ -48,7 +48,7 @@ class EventSongsController < ApplicationController
   private
 
   def resource
-    @event_song ||= EventSong.find(params[:id])
+    EventSong.find(params[:id])
   end
 
   def check_role

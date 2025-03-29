@@ -73,7 +73,7 @@ class EventParticipantsController < ApplicationController
   end
 
   def resource
-    @event_participant ||= EventParticipant.find(params[:id])
+    EventParticipant.find(params[:id])
   end
 
   def event_participant_params

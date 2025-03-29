@@ -41,10 +41,21 @@ RSpec.describe "EventParticipants", type: :request do
   end
 
   describe "GET /edit" do
+    let(:other_user) { create(:user) }
+    let(:other_event_participant) { create(:event_participant, :guest, event: event, user: other_user) }
+
     it "returns http success" do
       get edit_event_event_participant_path(event, event_participant)
 
       expect(response).to be_successful
+    end
+
+    it "redirects to event when not an organizer" do
+      event_participant.update(role: "guest")
+      get edit_event_event_participant_path(event, other_event_participant)
+
+      expect(response).to redirect_to(event)
+      expect(flash[:notice]).to eq "You are not organizer of this event"
     end
   end
 
