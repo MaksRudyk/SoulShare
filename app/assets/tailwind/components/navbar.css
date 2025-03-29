@@ -21,7 +21,7 @@
     }
   
     .navbar-icon-opened {
-      @apply hidden stroke-primary size-6;
+      @apply stroke-primary size-6;
     }
   
     .navbar-main {
@@ -53,7 +53,7 @@
     }
 
     .mobile-menu {
-      @apply hidden sm:hidden;
+      @apply sm:hidden;
     }
   
     .mobile-menu-links {

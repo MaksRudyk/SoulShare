@@ -1,11 +1,18 @@
 <div id="<%= dom_id event_song %>" class="h-full">
   <div class="flex flex-row justify-between items-center mt-3 rounded-md py-3 px-3">
     <div class="flex flex-row items-center w-full">
+      <div class="text-gray-500">
+        <%= event_song.order %>.
+      </div>
       <div class="ms-3 font-medium flex flex-col w-full">
         <%= event_song.song.title %>
       </div>
       <div class="text-gray-500 ms-1">
-        Something
+        <% if event_song.is_performed? %>
+          Performed
+        <% else %>
+          <p class="text-nowrap">In queue</p>
+        <% end %>
       </div>
     </div>
     <% if user_signed_in? && @current_user_participant.present? && !(@current_user_participant.guest?) %>
@@ -15,7 +22,7 @@
           <i class="fa-solid fa-ellipsis-vertical fa-lg"></i>
         </div>
 
-        <div class="absolute md:left-1/2 md:-translate-x-1/2 right-0 z-10 hidden w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden" role="menu" aria-orientation="vertical" aria-labelledby="event-action-button" tabindex="-1"
+        <div class="dropdown-menu-centered hidden" role="menu" aria-orientation="vertical" aria-labelledby="event-action-button" tabindex="-1"
                   data-dropdown-target="menu"
                   data-transition-enter="transition ease-out duration-100"
                   data-transition-enter-start="transform opacity-0 scale-95"
@@ -23,13 +30,13 @@
                   data-transition-leave="transition ease-in duration-75"
                   data-transition-leave-start="transform opacity-100 scale-100"
                   data-transition-leave-end="transform opacity-0 scale-95">
-          <%= link_to edit_event_event_song_path(event_song.event, event_song), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+          <%= link_to edit_event_event_song_path(event_song.event, event_song), class: "dropdown-item" do %>
             <i class="fa-solid fa-pen text-primary me-1"></i>
-            Edit this event song
+            Edit event song
           <% end %>
-          <%= link_to event_event_song_path(event_song.event, event_song), data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" do %>
+          <%= link_to event_event_song_path(event_song.event, event_song), data: { "turbo-method": :delete }, class: "dropdown-item" do %>
             <i class="fa-solid fa-trash text-primary me-1"></i>
-            Destroy this event song
+            Delete event song
           <% end %>
         </div>
 

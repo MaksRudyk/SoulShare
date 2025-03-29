@@ -97,7 +97,6 @@ RSpec.describe "Events", type: :request do
   describe "PATCH /update" do
     context "when event is valid" do
       it "updates an event and redirects" do
-        create(:event_participant, :organizer, event: event, user: user)
         patch event_path(event), params: { event: valid_attributes }
 
         expect(response).to redirect_to(event)
@@ -116,7 +115,6 @@ RSpec.describe "Events", type: :request do
 
   describe "DELETE /destroy" do
     it "deletes an event and redirects" do
-      create(:event_participant, :organizer, event: event, user: user)
       delete event_path(event)
 
       expect(response).to redirect_to(events_path)

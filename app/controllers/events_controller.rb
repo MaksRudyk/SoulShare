@@ -14,7 +14,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
-    @event_songs = @event.event_songs
+    @event_songs = @event.event_songs.order(:order)
     @current_user_participant = current_user_participant
     @event_participants = @event.visible_participants_for(@current_user_participant)
   end

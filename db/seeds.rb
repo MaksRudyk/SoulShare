@@ -11,10 +11,13 @@ current_user = User.create!(email: 'user@example.com', name: "Username", passwor
 
 users = FactoryBot.create_list(:user, 10)
 events = FactoryBot.create_list(:event, 10, user: current_user)
+songs = FactoryBot.create_list(:song, 10, user: current_user)
 
 10.times do |i|
+  current_user_participant = FactoryBot.create(:event_participant, :organizer, user: current_user, event: events[i])
+
   10.times do |j|
     FactoryBot.create(:event_participant, user: users[j], event: events[i])
+    FactoryBot.create(:event_song, event_participant: current_user_participant, event: events[i], song: songs[j])
   end
-  FactoryBot.create(:event_participant, :organizer, user: current_user, event: events[i])
 end

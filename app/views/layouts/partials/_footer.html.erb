@@ -5,17 +5,17 @@
     <p class="text-sm">© Copyright <%= Time.now.year %>. All Rights Reserved.</p>
 
     <div class="flex -mx-2">
-      <a href="https://github.com/" class="footer-icons">
+      <%= link_to "https://github.com/", class: "footer-icons" do %>
         <i class="fa-brands fa-github fa-lg"></i>
-      </a>
+      <% end %>
 
-      <a href="https://instagram.com/" class="footer-icons">
+      <%= link_to "https://instagram.com/", class: "footer-icons" do %>
         <i class="fa-brands fa-instagram fa-lg"></i>
-      </a>
+      <% end %>
 
-      <a href="https://reddit.com/" class="footer-icons">
+      <%= link_to "https://reddit.com/", class: "footer-icons" do %>
         <i class="fa-brands fa-reddit fa-lg"></i>
-      </a>
+      <% end %>
     </div>
   </div>
 </footer>

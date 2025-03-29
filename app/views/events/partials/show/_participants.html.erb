@@ -8,9 +8,7 @@
           <div class="participants-count"><%= @event_participants_count %></div>
         </div>
         <% unless @event_participants.empty? %>
-          <% @event_participants.each do |event_participant| %>
-            <%= render "event_participants/partials/event_participant", event_participant: event_participant %>
-          <% end %>
+          <%= render partial: "event_participants/partials/event_participant", collection: @event_participants %>
         <% else %>
           <% if @event_participants_count.eql?(0) %>
             <div class="participants-empty-message">

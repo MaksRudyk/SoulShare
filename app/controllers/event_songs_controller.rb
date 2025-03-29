@@ -2,8 +2,8 @@ class EventSongsController < ApplicationController
   before_action :authenticate_user!
 
   def new
-    @event_song = EventSong.new
     @event = Event.find(params[:event_id])
+    @event_song = EventSong.new
   end
 
   def create
@@ -13,41 +13,42 @@ class EventSongsController < ApplicationController
     @event_song.event_participant = @current_user_participant
     @event_song.event = @event
 
-    respond_to do |format|
-      if @event_song.save
-        format.html { redirect_to @event, notice: "Event song was successfully created" }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-      end
+    if @event_song.save
+      redirect_to @event, notice: "Event song was successfully created"
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @event_song = EventSong.find(params[:id])
+    @event = Event.find(params[:event_id])
+    @event_song = resource
   end
 
   def update
-    @event_song = EventSong.find(params[:id])
+    @event = Event.find(params[:event_id])
+    @event_song = resource
 
-    respond_to do |format|
-      if @event_song.update(event_song_params)
-        format.html { redirect_to @event_song, notice: "Event song was successfully updated" }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-      end
+    if @event_song.update(event_song_params)
+      redirect_to @event, notice: "Event song was successfully updated"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @event_song = EventSong.find(params[:id])
+    @event = Event.find(params[:event_id])
+    @event_song = resource
 
     @event_song.destroy!
-    respond_to do |format|
-      format.html { redirect_to event_songs_path, status: :see_other, notice: "EventSong was successfully destroyed" }
-    end
+    redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
   end
 
   private
+
+  def resource
+    @event_song ||= EventSong.find(params[:id])
+  end
 
   def event_song_params
     params.require(:event_song).permit(:is_performed, :order, :song_id)

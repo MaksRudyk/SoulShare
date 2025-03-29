@@ -12,15 +12,27 @@
     }
   
     .songs-content {
-      @apply relative flex h-full flex-col overflow-hidden rounded-md transition-colors;
+      @apply relative flex h-full flex-col rounded-md transition-colors;
     }
   
     .songs-body {
       @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
     }
+
+    .songs-header {
+      @apply flex flex-row justify-between;
+    }
+
+    .songs-header-inner {
+      @apply flex flex-row items-center;
+    }
   
     .songs-title {
       @apply text-2xl font-bold;
+    }
+
+    .songs-count {
+      @apply text-xl text-gray-500 ms-4;
     }
   
     .songs-overlay {

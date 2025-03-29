@@ -1,7 +1,7 @@
 @layer components {
 
   .centered-container {
-    @apply flex flex-col justify-center min-h-full px-6 lg:px-8
+    @apply flex flex-col min-h-full lg:px-8;
   }
 
 }

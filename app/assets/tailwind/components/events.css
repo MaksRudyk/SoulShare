@@ -36,7 +36,7 @@
   }
 
   .event-content {
-    @apply relative flex h-full flex-col overflow-hidden rounded-md transition-colors;
+    @apply relative flex h-full flex-col rounded-md transition-colors;
   }
 
   .event-body {
