@@ -2,7 +2,7 @@ class EventsController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :show ]
 
   def index
-    @events = Event.all
+    @events = collection
   end
 
   def new
@@ -10,12 +10,11 @@ class EventsController < ApplicationController
   end
 
   def show
-    @event = Event.find(params[:id])
+    @event = resource
   end
 
   def create
-    @event = Event.new(event_params)
-    @event.user = current_user
+    @event = current_user.events.new(event_params)
 
     if @event.save
       redirect_to @event, notice: "Event was successfully created."
@@ -46,6 +45,14 @@ class EventsController < ApplicationController
   end
 
   private
+
+  def collection
+    Event.all
+  end
+
+  def resource
+    Event.find(params[:id])
+  end
 
   def event_params
     params.require(:event).permit(:title, :description, :starts_at, :ends_at)

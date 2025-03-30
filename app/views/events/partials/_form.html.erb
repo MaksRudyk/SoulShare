@@ -9,21 +9,15 @@
                 label_html: { class: "block font-medium text-sm/6" },
                 input_html: { class: "text-field" } %>
 
-  <div class="sm:flex sm:flex-row mt-3">
-    <div class="basis-1/2 sm:me-3">
-      <%= f.input :starts_at,
-                  as: :datetime,
-                  label_html: { class: "block font-medium text-sm/6" },
-                  input_html: { class: "text-field" } %>
-    </div>
+  <%= f.input :starts_at,
+                as: :datetime,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
 
-    <div class="basis-1/2 sm:ms-3">
-      <%= f.input :ends_at,
-                  as: :datetime,
-                  label_html: { class: "block font-medium text-sm/6" },
-                  input_html: { class: "text-field" } %>
-    </div>
-  </div>
+  <%= f.input :ends_at,
+                as: :datetime,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
 
   <%= f.button :submit, class: "submit-button mt-10" %>
 
