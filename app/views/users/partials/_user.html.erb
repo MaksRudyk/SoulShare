@@ -1,21 +1,19 @@
-<div id="<%= dom_id user %>" class="event-card">
+<div id="<%= dom_id user %>">
   <%= link_to impersonate_user_path(user), data: { turbo_method: :post } do %>
-    <div class="users-container">
-      <div class="users-inner">
-        <div class="users-bg"></div>
-        <div class="users-content">
-          <div class="users-body">
+    <div class="user-container">
+      <div class="user-inner">
+        <div class="user-bg"></div>
+        <div class="user-content">
+          <div class="user-body">
 
-            <div class="font-medium flex flex-row justify-between">
+            <div class="user-header">
 
               <div class="truncate">
                 <%= user.name%>
               </div>
 
               <% if user.admin? %>
-                <div class="text-sm text-gray-500">
-                  <i class="fa-solid fa-shield-halved fa-lg"></i>
-                </div>
+                  <i class="fa-solid fa-shield-halved fa-lg text-gray-500"></i>
               <% end %>
 
             </div>
@@ -27,7 +25,7 @@
           </div>
         </div>
       </div>
-      <div class="users-overlay"></div>
+      <div class="user-overlay"></div>
     </div>
   <% end %>
 </div>
