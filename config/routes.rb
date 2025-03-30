@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "users/index"
   devise_for :users, controllers: { sessions: "users/sessions" }
 
   devise_scope :user do
@@ -16,6 +17,11 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  resources :users, only: [ :index ] do
+    post :impersonate, on: :member
+    post :stop_impersonating, on: :collection
+  end
 
   resources :events do
     resources :event_participants do

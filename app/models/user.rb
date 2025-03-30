@@ -12,7 +12,12 @@ class User < ApplicationRecord
   has_many :events, dependent: :restrict_with_error
   has_one_attached :avatar
 
+  enum :role, user: "user", admin: "admin"
+
   validates :name, presence: true, length: { in: 2..100 }
+
+  USER =  "user".freeze
+  ADMIN = "admin".freeze
 
   after_commit :add_default_avatar, on: [ :create, :update ]
 

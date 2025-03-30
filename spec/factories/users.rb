@@ -6,6 +6,10 @@ FactoryBot.define do
     password { Faker::Internet.password(min_length: 6) }
     bio { "Test bio" }
 
+    trait :admin do
+      role { User::ADMIN }
+    end
+
     trait :without_name do
       name { nil }
     end
