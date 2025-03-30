@@ -1,0 +1,14 @@
+@layer components {
+
+    .index-header {
+        @apply flex flex-row justify-between mb-10 items-center;
+    }
+
+    .index-header-inner {
+        @apply flex flex-row items-center;
+    }
+
+    .index-header-title {
+        @apply text-4xl font-bold text-center;
+    }
+}
