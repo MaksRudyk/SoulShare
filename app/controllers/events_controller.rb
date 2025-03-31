@@ -51,7 +51,7 @@ class EventsController < ApplicationController
   end
 
   def resource
-    Event.find(params[:id])
+    collection.find(params[:id])
   end
 
   def event_params
