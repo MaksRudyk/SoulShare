@@ -50,8 +50,11 @@ RSpec.describe "EventParticipants", type: :request do
       expect(response).to be_successful
     end
 
-    it "redirects to event when not an organizer" do
+    before do
       event_participant.update(role: "guest")
+    end
+
+    it "redirects to event when not an organizer" do
       get edit_event_event_participant_path(event, other_event_participant)
 
       expect(response).to redirect_to(event)
