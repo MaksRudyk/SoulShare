@@ -8,4 +8,9 @@
     @apply absolute left-1/2 -translate-x-1/2 z-10 w-48 py-1 mt-2 origin-top-right rounded-md shadow-lg bg-background ring-1 ring-black/5 focus:outline-hidden;
   }
 
+  .dropdown-item {
+    @apply block px-4 py-2 text-sm text-text hover:bg-neutral-300;
+  }
+
 }
+
