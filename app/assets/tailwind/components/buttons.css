@@ -12,6 +12,18 @@
     @apply flex w-full justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
 
+  .create-button {
+    @apply flex w-25 items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .show-buttons a, .show-buttons button {
+    @apply flex w-35 items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .actions-button a, .actions-button button {
+    @apply flex sm:w-35 w-full items-center justify-center transition-colors rounded-md bg-primary px-3 py-1.5 text-sm/6 font-semibold text-background shadow-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  
   .sign-up-button {
     @apply px-4 py-1 font-medium text-white transition-colors border-2 bg-primary border-primary rounded-md hover:bg-accent hover:border-accent hover:text-white;
   }

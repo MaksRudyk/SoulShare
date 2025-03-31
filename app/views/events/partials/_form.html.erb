@@ -1,0 +1,24 @@
+<%= simple_form_for(event) do |f| %>
+
+  <%= f.input :title,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
+
+  <%= f.input :description,
+                as: :text,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
+
+  <%= f.input :starts_at,
+                as: :datetime,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
+
+  <%= f.input :ends_at,
+                as: :datetime,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
+
+  <%= f.button :submit, class: "submit-button mt-10" %>
+
+<% end %>

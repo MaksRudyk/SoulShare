@@ -24,10 +24,12 @@
 
     <%= render 'layouts/partials/shared/navbar' %>
 
-    <main class="container px-5 mx-auto mt-6">
+    <main class="container xl:px-50 mx-auto mt-6">
       <p class="notice"><%= notice %></p>
       <p class="alert"><%= alert %></p>
-      <%= yield %>
+      <div class="centered-container">
+        <%= yield %>
+      </div>
     </main>
 
   </body>
