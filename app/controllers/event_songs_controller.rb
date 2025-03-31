@@ -47,8 +47,12 @@ class EventSongsController < ApplicationController
 
   private
 
+  def collection
+    EventSong.all
+  end
+
   def resource
-    EventSong.find(params[:id])
+    collection.find(params[:id])
   end
 
   def check_role
