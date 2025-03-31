@@ -6,7 +6,6 @@
 @import "./components/links.css";
 @import "./components/containers.css";
 
-
 @theme {
     --color-text: #160f0c;
     --color-background: #faf5f2;
