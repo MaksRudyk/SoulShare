@@ -21,5 +21,13 @@ RSpec.describe Event, type: :model do
     it 'is not valid without a user' do
       expect(build(:event, :without_user)).to be_invalid
     end
+
+    it 'is not valid with past times' do
+      expect(build(:event, :with_past_times)).to be_invalid
+    end
+
+    it 'is not valid with ends_at earlier than start_at' do
+      expect(build(:event, :ends_at_earlier_starts_at)).to be_invalid
+    end
   end
 end
