@@ -24,11 +24,11 @@ class EventsController < ApplicationController
   end
 
   def edit
-    @event = Event.find(params[:id])
+    @event = resource
   end
 
   def update
-    @event = Event.find(params[:id])
+    @event = resource
 
     if @event.update(event_params)
       redirect_to @event, notice: "Event was successfully updated."
@@ -38,7 +38,7 @@ class EventsController < ApplicationController
   end
 
   def destroy
-    @event = Event.find(params[:id])
+    @event = resource
     @event.destroy!
 
     redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed."
