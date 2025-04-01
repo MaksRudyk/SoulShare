@@ -28,11 +28,13 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "GET /show" do
+    before do
+      create(:event_participant, :private, event: event)
+      create(:event_participant, :not_private, event: event)
+    end
+
     context "when user is not a participant" do
       it "returns http success and excludes private participants" do
-        create(:event_participant, :private, event: event)
-        create(:event_participant, :not_private, event: event)
-
         get event_path(event)
 
         expect(response).to be_successful
@@ -43,9 +45,6 @@ RSpec.describe "Events", type: :request do
 
     context "when user is an organizer" do
       it "returns http success and includes all participants" do
-        create(:event_participant, :private, event: event)
-        create(:event_participant, :not_private, event: event)
-
         get event_path(event)
 
         expect(response).to be_successful
@@ -54,11 +53,11 @@ RSpec.describe "Events", type: :request do
     end
 
     context "when user is a non-organizer participant" do
-      it "returns http success and excludes private participants" do
-        create(:event_participant, :private, event: event)
-        create(:event_participant, :not_private, event: event)
-        event_participant.update(role: "guest")
+      before do
+        event_participant.update(role: EventParticipant::GUEST)
+      end
 
+      it "returns http success and excludes private participants" do
         get event_path(event)
 
         expect(response).to be_successful
