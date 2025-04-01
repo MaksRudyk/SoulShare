@@ -9,7 +9,7 @@ RSpec.describe "Users", type: :request do
 
   describe "GET /index" do
     it "returns http success" do
-      get "/users/index"
+      get admin_users_path
 
       expect(response).to be_successful
     end
@@ -19,7 +19,7 @@ RSpec.describe "Users", type: :request do
     let(:user_to_impersonate) { create(:user) }
 
     it "returns http success" do
-      post impersonate_user_path(user_to_impersonate), params: { id: user_to_impersonate.id }
+      post impersonate_admin_user_path(user_to_impersonate), params: { id: user_to_impersonate.id }
 
       expect(response).to redirect_to(root_path)
       expect(flash[:notice]).to eq("You are now impersonating #{user_to_impersonate.name}")
@@ -30,7 +30,7 @@ RSpec.describe "Users", type: :request do
     let(:user_to_impersonate) { create(:user) }
 
     before do
-      post impersonate_user_path(user_to_impersonate), params: { id: user_to_impersonate.id }
+      post impersonate_admin_user_path(user_to_impersonate), params: { id: user_to_impersonate.id }
     end
 
     it "returns http success" do
