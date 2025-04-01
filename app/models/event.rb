@@ -29,12 +29,12 @@ class Event < ApplicationRecord
   end
 
   def visible_participants_for(participant)
-    return event_participants.reject { |event_participant| event_participant.is_private? } if participant.nil?
+    return event_participants if participant&.organizer?
 
-    if participant&.organizer?
-      event_participants
-    else
-      event_participants.reject { |event_participant| event_participant.is_private? }
-    end
+    event_participants.reject(&:is_private?)
+  end
+
+  def participant?(user)
+    event_participants.exists?(user: user, event: self)
   end
 end

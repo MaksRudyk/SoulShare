@@ -6,9 +6,8 @@ class EventParticipantsController < ApplicationController
   end
 
   def create
-    @event = Event.find(params[:event_id])
-    @event_participant = EventParticipant.new(event_participant_params)
-    @event_participant.user = current_user
+    @event = event_resource
+    @event_participant = current_user.event_participants.new(event_participant_params)
 
     if @event_participant.save
       redirect_to @event, notice: "You successfully joined the event"
@@ -19,11 +18,11 @@ class EventParticipantsController < ApplicationController
 
   def edit
     @event_participant = resource
-    @event = @event_participant.event
+    @event = event_resource
   end
 
   def update
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_participant = resource
     @current_user_participant = current_user.event_participants.find_by(event: @event)
 
@@ -35,7 +34,7 @@ class EventParticipantsController < ApplicationController
   end
 
   def destroy
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_participant = resource
 
     @event_participant.destroy!
@@ -43,7 +42,7 @@ class EventParticipantsController < ApplicationController
   end
 
   def leave
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @current_user_participant = current_user.event_participants.find_by(event: @event)
 
     if @current_user_participant && !(@current_user_participant.organizer?)
@@ -57,7 +56,7 @@ class EventParticipantsController < ApplicationController
   private
 
   def check_role
-    event = Event.find(params[:event_id])
+    event = event_resource
     current_user_participant = current_user.event_participants.find_by(event: event)
     event_participant = resource
 
@@ -72,8 +71,16 @@ class EventParticipantsController < ApplicationController
     permitted_params
   end
 
+  def collection
+    EventParticipant.where(event: event_resource)
+  end
+
   def resource
-    @event_participant ||= EventParticipant.find(params[:id])
+    collection.find(params[:id])
+  end
+
+  def event_resource
+    Event.find(params[:event_id])
   end
 
   def event_participant_params
