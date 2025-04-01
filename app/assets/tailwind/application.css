@@ -17,9 +17,9 @@
 @import "./components/index_pages.css";
 
 @theme {
-    --color-text: #160f0c;
-    --color-background: #faf5f2;
-    --color-primary: #c56d48;
-    --color-secondary: #f7eeea;
-    --color-accent: #e77d50;
-  }
+  --color-text: #160f0c;
+  --color-background: #faf5f2;
+  --color-primary: #c56d48;
+  --color-secondary: #f7eeea;
+  --color-accent: #e77d50;
+}

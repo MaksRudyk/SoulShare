@@ -1,41 +1,43 @@
 @layer components {
-    .participants-container {
-      @apply relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0;
-    }
-  
-    .participants-inner {
-      @apply relative max-lg:row-start-1 h-full;
-    }
-  
-    .participants-bg {
-      @apply absolute inset-px rounded-md bg-secondary;
-    }
-  
-    .participants-content {
-      @apply relative flex h-full flex-col rounded-md;
-    }
-  
-    .participants-body {
-      @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
-    }
-  
-    .participants-header {
-      @apply flex flex-row items-center;
-    }
-  
-    .participants-title {
-      @apply text-2xl font-bold;
-    }
-  
-    .participants-count {
-      @apply text-xl text-gray-500 ms-4;
-    }
-  
-    .participants-empty-message {
-      @apply flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3;
-    }
-  
-    .participants-overlay {
-      @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
-    }
+
+  .participants-container {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0;
   }
+
+  .participants-inner {
+    @apply relative max-lg:row-start-1 h-full;
+  }
+
+  .participants-bg {
+    @apply absolute inset-px rounded-md bg-secondary;
+  }
+
+  .participants-content {
+    @apply relative flex h-full flex-col rounded-md;
+  }
+
+  .participants-body {
+    @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
+  }
+
+  .participants-header {
+    @apply flex flex-row items-center;
+  }
+
+  .participants-title {
+    @apply text-2xl font-bold;
+  }
+
+  .participants-count {
+    @apply text-xl text-gray-500 ms-4;
+  }
+
+  .participants-empty-message {
+    @apply flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3;
+  }
+
+  .participants-overlay {
+    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
+  }
+
+}
