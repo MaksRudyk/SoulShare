@@ -34,7 +34,7 @@ RSpec.describe "Users", type: :request do
     end
 
     it "returns http success" do
-      post stop_impersonating_users_path(user_to_impersonate)
+      post stop_impersonating_admin_users_path(user_to_impersonate)
 
       expect(response).to redirect_to(root_path)
       expect(flash[:notice]).to eq("You are no longer impersonating")

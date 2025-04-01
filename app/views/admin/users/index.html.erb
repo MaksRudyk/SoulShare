@@ -8,7 +8,7 @@
   <div class="current-impersonate">
     You (<%= true_user.name %>) are signed in as <%= current_user.name %>
   </div>
-  <%= link_to "Back to admin", stop_impersonating_users_path, data: { turbo_method: :post }, class: "submit-button" %>
+  <%= link_to "Back to admin", stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "submit-button" %>
 <% end %>
 
 <div class="users-header">
@@ -17,6 +17,6 @@
 </div>
 <div class="user-grid">
 
-  <%= render partial: "users/partials/user", collection: @users%>
+  <%= render partial: "admin/users/partials/user", collection: @users %>
 
 </div>

@@ -19,7 +19,7 @@
               <%= link_to "Events", events_path, class: "navbar-link" %>
               <%= link_to "Songs", songs_path, class: "navbar-link" %>
               <% if user_signed_in? && (current_user.admin? || current_user != true_user) %>
-                <%= link_to "Admin", users_path, class: "navbar-link" %>
+                <%= link_to "Admin", admin_users_path, class: "navbar-link" %>
               <% end %>
             </div>
           </div>
@@ -64,7 +64,7 @@
         <%= link_to "Events", events_path, class: "navbar-link" %>
         <%= link_to "Songs", songs_path, class: "navbar-link" %>
         <% if user_signed_in? && (current_user.admin? || current_user != true_user) %>
-          <%= link_to "Admin", users_path, class: "navbar-link" %>
+          <%= link_to "Admin", admin_users_path, class: "navbar-link" %>
         <% end %>
       </div>
     </div>
