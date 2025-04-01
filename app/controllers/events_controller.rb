@@ -3,7 +3,7 @@ class EventsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    @events = Event.all
+    @events = collection
   end
 
   def new
@@ -11,7 +11,7 @@ class EventsController < ApplicationController
   end
 
   def show
-    @event = Event.find(params[:id])
+    @event = resource
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
     @current_user_participant = current_user_participant
@@ -19,8 +19,7 @@ class EventsController < ApplicationController
   end
 
   def create
-    @event = Event.new(event_params)
-    @event.user = current_user
+    @event = current_user.events.new(event_params)
 
     if @event.save
       EventParticipant.create(user: current_user, role: "organizer", event: @event)
@@ -31,11 +30,11 @@ class EventsController < ApplicationController
   end
 
   def edit
-    @event = Event.find(params[:id])
+    @event = resource
   end
 
   def update
-    @event = Event.find(params[:id])
+    @event = resource
 
     if @event.update(event_params)
       redirect_to @event, notice: "Event was successfully updated"
@@ -45,13 +44,21 @@ class EventsController < ApplicationController
   end
 
   def destroy
-    @event = Event.find(params[:id])
+    @event = resource
     @event.destroy!
 
     redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
   end
 
   private
+
+  def collection
+    Event.all
+  end
+
+  def resource
+    collection.find(params[:id])
+  end
 
   def check_role
     event = Event.find(params[:id])

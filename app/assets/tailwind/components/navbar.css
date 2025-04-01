@@ -2,48 +2,48 @@
     .navbar-container {
       @apply shadow-sm sticky top-0 z-10 bg-background;
     }
-  
+
     .navbar-inner {
       @apply px-2 mx-auto max-w-7xl sm:px-6 lg:px-8;
     }
-  
+
     .navbar-content {
       @apply relative flex items-center justify-between h-16;
     }
-  
+
     .navbar-mobile-toggle {
       @apply absolute inset-y-0 left-0 flex items-center sm:hidden;
     }
-  
-  
+
+
     .navbar-icon-closed {
       @apply stroke-primary size-6;
     }
-  
+
     .navbar-icon-opened {
       @apply hidden stroke-primary size-6;
     }
-  
+
     .navbar-main {
       @apply flex items-center justify-center flex-1 sm:items-stretch sm:justify-start;
     }
-  
+
     .navbar-logo {
       @apply flex items-center shrink-0;
     }
-  
+
     .navbar-logo-text {
       @apply flex items-center text-2xl font-black whitespace-nowrap;
     }
-  
+
     .navbar-links-container {
       @apply hidden sm:ml-6 sm:block;
     }
-  
+
     .navbar-links {
       @apply flex space-x-4;
     }
-  
+
     .navbar-user-section {
       @apply absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0;
     }
@@ -55,7 +55,7 @@
     .mobile-menu {
       @apply hidden sm:hidden;
     }
-  
+
     .mobile-menu-links {
       @apply px-2 pt-2 pb-3 space-y-1;
     }
