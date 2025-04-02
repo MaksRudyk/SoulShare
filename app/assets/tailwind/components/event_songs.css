@@ -1,9 +1,31 @@
 @layer components {
-  .songs {
-    @apply relative basis-1/2 max-lg:row-start-1 h-full rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
+
+  .songs-header {
+    @apply flex flex-row justify-between;
+  }
+
+  .songs-header-inner {
+    @apply flex flex-row items-center;
   }
 
   .songs-title {
     @apply text-2xl font-bold;
   }
+
+  .songs-count {
+    @apply text-xl text-gray-500 ms-4;
+  }
+
+  .songs-overlay {
+    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
+  }
+
+  .event-song-content {
+    @apply flex flex-row items-center w-full hover:bg-accent px-3 py-2 rounded-md justify-between hover:text-white transition-colors;
+  }
+
+  .songs {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
+  }
+
 }
