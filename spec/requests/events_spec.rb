@@ -83,13 +83,41 @@ RSpec.describe "Events", type: :request do
         expect(response).to be_unprocessable
       end
     end
+
+    context "when event is created but organizer creation fails" do
+      before do
+        allow_any_instance_of(OrganizerCreation).to receive(:call).and_return(nil)
+      end
+
+      it "redirects to the event with an alert" do
+        post events_path, params: { event: valid_attributes }
+
+        expect(response).to be_redirect
+        expect(flash[:alert]).to eq "Event was created, but organizer creation failed"
+      end
+    end
   end
 
   describe "GET /edit" do
-    it "returns http success" do
-      get edit_event_path(event)
+    context "when user is an organizer" do
+      it "returns http success" do
+        get edit_event_path(event)
 
-      expect(response).to be_successful
+        expect(response).to be_successful
+      end
+    end
+
+    context "when user is not an organizer" do
+      before do
+        event_participant.update(role: EventParticipant::GUEST)
+      end
+
+      it "redirects to event when not organizer" do
+        get edit_event_path(event)
+
+        expect(response).to redirect_to(event)
+        expect(flash[:notice]).to eq "You are not organizer of this event"
+      end
     end
   end
 

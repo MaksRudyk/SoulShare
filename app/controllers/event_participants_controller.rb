@@ -39,6 +39,11 @@ class EventParticipantsController < ApplicationController
 
     @event_participant.destroy!
     redirect_to @event, notice: "You successfully deleted participant"
+
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @event, alert: "Can't find this participant"
+  rescue ActiveRecord::RecordNotDestroyed
+    redirect_to @event, alert: "Oops! Something went wrong"
   end
 
   def leave
@@ -51,6 +56,11 @@ class EventParticipantsController < ApplicationController
     else
       redirect_to @event, alert: "You can't leave the event"
     end
+
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @event, alert: "You already left the event"
+  rescue ActiveRecord::RecordNotDestroyed
+    redirect_to @event, alert: "Oops! Something went wrong"
   end
 
   private
@@ -60,14 +70,17 @@ class EventParticipantsController < ApplicationController
     current_user_participant = current_user.event_participants.find_by(event: event)
     event_participant = resource
 
-    return if current_user_participant.organizer? || event_participant.eql?(current_user_participant)
+    return if current_user_participant.nil? || current_user_participant.organizer? || event_participant.eql?(current_user_participant)
 
     redirect_to event, notice: "You are not organizer of this event"
   end
 
   def update_params
     permitted_params = event_participant_params
-    permitted_params[:role] = params[:event_participant][:role] if @current_user_participant.organizer? && @current_user_participant != @event_participant
+
+    return permitted_params if @current_user_participant.nil? || !@current_user_participant.organizer? || @current_user_participant == @event_participant
+
+    permitted_params[:role] = params[:event_participant][:role]
     permitted_params
   end
 
