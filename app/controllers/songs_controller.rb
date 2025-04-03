@@ -2,7 +2,7 @@ class SongsController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :show ]
 
   def index
-    @songs = Song.all
+    @songs = collection
   end
 
   def new
@@ -10,12 +10,11 @@ class SongsController < ApplicationController
   end
 
   def show
-    @song = Song.find(params[:id])
+    @song = resource
   end
 
   def create
-    @song = Song.new(song_params)
-    @song.user = current_user
+    @song = current_user.songs.new(song_params)
 
     if @song.save
       redirect_to @song, notice: "Song was successfully created"
@@ -25,11 +24,11 @@ class SongsController < ApplicationController
   end
 
   def edit
-    @song = Song.find(params[:id])
+    @song = resource
   end
 
   def update
-    @song = Song.find(params[:id])
+    @song = resource
 
     if @song.update(song_params)
       redirect_to @song, notice: "Song was successfully updated"
@@ -39,14 +38,26 @@ class SongsController < ApplicationController
   end
 
   def destroy
-    @song = Song.find(params[:id])
+    @song = resource
 
-    @song.destroy!
+    if @song.destroy
+      redirect to songs_path, notice: "Song was successfully destroyed"
+    else
+      redirect_to @song, alert: "Oops! Something went wrong"
+    end
 
     redirect_to songs_path, status: :see_other, notice: "Song was successfully destroyed"
   end
 
   private
+
+  def collection
+    Song.all
+  end
+
+  def resource
+    collection.find(params[:id])
+  end
 
   def song_params
     params.require(:song).permit(:title, :author, :lyrics, :genre)
