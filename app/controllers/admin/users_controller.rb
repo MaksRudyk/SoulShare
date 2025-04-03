@@ -25,7 +25,7 @@ module Admin
     private
 
     def collection
-      User.order(:id)
+      User.ordered
     end
 
     def resource
