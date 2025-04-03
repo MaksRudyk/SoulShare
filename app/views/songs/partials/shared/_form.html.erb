@@ -1,4 +1,4 @@
-<%= simple_form_for(song) do |f| %>
+<%= simple_form_for(song, url: polymorphic_path(song)) do |f| %>
   <%= f.input :title,
               label_html: { class: "block font-medium text-sm/6" },
               input_html: { class: "text-field" } %>
