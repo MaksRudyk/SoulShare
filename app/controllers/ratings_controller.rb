@@ -6,7 +6,12 @@ class RatingsController < ApplicationController
     @song =  song_resource
 
     if @rating.save
-      redirect_to @song, notice: "Rating was successfully created"
+
+      if UpgradeSongRating.new(@song).call
+        redirect_to @song, notice: "Rating was successfully created"
+      else
+        redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
+      end
     else
       redirect_to @song, status: :unprocessable_entity, alert: "Rating was not created"
     end
@@ -17,7 +22,11 @@ class RatingsController < ApplicationController
     @song =  song_resource
 
     if @rating.update(rating_params)
-      redirect_to @song, notice: "Rating was successfully updated"
+      if UpgradeSongRating.new(@song).call
+        redirect_to @song, notice: "Rating was successfully updated"
+      else
+        redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
+      end
     else
       render :edit, status: :unprocessable_entity, alert: "Rating was not updated"
     end
