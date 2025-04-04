@@ -44,21 +44,13 @@
         <% end %>
       </div>
 
+      <%= render "ratings/partials/shared/star_rate" %>
+      
       <div class="lyrics-section">
         <p class="lyrics-title">Lyrics</p>
         <%= simple_format(@song.lyrics) %>
       </div>
 
-      <div class="rating-section">
-        <p class="rating-title">Rate this song:</p>
-        <%= render partial: "ratings/partials/shared/form", locals: { song: @song, rating: @rating } %>
-        <div class="rating-value">
-          <%# if user_signed_in? %>
-<!--            <p class="rating-value-title">Your rating:</p>
-            <p class="rating-value-number"><%#= current_user.ratings.where(song: @song).first.rating %></p>
-          <%# end %>-->
-        </div>
-      </div>
     </div>
   </div>
   <div class="song-card-overlay"></div>
