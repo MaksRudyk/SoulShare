@@ -1,0 +1,16 @@
+<%= form_with(model: [song, rating]) do |form| %>
+  <div class="field">
+    <label>Оцініть пісню:</label>
+    <%= form.radio_button :rating, 1 %> 1
+    <%= form.radio_button :rating, 2 %> 2
+    <%= form.radio_button :rating, 3 %> 3
+    <%= form.radio_button :rating, 4 %> 4
+    <%= form.radio_button :rating, 5 %> 5
+  </div>
+
+  <%= form.hidden_field :song_id, value: song.id %>
+
+  <div class="actions">
+    <%= form.submit "Оцінити" %>
+  </div>
+<% end %>
