@@ -9,9 +9,11 @@ class RatingsController < ApplicationController
 
       if UpgradeSongRating.call(@song)
         flash.now[:notice] = "Rating created successfully"
+
         render turbo_stream: [
           turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
-          turbo_stream.prepend("flash", partial: "shared/flash")
+          turbo_stream.prepend("flash", partial: "shared/flash"),
+          turbo_stream.update("rating-count", @song.rating)
         ]
       else
         redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
