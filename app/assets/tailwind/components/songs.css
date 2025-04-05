@@ -44,7 +44,7 @@
   }
   
   .song-rating {
-    @apply ms-5 text-gray-500 max-lg:text-center text-lg;
+    @apply ms-5 text-gray-500 max-lg:text-center text-lg flex flex-row items-center;
   }
   
   .song-author {

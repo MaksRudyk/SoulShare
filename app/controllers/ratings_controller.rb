@@ -25,13 +25,19 @@ class RatingsController < ApplicationController
     @rating = resource
     @song =  song_resource
 
+    if !rating_changed?
+      head :no_content
+      return
+    end
+
     if @rating.update(rating_params)
       if UpgradeSongRating.call(@song)
         flash.now[:notice] = "Rating updated successfully"
 
         render turbo_stream: [
           turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
-          turbo_stream.prepend("flash", partial: "shared/flash")
+          turbo_stream.prepend("flash", partial: "shared/flash"),
+          turbo_stream.update("rating-count", @song.rating)
         ]
       else
         redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
@@ -64,6 +70,10 @@ class RatingsController < ApplicationController
 
   def song_resource
     Song.find(params[:song_id])
+  end
+
+  def rating_changed?
+    @rating.rating != rating_params[:rating].to_i
   end
 
   def rating_params
