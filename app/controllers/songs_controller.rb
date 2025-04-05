@@ -50,11 +50,7 @@ class SongsController < ApplicationController
   private
 
   def rating
-    if current_user.ratings.exists?(song: @song)
-      @rating = current_user.ratings.find_by(song: @song)
-    else
-      @rating = Rating.new
-    end
+    @song.ratings.find_or_initialize_by(user: current_user)
   end
 
   def song_params

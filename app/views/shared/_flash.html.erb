@@ -1,0 +1,6 @@
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+    <div class="p-2 m-4 rounded-lg bg-primary text-white shadow-lg">
+      <%= message %>
+    </div>
+  <% end %>

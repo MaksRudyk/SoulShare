@@ -1,22 +1,11 @@
-    <h1 class="text-xl text-center font-bold text-gray-800">Rate this song</h1>
-
+<%= turbo_frame_tag "star_rating" do %>
+<h1 class="text-xl text-center font-bold text-gray-800">Rate this song</h1>
 <div class="flex flex-row justify-center items-center mb-3">
 
-  <% if @rating.persisted? %>
-
-    <% Rating::MAX_RATING.times do |i| %>
-      <%= link_to song_rating_path(@song, @rating, rating: { rating: i + 1, song: @song }), data: { turbo_method: :patch } do %>
-        <i class="<%= rating_class(@rating, i)%> fa-star fa-lg"></i>
-      <% end %>
+  <% Rating::MAX_RATING.times do |i| %>
+    <%= button_to polymorphic_path([@song, @rating]), method: RatingMethodService.call(@rating), params: { rating: { rating: i + 1, song_id: @song.id } } do %>
+      <i class="<%= rating_class(@rating, i) %> fa-star fa-lg"></i>
     <% end %>
-
-  <% else %>
-
-    <% Rating::MAX_RATING.times do |i| %>
-      <%= link_to song_ratings_path(@song, rating: { rating: i + 1, song_id: @song.id }), data: { turbo_method: :post } do %>
-        <i class="<%= rating_class(@rating, i)%> fa-star fa-lg"></i>
-      <% end %>
-    <% end %>
-
   <% end %>
 </div>
+<% end %>

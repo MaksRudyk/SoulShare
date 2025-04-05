@@ -7,8 +7,12 @@ class RatingsController < ApplicationController
 
     if @rating.save
 
-      if UpgradeSongRating.new(@song).call
-        redirect_to @song, notice: "Rating was successfully created"
+      if UpgradeSongRating.call(@song)
+        flash.now[:notice] = "Rating created successfully"
+        render turbo_stream: [
+          turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
+          turbo_stream.prepend("flash", partial: "shared/flash")
+        ]
       else
         redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
       end
@@ -22,8 +26,13 @@ class RatingsController < ApplicationController
     @song =  song_resource
 
     if @rating.update(rating_params)
-      if UpgradeSongRating.new(@song).call
-        redirect_to @song, notice: "Rating was successfully updated"
+      if UpgradeSongRating.call(@song)
+        flash.now[:notice] = "Rating updated successfully"
+
+        render turbo_stream: [
+          turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
+          turbo_stream.prepend("flash", partial: "shared/flash")
+        ]
       else
         redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
       end
