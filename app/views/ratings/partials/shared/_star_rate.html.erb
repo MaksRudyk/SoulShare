@@ -4,7 +4,7 @@
 
   <% Rating::MAX_RATING.times do |i| %>
     <%= button_to polymorphic_path([@song, @rating]), method: RatingMethodService.call(@rating), params: { rating: { rating: i + 1, song_id: @song.id } } do %>
-      <i class="<%= rating_class(@rating, i) %> fa-star fa-lg"></i>
+      <i class="<%= rating_class(@rating, i) %> fa-star fa-lg text-primary hover:text-accent transition-colors mx-0.5"></i>
     <% end %>
   <% end %>
 </div>
