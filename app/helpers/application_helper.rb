@@ -28,5 +28,4 @@ module ApplicationHelper
       "hover:bg-gray-700 hover:text-background"
     end
   end
-  
 end
