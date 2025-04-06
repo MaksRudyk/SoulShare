@@ -75,10 +75,10 @@ class RatingsController < ApplicationController
   end
 
   def rating_changed?
-    @rating.rating != rating_params[:rating].to_i
+    @rating.score != rating_params[:score].to_i
   end
 
   def rating_params
-    params.require(:rating).permit(:song_id, :rating)
+    params.require(:rating).permit(:song_id, :score)
   end
 end

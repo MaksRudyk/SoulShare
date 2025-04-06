@@ -15,7 +15,7 @@ class RatingMethodService < BaseService
   private
 
   def rating_class(rating, index)
-    if rating.rating.nil? || index >= rating.rating
+    if rating.score.nil? || index >= rating.score
       "fa-regular"
     else
       "fa-solid"
@@ -26,7 +26,7 @@ class RatingMethodService < BaseService
     button_to(
       polymorphic_path([ song, rating ]),
       method: rate_method(rating),
-      params: { rating: { rating: index + 1, song_id: song.id } }
+      params: { rating: { score: index + 1, song_id: song.id } }
     ) do
       content_tag(:i, nil, class: "#{rating_class(rating, index)} fa-star fa-lg text-primary hover:text-accent transition-colors mx-0.5")
     end
