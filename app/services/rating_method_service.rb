@@ -13,7 +13,6 @@ class RatingMethodService < BaseService
 
   private
 
-
   def rating_class(rating, index)
     if rating.score.nil? || index >= rating.score
       "fa-regular"
