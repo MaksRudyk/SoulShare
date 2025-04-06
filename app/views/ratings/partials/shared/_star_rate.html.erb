@@ -1,11 +1,10 @@
 <%= turbo_frame_tag "star_rating" do %>
-<h1 class="text-xl text-center font-bold text-gray-800">Rate this song</h1>
-<div class="flex flex-row justify-center items-center mb-3">
+  <h1 class="text-xl text-center font-bold text-gray-800">Rate this song</h1>
+  <div class="flex flex-row justify-center items-center mb-3">
 
-  <% Rating::MAX_RATING.times do |i| %>
-    <%= button_to polymorphic_path([@song, @rating]), method: RatingMethodService.call(@rating), params: { rating: { rating: i + 1, song_id: @song.id } } do %>
-      <i class="<%= rating_class(@rating, i) %> fa-star fa-lg text-primary hover:text-accent transition-colors mx-0.5"></i>
+    <% Rating::MAX_RATING.times do |i| %>
+      <%= RatingMethodService.call(@rating, i) %>
     <% end %>
-  <% end %>
-</div>
+
+  </div>
 <% end %>
