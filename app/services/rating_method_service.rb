@@ -2,17 +2,17 @@ class RatingMethodService < BaseService
   include Rails.application.routes.url_helpers
   include ActionView::Helpers::FormHelper
 
-  def initialize(rating, index)
+  def initialize(rating)
     @rating = rating
-    @index = index
     @song = rating.song
   end
 
   def call
-    rating_link(@rating, @index, @song)
+    Rating::MAX_SCORE.times.map { |index| rating_link(@rating, index, @song) }.join.html_safe
   end
 
   private
+
 
   def rating_class(rating, index)
     if rating.score.nil? || index >= rating.score
