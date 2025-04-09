@@ -41,12 +41,10 @@ class SongsController < ApplicationController
     @song = resource
 
     if @song.destroy
-      redirect to songs_path, notice: "Song was successfully destroyed"
+      redirect_to songs_path, notice: "Song was successfully destroyed"
     else
-      redirect_to @song, alert: "Oops! Something went wrong"
+      redirect_to @song, alert: "Oops! Something went wrong: #{@song.errors.full_messages.join(', ')}"
     end
-
-    redirect_to songs_path, status: :see_other, notice: "Song was successfully destroyed"
   end
 
   private
