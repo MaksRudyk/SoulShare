@@ -50,7 +50,7 @@ class SongsController < ApplicationController
   private
 
   def collection
-    Song.all
+    Song.ordered
   end
 
   def resource
