@@ -42,16 +42,25 @@ class EventSongsController < ApplicationController
     @event_song = resource
 
     if @event_song.destroy
+      ActiveRecord::Base.transaction do
+        collection.where('"order" > ?', @event_song.order).order(:order).each do |song|
+          raise ActiveRecord::Rollback if !song.update(order: song.order - 1)
+        end
+      end
+
       redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
     else
       redirect_to @event, alert: "Oops! Couldn't destroy event song: #{@event_song.errors.full_messages.join(", ")}"
     end
+
+  rescue ActiveRecord::Rollback
+    redirect_to @event, alert: "Deleted, but couldn't update order of other songs"
   end
 
   private
 
   def collection
-    EventSong.all
+    EventSong.where(event: event_resource)
   end
 
   def resource
