@@ -23,10 +23,7 @@ class OrganizerCreation
   def create_event_participant
     event_participant = @event.event_participants.new(user: @user, role: EventParticipant::ORGANIZER)
 
-    if event_participant.save
-      event_participant
-    else
-      nil
-    end
+    return nil if !event_participant.save
+    event_participant
   end
 end

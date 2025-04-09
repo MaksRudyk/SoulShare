@@ -92,20 +92,20 @@ RSpec.describe "EventParticipants", type: :request do
 
     describe "when exception RecordNotDestroyed is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy!).and_raise(ActiveRecord::RecordNotDestroyed)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotDestroyed)
       end
 
       it "redirects with an alert message" do
         delete event_event_participant_path(event, event_participant_guest)
 
         expect(response).to redirect_to(event)
-        expect(flash[:alert]).to eq("Oops! Something went wrong")
+        expect(flash[:alert]).to eq("Oops! Participant not deleted: #{event_participant_guest.errors.full_messages.join(', ')}")
       end
     end
 
     describe "when exception RecordNotFound is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy!).and_raise(ActiveRecord::RecordNotFound)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotFound)
       end
 
       it "redirects with an alert message" do
@@ -147,20 +147,20 @@ RSpec.describe "EventParticipants", type: :request do
 
     describe "when exception RecordNotDestroyed is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy!).and_raise(ActiveRecord::RecordNotDestroyed)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotDestroyed)
       end
 
       it "redirects with an alert message" do
         delete leave_event_event_participant_path(event, event_participant_guest)
 
         expect(response).to redirect_to(event)
-        expect(flash[:alert]).to eq("Oops! Something went wrong")
+        expect(flash[:alert]).to eq("Oops! Could not leave the event: #{event_participant_guest.errors.full_messages.join(', ')}")
       end
     end
 
     describe "when exception RecordNotFound is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy!).and_raise(ActiveRecord::RecordNotFound)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotFound)
       end
 
       it "redirects with an alert message" do
