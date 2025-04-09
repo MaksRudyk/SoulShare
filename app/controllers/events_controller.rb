@@ -23,16 +23,13 @@ class EventsController < ApplicationController
     @event = current_user.events.new(event_params)
 
     if @event.save
-
-      if OrganizerCreation.new(@event).call
-        redirect_to @event, notice: "Event was successfully created"
-      else
-        redirect_to @event, alert: "Event was created, but organizer creation failed"
-      end
-
+      redirect_to @event, notice: "Event was successfully created"
     else
       render :new, status: :unprocessable_entity
     end
+
+  rescue OrganizerCreation::OrganizerCreationError => e
+    redirect_to @event, alert: e.message
   end
 
   def edit

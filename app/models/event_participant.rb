@@ -14,6 +14,8 @@ class EventParticipant < ApplicationRecord
   PRIVATE = true.freeze
   NOT_PRIVATE = false.freeze
 
+  scope :for_event, ->(event) { where(event: event) }
+
   enum :role, {
     organizer: ORGANIZER,
     performer: PERFORMER,
