@@ -14,7 +14,7 @@
         <%= event_participant.role %>
       </div>
     </div>
-    <% if user_signed_in? && @current_user_participant.present? && (@current_user_participant.organizer? || @current_user_participant.eql?(event_participant)) %>
+    <% if user_can_edit?(event_participant) %>
       <%= render partial: "event_participants/partials/actions_button", locals: { event_participant: event_participant } %>
     <% end %>
   </div>

@@ -20,16 +20,22 @@ RSpec.describe "EventParticipants", type: :request do
         post event_event_participants_path(event), params: { event_participant: valid_attributes }
 
         expect(response).to redirect_to(event)
-        expect(EventParticipant.count).to eq(1)
+        expect(EventParticipant.count).to eq(2)
         expect(flash[:notice]).to eq "You successfully joined the event"
       end
-      it "throws an error when already joined the event" do
-        create(:event_participant, event: event, user: user)
-        post event_event_participants_path(event), params: { event_participant: valid_attributes }
 
-        expect(response).to redirect_to(event)
-        expect(EventParticipant.count).to eq(1)
-        expect(flash[:alert]).to eq "Error when joining event"
+      context "when already joined the event" do
+        before do
+          create(:event_participant, event: event, user: user)
+        end
+
+        it "throws an error" do
+          post event_event_participants_path(event), params: { event_participant: valid_attributes }
+
+          expect(response).to redirect_to(event)
+          expect(EventParticipant.count).to eq(2)
+          expect(flash[:alert]).to eq "Error when joining event"
+        end
       end
     end
     context "when event is invalid" do
@@ -37,7 +43,7 @@ RSpec.describe "EventParticipants", type: :request do
         post event_event_participants_path(event), params: { event_participant: invalid_attributes }
 
         expect(response).to redirect_to(event)
-        expect(EventParticipant.count).to eq(0)
+         expect(EventParticipant.count).to eq(1)
         expect(flash[:alert]).to eq "Error when joining event"
       end
     end
