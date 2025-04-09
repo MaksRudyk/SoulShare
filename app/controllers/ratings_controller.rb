@@ -6,21 +6,17 @@ class RatingsController < ApplicationController
     @song =  song_resource
 
     if @rating.save
-
-      if UpgradeSongRating.call(@song)
+      respond_to do |format|
         flash.now[:notice] = "Rating created successfully"
 
-        render turbo_stream: [
-          turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
-          turbo_stream.prepend("flash", partial: "shared/flash"),
-          turbo_stream.update("rating-count", @song.rating)
-        ]
-      else
-        redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
+        format.turbo_stream { render "ratings/update_rating" }
       end
     else
       redirect_to @song, status: :unprocessable_entity, alert: "Rating was not created"
     end
+
+  rescue UpgradeSongRating::UpgradeSongRatingError => e
+    redirect_to @song, alert: e.message
   end
 
   def update
@@ -33,27 +29,24 @@ class RatingsController < ApplicationController
     end
 
     if @rating.update(rating_params)
-      if UpgradeSongRating.call(@song)
+      respond_to do |format|
         flash.now[:notice] = "Rating updated successfully"
 
-        render turbo_stream: [
-          turbo_stream.replace("star_rating", partial: "ratings/partials/shared/star_rate"),
-          turbo_stream.prepend("flash", partial: "shared/flash"),
-          turbo_stream.update("rating-count", @song.rating)
-        ]
-      else
-        redirect_to @song, status: :unprocessable_entity, alert: "You rated song, but rating was not updated"
+        format.turbo_stream { render "ratings/update_rating" }
       end
     else
       render :edit, status: :unprocessable_entity, alert: "Rating was not updated"
     end
+
+  rescue UpgradeSongRating::UpgradeSongRatingError => e
+    redirect_to @song, alert: e.message
   end
 
   def destroy
     @rating = resource
     @song =  song_resource
 
-    if @rating.destroy!
+    if @rating.destroy
       redirect_to @song, status: :see_other, notice: "Rating was successfully destroyed"
     else
       redirect_to @song, status: :unprocessable_entity, notice: "Rating was not destroyed"

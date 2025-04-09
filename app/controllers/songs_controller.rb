@@ -11,7 +11,7 @@ class SongsController < ApplicationController
 
   def show
     @song = Song.find(params[:id])
-    @rating = rating
+    @rating = @song.ratings.find_or_initialize_by(user: current_user)
   end
 
   def create
@@ -48,10 +48,6 @@ class SongsController < ApplicationController
   end
 
   private
-
-  def rating
-    @song.ratings.find_or_initialize_by(user: current_user)
-  end
 
   def song_params
     params.require(:song).permit(:title, :author, :lyrics, :genre)

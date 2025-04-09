@@ -6,4 +6,10 @@ class Rating < ApplicationRecord
 
   validates :score, presence: true, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_SCORE }
   validates :user_id, uniqueness: { scope: :song_id }
+
+  after_save :calculate_song_rating
+
+  def calculate_song_rating
+    UpgradeSongRating.call(song)
+  end
 end
