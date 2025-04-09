@@ -37,9 +37,7 @@ class Event < ApplicationRecord
   private
 
   def create_organizer
-    if !OrganizerCreation.new(self).call
-      raise OrganizerCreationError
-    end
+    OrganizerCreation.new(self).call
   end
 
   def starts_at_must_be_before_ends_at

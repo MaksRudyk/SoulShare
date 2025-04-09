@@ -27,8 +27,8 @@ class EventsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
 
-  rescue Event::OrganizerCreationError
-    redirect_to @event, alert: "Event was created, but organizer creation failed"
+  rescue OrganizerCreation::OrganizerCreationError => e
+    redirect_to @event, alert: e.message
   end
 
   def edit

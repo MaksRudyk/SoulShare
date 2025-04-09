@@ -38,8 +38,8 @@ RSpec.describe "Events", type: :request do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(nil).count).to eq(2)
-        expect(event.event_participants.count).to eq(3)
+        expect(event.visible_participants_for(nil).count).to eq(3)
+        expect(event.event_participants.count).to eq(4)
       end
     end
 
@@ -48,7 +48,7 @@ RSpec.describe "Events", type: :request do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(event_participant).count).to eq(3)
+        expect(event.visible_participants_for(event_participant).count).to eq(4)
       end
     end
 
@@ -61,8 +61,8 @@ RSpec.describe "Events", type: :request do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(event_participant).count).to eq(2)
-        expect(event.event_participants.count).to eq(3)
+        expect(event.visible_participants_for(event_participant).count).to eq(3)
+        expect(event.event_participants.count).to eq(4)
       end
     end
   end
@@ -86,14 +86,14 @@ RSpec.describe "Events", type: :request do
 
     context "when event is created but organizer creation fails" do
       before do
-        allow_any_instance_of(OrganizerCreation).to receive(:call).and_return(nil)
+        allow_any_instance_of(OrganizerCreation).to receive(:call).and_raise(OrganizerCreation::OrganizerCreationError)
       end
 
       it "redirects to the event with an alert" do
         post events_path, params: { event: valid_attributes }
 
         expect(response).to be_redirect
-        expect(flash[:alert]).to eq "Event was created, but organizer creation failed"
+        expect(flash[:alert]).to eq "Participant not created when event was created"
       end
     end
   end
