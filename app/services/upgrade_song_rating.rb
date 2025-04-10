@@ -1,10 +1,4 @@
 class UpgradeSongRating < BaseService
-  class UpgradeSongRatingError < StandardError
-    def message
-      "Song rating not updated"
-    end
-  end
-
   def initialize(song)
     @song = song
   end
@@ -12,7 +6,7 @@ class UpgradeSongRating < BaseService
   def call
     rating = average_rating
 
-    raise UpgradeSongRatingError if !@song.update(rating: rating)
+    return if !@song.update(rating: rating)
 
     @song
   end

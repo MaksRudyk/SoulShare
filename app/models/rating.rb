@@ -1,4 +1,6 @@
 class Rating < ApplicationRecord
+  extend ActiveModel::Naming
+
   belongs_to :user, optional: true
   belongs_to :song
 
@@ -10,6 +12,8 @@ class Rating < ApplicationRecord
   after_save :calculate_song_rating
 
   def calculate_song_rating
-    UpgradeSongRating.call(song)
+    return if UpgradeSongRating.call(song)
+
+    errors.add(:base, "Song rating not updated")
   end
 end
