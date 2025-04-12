@@ -1,4 +1,6 @@
 class Event < ApplicationRecord
+  update_index("events#event") { self }
+
   belongs_to :location, optional: true
   belongs_to :user
   belongs_to :current_song, class_name: "EventSong", optional: true

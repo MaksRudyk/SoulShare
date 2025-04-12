@@ -54,6 +54,10 @@ class EventsController < ApplicationController
 
   private
 
+  def search_params
+    params.permit(:query, :page, :per)
+  end
+
   def check_role
     event = Event.find(params[:id])
     current_user_participant = current_user.event_participants.find_by(event: event)
