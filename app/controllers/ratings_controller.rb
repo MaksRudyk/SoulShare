@@ -1,43 +1,35 @@
 class RatingsController < ApplicationController
   before_action :authenticate_user!
+  before_action :rating_changed?, only: [ :update ]
 
   def create
     @rating = current_user.ratings.new(rating_params)
     @song =  song_resource
 
-    respond_to do |format|
-      if @rating.save && @rating.errors.empty?
-        flash.now[:notice] = "Rating created successfully"
-
-        format.turbo_stream { render "ratings/update_rating", locals: { rating: @rating } }
-      else
-        flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
-
-        format.turbo_stream { render "ratings/update_rating", locals: { rating: @rating }, status: :unprocessable_entity }
-      end
+    if @rating.update(rating_params) && @rating.errors.empty?
+      flash.now[:notice] = "Rating created successfully"
+      status = :ok
+    else
+      flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
+      status = :unprocessable_entity
     end
+
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def update
     @rating = resource
     @song =  song_resource
 
-    if !rating_changed?
-      head :no_content
-      return
+    if @rating.update(rating_params) && @rating.errors.empty?
+      flash.now[:notice] = "Rating updated successfully"
+      status = :ok
+    else
+      flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
+      status = :unprocessable_entity
     end
 
-    respond_to do |format|
-      if @rating.update(rating_params) && @rating.errors.empty?
-        flash.now[:notice] = "Rating updated successfully"
-
-        format.turbo_stream { render "ratings/update_rating", locals: { rating: @rating } }
-      else
-        flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
-
-        format.turbo_stream { render "ratings/update_rating", locals: { rating: @rating }, status: :unprocessable_entity }
-      end
-    end
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def destroy
@@ -66,7 +58,9 @@ class RatingsController < ApplicationController
   end
 
   def rating_changed?
-    @rating.score != rating_params[:score].to_i
+    if resource.score == rating_params[:score].to_i
+      head :no_content
+    end
   end
 
   def rating_params
