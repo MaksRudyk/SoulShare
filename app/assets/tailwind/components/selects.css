@@ -7,4 +7,8 @@
     @apply focus:bg-accent
   }
 
+  .select-menu-search {
+    @apply border bg-white min-w-28 border-gray-500 text-sm rounded-lg focus:ring-accent focus:border-accent block w-full py-1.5 px-3;
+  }
+
 }

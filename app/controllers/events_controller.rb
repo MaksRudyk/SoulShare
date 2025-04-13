@@ -4,13 +4,17 @@ class EventsController < ApplicationController
 
   def index
     query = params[:query].presence || "*"
+    status = params[:status_search].presence
     @events = EventsIndex.query(
       query_string: {
         query: query,
         fields: [ "title^2", "description" ],
         default_operator: "AND"
       }
-    ).order(starts_at: :desc).objects
+    )
+
+    @events = @events.filter(terms: { status: [ status ] }) if status.present?
+    @events = @events.order(starts_at: :desc).objects
   end
 
   def new
@@ -62,7 +66,7 @@ class EventsController < ApplicationController
   private
 
   def search_params
-    params.permit(:query)
+    params.permit(:query, :status_search)
   end
 
   def check_role
