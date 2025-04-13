@@ -1,0 +1,15 @@
+<div class="index-header">
+  <div class="index-header-inner">
+    <h1 class="index-header-title">Events</h1>
+    <i class="ms-3 fa-solid fa-calendar fa-2xl"></i>
+  </div>
+  <%= link_to new_event_path, class: "create-button" do %>
+    <i class="me-1 fa-solid fa-plus"></i>
+    New event
+  <% end %>
+</div>
+<div id="events" class="flex flex-col gap-4">
+
+  <%= render partial: 'events/partials/shared/event', collection: @events %>
+
+</div>
