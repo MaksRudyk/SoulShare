@@ -1,5 +1,5 @@
 class Event < ApplicationRecord
-  update_index("events#event") { self }
+  update_index("events") { self }
 
   belongs_to :location, optional: true
   belongs_to :user

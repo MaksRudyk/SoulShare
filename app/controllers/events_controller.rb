@@ -3,7 +3,14 @@ class EventsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    @events = Event.all
+    query = params[:query].presence || "*"
+    @events = EventsIndex.query(
+      query_string: {
+        query: query,
+        fields: [ "title^2", "description" ],
+        default_operator: "AND"
+      }
+    ).order(starts_at: :desc).objects
   end
 
   def new
@@ -55,7 +62,7 @@ class EventsController < ApplicationController
   private
 
   def search_params
-    params.permit(:query, :page, :per)
+    params.permit(:query)
   end
 
   def check_role

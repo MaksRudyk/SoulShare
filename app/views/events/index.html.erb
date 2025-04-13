@@ -8,6 +8,16 @@
     New event
   <% end %>
 </div>
+
+<div class="search-form mb-4">
+  <%= simple_form_for @events, url: events_path, method: :get, html: { class: "d-flex" } do |f| %>
+    <%= f.input :query,
+                input_html: { name: "query", value: params[:query], class: "text-field" },
+                placeholder: "Search events...",
+                label: false %>
+    <%= f.button :submit, "Search", class: "btn btn-primary" %>
+  <% end %>
+</div>
 <div id="events" class="event-grid">
 
   <%= render partial: 'events/partials/shared/event', collection: @events %>
