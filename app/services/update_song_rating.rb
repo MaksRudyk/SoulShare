@@ -1,4 +1,4 @@
-class UpgradeSongRating < BaseService
+class UpdateSongRating < BaseService
   def initialize(song)
     @song = song
   end
