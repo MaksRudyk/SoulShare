@@ -12,7 +12,7 @@
   }
 
   .search-bar {
-    @apply flex flex-row justify-between items-baseline mb-4;
+    @apply flex md:flex-row flex-col justify-between items-baseline mb-4;
   }
 
 }
