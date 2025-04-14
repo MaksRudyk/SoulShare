@@ -1,8 +1,9 @@
 <%= simple_form_for :event, url: events_path, method: :get, html: { class: "flex flex-row" } do |f| %>
   <%= f.input :query,
-              input_html: { name: "query", value: params[:query], class: "text-field" },
+              input_html: { name: "query", value: params[:query], class: "text-field h-9" },
               placeholder: "Search events...",
-              label: false %>
+              label: false,
+              wrapper_html: { class: "" } %>
 
   <%= f.input :status_search,
               collection: Event.statuses.keys,

@@ -33,7 +33,7 @@
   }
 
   .search-button {
-    @apply !bg-transparent border-2 border-primary !text-primary hover:!border-accent hover:!text-background hover:!bg-accent aspect-square !w-8 !h-8 mt-1 flex items-center;
+    @apply !bg-transparent border-2 border-primary !text-primary hover:!border-accent hover:!text-background hover:!bg-accent aspect-square !w-9 !h-9 mt-1 flex items-center;
   }
 
 }
