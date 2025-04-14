@@ -9,12 +9,13 @@ class EventsController < ApplicationController
       query_string: {
         query: query,
         fields: [ "title^2", "description" ],
-        default_operator: "AND"
+        default_operator: "AND",
+        fuzziness: "AUTO"
       }
     )
 
     @events = @events.filter(terms: { status: [ status ] }) if status.present?
-    @events = @events.order(starts_at: :desc).objects
+    @events = @events.order(starts_at: :desc).objects.compact
   end
 
   def new

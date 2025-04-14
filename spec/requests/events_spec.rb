@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "Events", type: :request do
-  let(:event) { create(:event) }
+  let!(:event) { create(:event) }
+  let!(:other_event) { create(:event, status: event.status) }
   let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:event) }
   let(:invalid_attributes) { attributes_for(:event, :without_title) }
@@ -12,10 +13,40 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "GET /index" do
-    it "returns http success" do
+    before do
+      EventsIndex.reset!
+    end
+
+    it "returns http success when searching first event" do
+      get events_path, params: { query: event.title }
+
+      expect(response).to be_successful
+      expect(response.body).to include(event.title)
+      expect(response.body).not_to include(other_event.title)
+    end
+
+    it "returns http success when searching second event" do
+      get events_path, params: { query: other_event.title }
+
+      expect(response).to be_successful
+      expect(response.body).to include(other_event.title)
+      expect(response.body).not_to include(event.title)
+    end
+
+    it "returns http success when searching all events" do
       get events_path
 
       expect(response).to be_successful
+      expect(response.body).to include(event.title)
+      expect(response.body).to include(other_event.title)
+    end
+
+    it "returns http success when searching by status" do
+      get events_path, params: { status_search: event.status }
+
+      expect(response).to be_successful
+      expect(response.body).to include(event.title)
+      expect(response.body).to include(other_event.title)
     end
   end
 
