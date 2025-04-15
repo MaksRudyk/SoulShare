@@ -50,6 +50,9 @@ RSpec.describe "EventParticipants", type: :request do
   end
 
   describe "GET /edit" do
+    let(:other_user) { create(:user) }
+    let(:other_event_participant) { create(:event_participant, :guest, event: event, user: other_user) }
+
     it "returns http success" do
       get edit_event_event_participant_path(event, event_participant)
 

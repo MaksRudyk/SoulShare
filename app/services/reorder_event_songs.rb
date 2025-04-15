@@ -4,10 +4,13 @@ class ReorderEventSongs
   end
 
   def call
+    songs = affected_songs
+    return true if songs.empty?
+
     ActiveRecord::Base.transaction do
       affected_songs.each do |song|
-        unless song.update(order: song.order - 1)
-          raise ActiveRecord::Rollback, "Deleted, but couldn't update order of other songs"
+        if !song.update(order: song.order - 1)
+          raise ActiveRecord::Rollback
         end
       end
     end

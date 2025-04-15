@@ -13,9 +13,8 @@ class EventSong < ApplicationRecord
   private
 
   def reorder_other_songs
-    ReorderEventSongs.new(self).call
+    return if ReorderEventSongs.new(self).call
 
-  rescue ActiveRecord::Rollback => e
-    self.errors.add(:base, e.message)
+    self.errors.add(:base, "Deleted, but couldn't update order of other songs")
   end
 end
