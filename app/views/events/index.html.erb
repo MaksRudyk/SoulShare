@@ -13,7 +13,7 @@
   <%= render "events/partials/shared/event_search_form" %>
 
   <div class="text-gray-500">
-    Found <%= @events.count %> <%= @events.count == 1 ? "event" : "events" %>
+    <%= search_results(@events) %>
   </div>
 </div>
 

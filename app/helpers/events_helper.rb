@@ -9,4 +9,8 @@ module EventsHelper
       "bg-red-500"
     end
   end
+
+  def search_results(events)
+    "Found #{events.count} #{events.count == 1 ? "event" : "events"}"
+  end
 end
