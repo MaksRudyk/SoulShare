@@ -1,6 +1,6 @@
 class EventParticipantsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
-  before_action :can_user_leave_event?, only: [ :leave ]
+  before_action :can_user_leave_event?, only: :leave
   before_action :authenticate_user!
 
   def show

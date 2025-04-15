@@ -28,10 +28,8 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "GET /show" do
-    before do
-      create(:event_participant, :private, event: event)
-      create(:event_participant, :not_private, event: event)
-    end
+    let!(:event_participant_2) { create(:event_participant, :private, event: event) }
+    let!(:event_participant_3) { create(:event_participant, :not_private, event: event) }
 
     context "when user is not a participant" do
       it "returns http success and excludes private participants" do
@@ -86,14 +84,14 @@ RSpec.describe "Events", type: :request do
 
     context "when event is created but organizer creation fails" do
       before do
-        allow_any_instance_of(OrganizerCreation).to receive(:call).and_raise(OrganizerCreation::OrganizerCreationError)
+        allow_any_instance_of(EventParticipant).to receive(:save).and_return(false)
       end
 
       it "redirects to the event with an alert" do
         post events_path, params: { event: valid_attributes }
 
-        expect(response).to be_redirect
-        expect(flash[:alert]).to eq "Participant not created when event was created"
+        expect(response).to be_unprocessable
+        expect(flash[:alert]).to include "Errors when creating:"
       end
     end
   end
