@@ -12,7 +12,11 @@ class Song < ApplicationRecord
   validates :genre, presence: true, length: { in: 2..50 }
   validates :rating, presence: true, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
 
+  scope :ordered, -> { order(rating: :desc) }
+
   def set_rating
-    self.rating = rating.round(1) if rating.present?
+    return if rating.nil?
+
+    self.rating = rating.round(1)
   end
 end

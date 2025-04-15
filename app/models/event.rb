@@ -22,19 +22,27 @@ class Event < ApplicationRecord
 
   validate :starts_at_must_be_before_ends_at
 
+  after_create :create_organizer
+
+  def visible_participants_for(participant)
+    return event_participants if participant&.organizer?
+
+    event_participants.reject(&:is_private?)
+  end
+
+  def participant?(user)
+    event_participants.exists?(user: user, event: self)
+  end
+
+  private
+
+  def create_organizer
+    OrganizerCreation.new(self).call
+  end
+
   def starts_at_must_be_before_ends_at
     return if starts_at.blank? || ends_at.blank? || starts_at < ends_at
 
     errors.add(:starts_at, "needs to be earlier than ending of event")
-  end
-
-  def visible_participants_for(participant)
-    return event_participants.reject { |event_participant| event_participant.is_private? } if participant.nil?
-
-    if participant&.organizer?
-      event_participants
-    else
-      event_participants.reject { |event_participant| event_participant.is_private? }
-    end
   end
 end

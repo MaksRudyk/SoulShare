@@ -27,20 +27,8 @@
     @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
   }
 
-  .event-container {
-    @apply relative max-lg:row-start-1 h-full mt-5;
-  }
-
-  .event-bg {
-    @apply absolute inset-px rounded-md bg-secondary;
-  }
-
-  .event-content {
-    @apply relative flex h-full flex-col rounded-md transition-colors;
-  }
-
-  .event-body {
-    @apply px-8 py-3 sm:px-10 text-pretty h-full flex flex-col;
+  .event {
+    @apply relative mt-5 h-full rounded-md bg-secondary px-8 py-3 sm:px-10 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
   }
 
   .event-header {
@@ -71,7 +59,4 @@
     @apply mt-2 max-w-lg text-sm/6 max-lg:text-center;
   }
 
-  .event-overlay {
-    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
-  }
 }

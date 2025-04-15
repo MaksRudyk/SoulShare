@@ -13,6 +13,7 @@
 @import "./components/participants.css";
 @import "./components/event_songs.css";
 @import "./components/profile.css";
+@import "./components/footer.css";
 
 @theme {
     --color-text: #160f0c;
