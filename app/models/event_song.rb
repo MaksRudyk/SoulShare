@@ -13,7 +13,7 @@ class EventSong < ApplicationRecord
   private
 
   def reorder_other_songs
-    EventSongs::ReorderAfterDestroyService.new(self).call
+    ReorderEventSongs.new(self).call
 
   rescue ActiveRecord::Rollback => e
     self.errors.add(:base, e.message)
