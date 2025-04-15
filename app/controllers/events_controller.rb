@@ -3,21 +3,8 @@ class EventsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    query = params[:query].presence || "*"
-    status = params[:status_search].presence
-    @events = EventsIndex.query(
-      query_string: {
-        query: query,
-        fields: [ "title^2", "description" ],
-        default_operator: "AND",
-        fuzziness: "AUTO"
-      }
-    )
-
-    @events = @events.filter(terms: { status: [ status ] }) if status.present?
-    @events = @events.order(starts_at: :desc).objects.compact
+    @events = EventsSearch.new(search_params, @events).search
   end
-
   def new
     @event = Event.new
   end
