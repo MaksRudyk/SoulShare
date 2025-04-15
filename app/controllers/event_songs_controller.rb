@@ -44,7 +44,7 @@ class EventSongsController < ApplicationController
     if @event_song.destroy && @event_song.errors.empty?
       redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
     else
-      redirect_to @event, alert: "Oops! Errors when destroying: #{@event_song.errors.full_messages.join(", ")}"
+      redirect_to @event, alert: "Oops! Errors happened when destroy: #{@event_song.errors.full_messages.join(', ')}"
     end
   end
 
