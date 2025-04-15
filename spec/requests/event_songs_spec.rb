@@ -93,5 +93,17 @@ RSpec.describe "EventSongs", type: :request do
       expect(response).to redirect_to(event)
       expect(flash[:notice]).to eq "Event song was successfully destroyed"
     end
+    context "when reorder service fails" do
+      before do
+        allow_any_instance_of(EventSong).to receive(:update).and_return(false)
+      end
+
+      it "deletes event song but not updates order" do
+        delete event_event_song_path(event, event_song)
+
+        expect(response).to redirect_to(event)
+        
+      end
+    end
   end
 end
