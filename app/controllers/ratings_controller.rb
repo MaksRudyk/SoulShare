@@ -1,45 +1,35 @@
 class RatingsController < ApplicationController
   before_action :authenticate_user!
+  before_action :rating_changed?, only: [ :update ]
 
   def create
     @rating = current_user.ratings.new(rating_params)
     @song =  song_resource
 
-    if @rating.save
-      respond_to do |format|
-        flash.now[:notice] = "Rating created successfully"
-
-        format.turbo_stream { render "ratings/update_rating" }
-      end
+    if @rating.update(rating_params) && @rating.errors.empty?
+      flash.now[:notice] = "Rating created successfully"
+      status = :ok
     else
-      redirect_to @song, status: :unprocessable_entity, alert: "Rating was not created"
+      flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
+      status = :unprocessable_entity
     end
 
-  rescue UpgradeSongRating::UpgradeSongRatingError => e
-    redirect_to @song, alert: e.message
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def update
     @rating = resource
     @song =  song_resource
 
-    if !rating_changed?
-      head :no_content
-      return
-    end
-
-    if @rating.update(rating_params)
-      respond_to do |format|
-        flash.now[:notice] = "Rating updated successfully"
-
-        format.turbo_stream { render "ratings/update_rating" }
-      end
+    if @rating.update(rating_params) && @rating.errors.empty?
+      flash.now[:notice] = "Rating updated successfully"
+      status = :ok
     else
-      render :edit, status: :unprocessable_entity, alert: "Rating was not updated"
+      flash.now[:alert] = "Error: #{@rating.errors.full_messages.join(", ")}"
+      status = :unprocessable_entity
     end
 
-  rescue UpgradeSongRating::UpgradeSongRatingError => e
-    redirect_to @song, alert: e.message
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def destroy
@@ -49,7 +39,7 @@ class RatingsController < ApplicationController
     if @rating.destroy
       redirect_to @song, status: :see_other, notice: "Rating was successfully destroyed"
     else
-      redirect_to @song, status: :unprocessable_entity, notice: "Rating was not destroyed"
+      redirect_to @song, status: :unprocessable_entity, alert: "Rating was not destroyed"
     end
   end
 
@@ -68,7 +58,9 @@ class RatingsController < ApplicationController
   end
 
   def rating_changed?
-    @rating.score != rating_params[:score].to_i
+    if resource.score == rating_params[:score].to_i
+      head :no_content
+    end
   end
 
   def rating_params
