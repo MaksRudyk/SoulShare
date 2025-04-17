@@ -3,12 +3,15 @@ class CommentsController < ApplicationController
   before_action :user_participated?, only: [ :create, :update, :destroy ]
 
   def create
+    @event = event_resource
     @comment = current_event_participant.comments.new(comment_params)
 
     if @comment.save
-      redirect_to event_resource, notice: "Comment was successfully created."
+      flash.now[:notice] = "Comment created successfully"
+
+      render "comments/create", locals: { event: event_resource, comment: @comment }, status: :ok
     else
-      redirect_to event_resource, alert: "Error: #{@comment.errors.full_messages.join(", ")}"
+      render "comments/create", locals: { event: event_resource, comment: @comment }, status: :unprocessable_entity
     end
   end
 

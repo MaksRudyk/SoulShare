@@ -3,6 +3,10 @@
     <%= render partial: "shared/back_button" %>
   <% end %>
 </div>
+<div class="w-full my-6">
+  <%= render "events/partials/show/comment_section" %>
+</div>
+
 <%= render "events/partials/show/detailed_event" %>
 
 <%= render "events/partials/show/current_user_participant" %>
@@ -13,6 +17,3 @@
   <%= render "events/partials/show/participants" %>
 </div>
 
-<div class="w-full">
-  <%= render "comments/shared/comment", collection: @comments %>
-</div>

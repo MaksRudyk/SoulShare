@@ -1,0 +1,8 @@
+<div>
+  <% if comment.user.present? %>
+    <%= comment.user.name %>
+  <%else%>
+    <span>Unknown User</span>
+  <% end %>
+  <%= comment.content %>
+</div>
