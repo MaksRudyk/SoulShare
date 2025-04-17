@@ -12,3 +12,7 @@
   <div class="md:px-3 md:block hidden"></div>
   <%= render "events/partials/show/participants" %>
 </div>
+
+<div class="w-full">
+  <%= render "comments/shared/comment", collection: @comments %>
+</div>

@@ -16,6 +16,7 @@ class EventsController < ApplicationController
     @event_songs = @event.event_songs.order(:order)
     @current_user_participant = current_user_participant
     @event_participants = @event.visible_participants_for(@current_user_participant)
+    @comments = @event.comments
   end
 
   def create
