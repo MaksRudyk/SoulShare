@@ -86,7 +86,8 @@ class CommentsController < ApplicationController
   def user_participated?
     return if current_event_participant.present?
 
-    redirect_to event_resource, alert: "You must be a participant to comment on this event"
+    flash.now[:alert] = "You must be a participant to comment on this event"
+    render "comments/unauthorized", status: :forbidden
   end
 
   def comment_ownership!

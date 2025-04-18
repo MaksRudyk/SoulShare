@@ -4,6 +4,6 @@
 
 <div id="comments">
   <% if @comments.any? %>
-    <%= render partial: "comments/partials/shared/comment", collection: @comments %>
+    <%= render partial: "comments/partials/shared/comment", collection: @comments, locals: { event: @event } %>
   <% end %>
 </div>

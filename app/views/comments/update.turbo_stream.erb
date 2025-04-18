@@ -2,7 +2,7 @@
   <%= turbo_stream.replace "form_#{dom_id comment}", partial: "comments/partials/shared/form", locals: { event: event, comment: comment} %>
   <%= turbo_stream.prepend "form_btns_#{dom_id comment}", partial: "comments/partials/shared/cancel_btn", locals: { comment: comment } %>
 <% elsif status == :ok %>
-  <%= turbo_stream.replace "card_#{dom_id comment}", partial: "comments/partials/shared/comment", locals: { comment: comment } %>
+  <%= turbo_stream.replace "card_#{dom_id comment}", partial: "comments/partials/shared/comment", locals: { event: event, comment: comment } %>
 <% end %>
 
 <%= turbo_stream.prepend "flash", partial: "shared/flash" %>
