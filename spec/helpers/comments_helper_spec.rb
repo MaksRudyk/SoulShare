@@ -1,15 +1,48 @@
 require 'rails_helper'
 
-# Specs in this file have access to a helper object that includes
-# the CommentsHelper. For example:
-#
-# describe CommentsHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
 RSpec.describe CommentsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  describe "#can_modify_comment?" do
+    let(:event) { create(:event) }
+    let(:comment) { create(:comment, event: event) }
+    let(:user) { create(:user) }
+
+    before do
+      allow(helper).to receive(:current_user).and_return(user)
+    end
+
+    context "when user is an admin" do
+      before do
+        user.update(role: User::ADMIN)
+      end
+
+      it "returns true" do
+        expect(helper.can_modify_comment?(event, comment)).to be true
+      end
+    end
+
+    context "when user is an organizer" do
+      let!(:participant) { create(:event_participant, :organizer, event: event, user: user) }
+
+      it "returns true" do
+        expect(helper.can_modify_comment?(event, comment)).to be true
+      end
+    end
+
+    context "when user is the comment's event participant" do
+      let!(:participant) { create(:event_participant, :guest, event: event, user: user) }
+      let!(:comment) { create(:comment, event: event, event_participant: participant) }
+
+      it "returns true" do
+        expect(helper.can_modify_comment?(event, comment)).to be true
+      end
+    end
+
+    context "when user is not an admin or organizer" do
+      let!(:participant) { create(:event_participant, :guest, event: event, user: user) }
+
+      it "returns false" do
+        expect(helper.can_modify_comment?(event, comment)).to be false
+      end
+    end
+  end
 end
