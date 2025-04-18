@@ -1,5 +1,7 @@
 <%= render partial: "comments/partials/shared/form", locals: { event: @event, comment: Comment.new} %>
 
+<h1 class="text-2xl font-bold my-3">Comments</h1>
+
 <div id="comments">
   <% if @comments.any? %>
     <%= render partial: "comments/partials/shared/comment", collection: @comments %>

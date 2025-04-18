@@ -1,6 +1,7 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!
   before_action :user_participated?
+  before_action :comment_ownership!, only: [ :edit, :update, :destroy ]
 
   def show
     @event = event_resource
@@ -85,7 +86,15 @@ class CommentsController < ApplicationController
   def user_participated?
     return if current_event_participant.present?
 
-    redirect_to event_resource, alert: "You must be a participant to comment on this event."
+    redirect_to event_resource, alert: "You must be a participant to comment on this event"
+  end
+
+  def comment_ownership!
+    return if current_event_participant.organizer?
+    return if current_event_participant == resource.event_participant
+
+    flash.now[:alert] = "You are not authorized to perform this action"
+    render "comments/unauthorized", status: :forbidden
   end
 
   def comment_params
