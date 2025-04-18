@@ -1,0 +1,7 @@
+@layer components {
+
+  .card {
+    @apply relative mt-5 h-full rounded-md bg-secondary px-8 py-3 sm:px-10 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
+  }
+
+}

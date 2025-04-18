@@ -1,23 +1,44 @@
-<div id="<%= dom_id comment %>" class="comment">
-  <% if comment.user.present? %>
-    <%= comment.user.name %>
-  <%else%>
-    <span>Unknown User</span>
-  <% end %>
-  <%= comment.content %>
-  <%= link_to edit_event_comment_path(comment.event, comment), data: { turbo_stream: true } do %>
-    <span class="edit-comment">Edit</span>
-  <% end %>
-  <div data-controller="dialog" data-action="click->dialog#backdropClose">
-    <dialog data-dialog-target="dialog">
-      <p>The modal's content here</p>
+<div id="<%= dom_id comment %>" class="card">
+  <div class="flex flex-row items-center gap-4 font-medium mb-4">
 
-      <button type="button" data-action="dialog#close" autofocus>Cancel</button>
-    </dialog>
+    <% if comment.user.present? %>
+      <%= image_tag comment.user.user_avatar, class: "rounded-full size-11" %>
+      <span><%= comment.user.name %></span>
+    <% else %>
+      <span>Unknown User</span>
+    <% end %>
 
-    <button type="button" data-action="dialog#open">Open modal</button>
+    <div class="flex flex-row gap-2">
+
+      <%= link_to edit_event_comment_path(comment.event, comment), data: { turbo_stream: true } do %>
+        <span class="edit-comment"><i class="fa-solid fa-pen text-primary me-1"></i></span>
+      <% end %>
+
+      <div data-controller="dialog" data-action="click->dialog#backdropClose">
+        <dialog data-dialog-target="dialog">
+          <p>Are you sure?</p>
+
+          <div class="flex flex-row gap-4">
+
+            <a class="outline-button flex items-center" type="button" data-action="dialog#close" autofocus>
+              <i class="fa-solid fa-xmark fa-xl mr-3"></i>
+              <span>Cancel</span>
+            </a>
+
+            <%= link_to event_comment_path(comment.event, comment), data: { turbo_method: :delete }, class: "submit-button flex items-center" do %>
+              <i class="fa-solid fa-trash mr-3"></i>
+              <span>Delete</span>
+            <% end %>
+
+          </div>
+        </dialog>
+
+        <button type="button" data-action="dialog#open"><i class="fa-solid fa-trash text-primary"></i></button>
+      </div>
+    </div>
   </div>
-  <%= link_to event_comment_path(comment.event, comment), data: { turbo_method: :delete } do %>
-    <span class="delete-comment">Delete</span>
-  <% end %>
+
+  <div class="break-words whitespace-normal">
+    <%= simple_format(comment.content) %>
+  </div>
 </div>
