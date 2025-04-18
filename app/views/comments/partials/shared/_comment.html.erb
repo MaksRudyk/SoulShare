@@ -1,8 +1,11 @@
-<div>
+<div id="<%= dom_id comment %>" class="comment">
   <% if comment.user.present? %>
     <%= comment.user.name %>
   <%else%>
     <span>Unknown User</span>
   <% end %>
   <%= comment.content %>
+  <%= link_to edit_event_comment_path(comment.event, comment), data: { turbo_stream: true } do %>
+    <span class="edit-comment">Edit</span>
+  <% end %>
 </div>

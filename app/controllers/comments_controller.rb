@@ -1,29 +1,52 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!
-  before_action :user_participated?, only: [ :create, :update, :destroy ]
+  before_action :user_participated?
 
+  def show
+    @event = event_resource
+    @comment = resource
+
+    render "comments/show", locals: { event: @event, comment: @comment }
+  end
   def create
     @event = event_resource
     @comment = current_event_participant.comments.new(comment_params)
 
     if @comment.save
       flash.now[:notice] = "Comment created successfully"
-
-      render "comments/create", locals: { event: event_resource, comment: @comment }, status: :ok
+      status = :ok
     else
-      render "comments/create", locals: { event: event_resource, comment: @comment }, status: :unprocessable_entity
+      status = :unprocessable_entity
     end
+
+    render "comments/create", locals: { event: @event, comment: @comment }, status:
+  end
+
+  def edit
+    @event = event_resource
+    @comment = resource
+
+    render "comments/edit", locals: { event: @event, comment: @comment }
   end
 
   def update
+    @event = event_resource
+    @comment = resource
+
     if @comment.update(comment_params)
-      redirect_to @comment, notice: "Comment was successfully updated."
+      flash.now[:notice] = "Comment updated successfully"
+
+      status = :ok
     else
-      render :edit
+      status = :unprocessable_entity
     end
+
+    render "comments/update", locals: { event: @event, comment: @comment, status: status }, status:
   end
 
   def destroy
+    @comment = resource
+
     @comment.destroy
     redirect_to comments_url, notice: "Comment was successfully destroyed."
   end
@@ -55,7 +78,6 @@ class CommentsController < ApplicationController
 
     redirect_to event_resource, alert: "You must be a participant to comment on this event."
   end
-
 
   def comment_params
     params.require(:comment).permit(:content, :event_id)

@@ -1,0 +1,2 @@
+<%= turbo_stream.replace comment, partial: "comments/partials/shared/form", locals: { event: event, comment: comment } %>
+<%= turbo_stream.prepend "form_btns_#{dom_id comment}", partial: "comments/partials/shared/cancel_btn", locals: { comment: comment } %>

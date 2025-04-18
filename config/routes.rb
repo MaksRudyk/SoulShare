@@ -30,7 +30,7 @@ Rails.application.routes.draw do
       end
     end
     resources :event_songs
-    resources :comments, only: [ :create, :update, :destroy ]
+    resources :comments, except: [ :index ]
   end
   resources :songs do
     resources :ratings, only: [ :create, :update, :destroy ]
