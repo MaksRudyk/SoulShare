@@ -8,8 +8,16 @@
   <%= link_to edit_event_comment_path(comment.event, comment), data: { turbo_stream: true } do %>
     <span class="edit-comment">Edit</span>
   <% end %>
+  <div data-controller="dialog" data-action="click->dialog#backdropClose">
+    <dialog data-dialog-target="dialog">
+      <p>The modal's content here</p>
 
-  <%= link_to event_comment_path(comment.event, comment), data: { turbo: true, turbo_method: :delete } do %>
+      <button type="button" data-action="dialog#close" autofocus>Cancel</button>
+    </dialog>
+
+    <button type="button" data-action="dialog#open">Open modal</button>
+  </div>
+  <%= link_to event_comment_path(comment.event, comment), data: { turbo_method: :delete } do %>
     <span class="delete-comment">Delete</span>
   <% end %>
 </div>
