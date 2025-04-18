@@ -47,8 +47,17 @@ class CommentsController < ApplicationController
   def destroy
     @comment = resource
 
-    @comment.destroy
-    redirect_to comments_url, notice: "Comment was successfully destroyed."
+    if @comment.destroy
+      flash.now[:notice] = "Comment deleted successfully"
+
+      status = :ok
+    else
+      flash.now[:alert] = "Failed to delete comment"
+
+      status = :unprocessable_entity
+    end
+
+    render "comments/destroy", locals: { comment: @comment, status: status }, status:
   end
 
   private

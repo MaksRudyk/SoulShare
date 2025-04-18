@@ -2,9 +2,9 @@
   <div class="flex flex-col">
     <%= f.input :event_id, as: :hidden, input_html: { value: event.id } %>
     <%= f.input :content, as: :text, input_html: { class: "p-3 border-2 !border-black", rows: 5 } %>
-
-    <div class="flex flex-row" id="form_btns_<%= dom_id comment %>">
-      <%= f.button :submit, "Post", class: "submit-button" %>
-    </div>
+    
+    <%= turbo_frame_tag "form_btns_#{dom_id comment}", class: "flex flex-row" do %>
+      <%= f.button :submit, class: "submit-button" %>
+    <% end %>
   </div>
 <% end %>
