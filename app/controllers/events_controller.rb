@@ -21,7 +21,7 @@ class EventsController < ApplicationController
   def create
     @event = current_user.events.new(event_params)
 
-    if @event.save && @event.errors.empty?
+    if @event.save_with_organizer
       redirect_to @event, notice: "Event was successfully created"
     else
       flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}"
@@ -45,9 +45,12 @@ class EventsController < ApplicationController
 
   def destroy
     @event = resource
-    @event.destroy!
 
-    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
+    if @event.destroy
+      redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
+    else
+      redirect_to @event, alert: "Oops! Event not deleted: #{@event.errors.full_messages.join(', ')}"
+    end
   end
 
   private

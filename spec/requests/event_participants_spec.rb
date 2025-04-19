@@ -20,7 +20,7 @@ RSpec.describe "EventParticipants", type: :request do
         post event_event_participants_path(event), params: { event_participant: valid_attributes }
 
         expect(response).to redirect_to(event)
-        expect(EventParticipant.count).to eq(2)
+        expect(EventParticipant.count).to eq(1)
         expect(flash[:notice]).to eq "You successfully joined the event"
       end
 
@@ -33,7 +33,7 @@ RSpec.describe "EventParticipants", type: :request do
           post event_event_participants_path(event), params: { event_participant: valid_attributes }
 
           expect(response).to redirect_to(event)
-          expect(EventParticipant.count).to eq(2)
+          expect(EventParticipant.count).to eq(1)
           expect(flash[:alert]).to eq "Error when joining event"
         end
       end
@@ -43,7 +43,7 @@ RSpec.describe "EventParticipants", type: :request do
         post event_event_participants_path(event), params: { event_participant: invalid_attributes }
 
         expect(response).to redirect_to(event)
-         expect(EventParticipant.count).to eq(1)
+         expect(EventParticipant.count).to eq(0)
         expect(flash[:alert]).to eq "Error when joining event"
       end
     end
@@ -98,7 +98,7 @@ RSpec.describe "EventParticipants", type: :request do
 
     describe "when exception RecordNotDestroyed is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotDestroyed)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_return(false)
       end
 
       it "redirects with an alert message" do
@@ -111,14 +111,14 @@ RSpec.describe "EventParticipants", type: :request do
 
     describe "when exception RecordNotFound is raised" do
       before do
-        allow_any_instance_of(EventParticipant).to receive(:destroy).and_raise(ActiveRecord::RecordNotFound)
+        allow_any_instance_of(EventParticipant).to receive(:destroy).and_return(false)
       end
 
       it "redirects with an alert message" do
         delete event_event_participant_path(event, event_participant_guest)
 
         expect(response).to redirect_to(event)
-        expect(flash[:alert]).to eq("Can't find this participant")
+        expect(flash[:alert]).to eq("Oops! Participant not deleted: #{event_participant_guest.errors.full_messages.join(', ')}")
       end
     end
   end

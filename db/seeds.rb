@@ -16,5 +16,4 @@ events = FactoryBot.create_list(:event, 10, user: current_user)
   10.times do |j|
     FactoryBot.create(:event_participant, user: users[j], event: events[i])
   end
-  FactoryBot.create(:event_participant, :organizer, user: current_user, event: events[i])
 end

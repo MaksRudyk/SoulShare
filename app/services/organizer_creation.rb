@@ -3,6 +3,12 @@ class OrganizerCreation
   # It checks if the event and user are valid and if the user is not already a participant.
   # If all conditions are met, it creates the event participant.
 
+  class EventParticipantCreationError < StandardError
+    def initialize(event_title, user_name)
+      super("Failed to create organizer participant for event '#{event_title}' and user '#{user_name}'")
+    end
+  end
+
   def initialize(event)
     @event = event
     @user = event.user
@@ -21,12 +27,10 @@ class OrganizerCreation
   end
 
   def create_event_participant
-    event_participant = @event.event_participants.new(user: @user, role: EventParticipant::ORGANIZER)
+    event_participant = @event.event_participants.new(user: @user, role: EventParticipant::ORGANIZER).tap(&:save)
 
-    if event_participant.save
-      event_participant
-    else
-      "Failed to create organizer participant for event #{@event.title.truncate(30)} and user #{@user.name}"
-    end
+    return event_participant if event_participant.persisted?
+
+    raise EventParticipantCreationError.new(@event.title.truncate(30), @user.name)
   end
 end
