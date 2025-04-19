@@ -33,15 +33,7 @@ class Event < ApplicationRecord
   end
 
   def save_with_organizer
-    ActiveRecord::Base.transaction do
-      save!
-
-      OrganizerCreation.new(self).call
-    end
-  rescue OrganizerCreation::EventParticipantCreationError => e
-    errors.add(:base, e.message)
-
-    false
+    CreateEventWithOrganizer.new(self).call
   end
 
   private
