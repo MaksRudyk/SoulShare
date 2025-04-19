@@ -147,7 +147,6 @@ RSpec.describe "Events", type: :request do
     let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
     context "when user is an organizer" do
-
       it "deletes an event and redirects" do
         delete event_path(event)
 
