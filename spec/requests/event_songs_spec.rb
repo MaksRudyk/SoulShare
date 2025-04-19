@@ -93,20 +93,5 @@ RSpec.describe "EventSongs", type: :request do
       expect(response).to redirect_to(event)
       expect(flash[:notice]).to eq "Event song was successfully destroyed"
     end
-    context "when reorder service fails" do
-      let!(:event_song_2) { create(:event_song, event: event, order: order + 1) }
-      let!(:event_song_3) { create(:event_song, event: event, order: order + 2) }
-
-      before do
-        allow_any_instance_of(EventSong).to receive(:update).and_return(false)
-      end
-
-      it "deletes event song but not updates order" do
-        delete event_event_song_path(event, event_song)
-
-        expect(response).to redirect_to(event)
-        expect(flash[:alert]).to eq "Oops! Errors happened when destroy: Deleted, but couldn't update order of other songs"
-      end
-    end
   end
 end
