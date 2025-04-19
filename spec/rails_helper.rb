@@ -39,6 +39,7 @@ RSpec.configure do |config|
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')
   ]
+  Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :helper
   # examples within a transaction, remove the following line or assign false

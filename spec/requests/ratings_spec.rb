@@ -1,15 +1,12 @@
 require 'rails_helper'
 
 describe "Ratings", type: :request do
-  let(:user) { create(:user) }
   let(:song) { create(:song) }
   let(:rating) { create(:rating) }
   let(:valid_attributes) { attributes_for(:rating, score: (rating.score % Rating::MAX_SCORE) + 1, song_id: song.id) }
   let(:invalid_attributes) { attributes_for(:rating, :without_score, song_id: song.id) }
 
-  before do
-    sign_in user
-  end
+  include_context :authorize_user
 
   describe "POST /create" do
     context "with valid parameters" do

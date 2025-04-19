@@ -2,14 +2,11 @@ require 'rails_helper'
 
 RSpec.describe "EventParticipants", type: :request do
   let(:event) { create(:event) }
-  let(:user) { create(:user) }
   let(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
   let(:valid_attributes) { attributes_for(:event_participant, event_id: event.id) }
   let(:invalid_attributes) { attributes_for(:event_participant, event_id: nil) }
 
-  before do
-    sign_in user
-  end
+  include_context :authorize_user
 
   describe "POST /create" do
     context "when participant is valid" do

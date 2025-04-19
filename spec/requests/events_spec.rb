@@ -2,14 +2,11 @@ require 'rails_helper'
 
 RSpec.describe "Events", type: :request do
   let(:event) { create(:event) }
-  let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:event) }
   let(:invalid_attributes) { attributes_for(:event, :without_title) }
   let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
-  before do
-    sign_in user
-  end
+  include_context :authorize_user
 
   describe "GET /index" do
     it "returns http success" do
