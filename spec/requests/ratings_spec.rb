@@ -3,7 +3,7 @@ require 'rails_helper'
 describe "Ratings", type: :request do
   let(:user) { create(:user) }
   let(:song) { create(:song) }
-  let(:rating) { create(:rating) }
+  let(:rating) { create(:rating, user: user) }
   let(:valid_attributes) { attributes_for(:rating, score: (rating.score % Rating::MAX_SCORE) + 1, song_id: song.id) }
   let(:invalid_attributes) { attributes_for(:rating, :without_score, song_id: song.id) }
 

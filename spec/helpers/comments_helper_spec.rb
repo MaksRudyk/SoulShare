@@ -7,7 +7,7 @@ RSpec.describe CommentsHelper, type: :helper do
     let(:user) { create(:user) }
 
     before do
-      allow(helper).to receive(:current_user).and_return(user)
+      sign_in user
     end
 
     context "when user is an admin" do
