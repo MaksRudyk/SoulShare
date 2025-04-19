@@ -5,7 +5,6 @@ RSpec.describe "Events", type: :request do
   let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:event) }
   let(:invalid_attributes) { attributes_for(:event, :without_title) }
-  let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
   before do
     sign_in user
@@ -28,18 +27,17 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "GET /show" do
-    before do
-      create(:event_participant, :private, event: event)
-      create(:event_participant, :not_private, event: event)
-    end
+    let!(:event_participant_1) { create(:event_participant, :organizer, event: event, user: user) }
+    let!(:event_participant_2) { create(:event_participant, :private, event: event) }
+    let!(:event_participant_3) { create(:event_participant, :not_private, event: event) }
 
     context "when user is not a participant" do
       it "returns http success and excludes private participants" do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(nil).count).to eq(3)
-        expect(event.event_participants.count).to eq(4)
+        expect(event.visible_participants_for(nil).count).to eq(2)
+        expect(event.event_participants.count).to eq(3)
       end
     end
 
@@ -48,21 +46,21 @@ RSpec.describe "Events", type: :request do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(event_participant).count).to eq(4)
+        expect(event.visible_participants_for(event_participant_1).count).to eq(3)
       end
     end
 
     context "when user is a non-organizer participant" do
       before do
-        event_participant.update(role: EventParticipant::GUEST)
+        event_participant_1.update(role: EventParticipant::GUEST)
       end
 
       it "returns http success and excludes private participants" do
         get event_path(event)
 
         expect(response).to be_successful
-        expect(event.visible_participants_for(event_participant).count).to eq(3)
-        expect(event.event_participants.count).to eq(4)
+        expect(event.visible_participants_for(event_participant_1).count).to eq(2)
+        expect(event.event_participants.count).to eq(3)
       end
     end
   end
@@ -73,6 +71,7 @@ RSpec.describe "Events", type: :request do
         post events_path, params: { event: valid_attributes }
 
         expect(response).to be_redirect
+        expect(Event.last.event_participants.count).to eq(1)
       end
     end
 
@@ -86,19 +85,22 @@ RSpec.describe "Events", type: :request do
 
     context "when event is created but organizer creation fails" do
       before do
-        allow_any_instance_of(OrganizerCreation).to receive(:call).and_raise(OrganizerCreation::OrganizerCreationError)
+        allow_any_instance_of(EventParticipant).to receive(:save).and_return(false)
       end
 
       it "redirects to the event with an alert" do
         post events_path, params: { event: valid_attributes }
 
-        expect(response).to be_redirect
-        expect(flash[:alert]).to eq "Participant not created when event was created"
+        expect(response).to be_unprocessable
+        expect(flash[:alert]).to include "Errors when creating:"
+        expect(Event.count).to eq(0)
       end
     end
   end
 
   describe "GET /edit" do
+    let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
+
     context "when user is an organizer" do
       it "returns http success" do
         get edit_event_path(event)
@@ -122,6 +124,8 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "PATCH /update" do
+    let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
+
     context "when event is valid" do
       it "updates an event and redirects" do
         patch event_path(event), params: { event: valid_attributes }
@@ -141,10 +145,41 @@ RSpec.describe "Events", type: :request do
   end
 
   describe "DELETE /destroy" do
-    it "deletes an event and redirects" do
-      delete event_path(event)
+    let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
 
-      expect(response).to redirect_to(events_path)
+    context "when user is an organizer" do
+      it "deletes an event and redirects" do
+        delete event_path(event)
+
+        expect(response).to be_redirect
+        expect(flash[:notice]).to eq "Event was successfully destroyed"
+      end
+    end
+
+    context "when user is not an organizer" do
+      before do
+        event_participant.update(role: EventParticipant::GUEST)
+      end
+
+      it "redirects to event when not organizer" do
+        delete event_path(event)
+
+        expect(response).to redirect_to(event)
+        expect(flash[:notice]).to eq "You are not organizer of this event"
+      end
+    end
+
+    context "when event is not destroyed" do
+      before do
+        allow_any_instance_of(Event).to receive(:destroy).and_return(false)
+      end
+
+      it "redirects to event with an alert" do
+        delete event_path(event)
+
+        expect(response).to redirect_to(event)
+        expect(flash[:alert]).to include "Oops! Event not deleted:"
+      end
     end
   end
 end

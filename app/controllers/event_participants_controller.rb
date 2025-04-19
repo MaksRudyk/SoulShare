@@ -1,6 +1,6 @@
 class EventParticipantsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
-  before_action :can_user_leave_event?, only: [ :leave ]
+  before_action :can_user_leave_event?, only: :leave
   before_action :authenticate_user!
 
   def show
@@ -40,12 +40,9 @@ class EventParticipantsController < ApplicationController
 
     if @event_participant.destroy
       redirect_to @event, notice: "You successfully deleted participant"
+    else
+      redirect_to @event, alert: "Oops! Participant not deleted: #{@event_participant.errors.full_messages.join(', ')}"
     end
-
-  rescue ActiveRecord::RecordNotFound
-    redirect_to @event, alert: "Can't find this participant"
-  rescue ActiveRecord::RecordNotDestroyed
-    redirect_to @event, alert: "Oops! Participant not deleted: #{@event_participant.errors.full_messages.join(', ')}"
   end
 
   def leave

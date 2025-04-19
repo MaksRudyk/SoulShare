@@ -22,8 +22,6 @@ class Event < ApplicationRecord
 
   validate :starts_at_must_be_before_ends_at
 
-  after_create :create_organizer
-
   def visible_participants_for(participant)
     return event_participants if participant&.organizer?
 
@@ -34,11 +32,11 @@ class Event < ApplicationRecord
     event_participants.exists?(user: user, event: self)
   end
 
-  private
-
-  def create_organizer
-    OrganizerCreation.new(self).call
+  def save_with_organizer
+    CreateEventWithOrganizer.new(self).call
   end
+
+  private
 
   def starts_at_must_be_before_ends_at
     return if starts_at.blank? || ends_at.blank? || starts_at < ends_at
