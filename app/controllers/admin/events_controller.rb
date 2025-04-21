@@ -6,11 +6,15 @@ class Admin::EventsController < ApplicationController
     @events = collection
   end
 
+  def edit
+    @event = resource
+  end
+
   def update
     @event = resource
 
     if @event.update(event_params)
-      redirect_to @event, notice: "Event was successfully updated"
+      redirect_to admin_events_path, notice: "Event was successfully updated"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -18,9 +22,12 @@ class Admin::EventsController < ApplicationController
 
   def destroy
     @event = resource
-    @event.destroy!
 
-    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
+    if @event.destroy
+      redirect_to admin_events_path, status: :see_other, notice: "Event was successfully destroyed"
+    else
+      redirect_to admin_events_path, status: :see_other, alert: "Event could not be destroyed"
+    end
   end
 
   private

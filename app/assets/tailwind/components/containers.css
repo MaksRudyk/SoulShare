@@ -4,4 +4,7 @@
     @apply flex flex-col min-h-full lg:px-8;
   }
 
+  .card {
+    @apply bg-secondary rounded-md shadow-md p-4 hover:shadow-lg transition duration-300 ease-in-out;
+  }
 }

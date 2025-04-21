@@ -1,4 +1,4 @@
-<%= simple_form_for(event) do |f| %>
+<%= simple_form_for(event, url: event_form_url(event)) do |f| %>
 
   <%= f.input :title,
                 label_html: { class: "block font-medium text-sm/6" },
