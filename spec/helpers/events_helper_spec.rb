@@ -20,4 +20,36 @@ describe EventsHelper, type: :helper do
       end
     end
   end
+
+  describe "#event_form_url" do
+    let(:event) { create(:event) }
+
+    context "when event is persisted" do
+      it "returns the correct path for admin namespace" do
+        allow(controller).to receive(:class).and_return(Admin::EventsController)
+
+        expect(helper.event_form_url(event)).to eq(admin_event_path(event))
+      end
+
+      it "returns the correct path for non-admin namespace" do
+        allow(controller).to receive(:class).and_return(EventsController)
+
+        expect(helper.event_form_url(event)).to eq(event_path(event))
+      end
+    end
+
+    context "when event is new" do
+      it "returns the correct path for admin namespace" do
+        allow(controller).to receive(:class).and_return(Admin::EventsController)
+
+        expect(helper.event_form_url(Event.new)).to eq(admin_events_path)
+      end
+
+      it "returns the correct path for non-admin namespace" do
+        allow(controller).to receive(:class).and_return(EventsController)
+
+        expect(helper.event_form_url(Event.new)).to eq(events_path)
+      end
+    end
+  end
 end
