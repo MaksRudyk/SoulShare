@@ -13,6 +13,8 @@ class Event < ApplicationRecord
   enum :status, draft: "draft", open: "open", canceled: "canceled"
   enum :mode, automatic: "automatic", controlled: "controlled"
 
+  scope :ordered, -> { order(starts_at: :desc) }
+
   validates :title, presence: true, length: { in: 2..255 }
   validates :status, presence: true, inclusion: { in: statuses.keys }
   validates :mode, presence: true, inclusion: { in: modes.keys }

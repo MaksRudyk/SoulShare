@@ -18,9 +18,14 @@
             <div class="navbar-links">
               <%= link_to "Events", events_path, class: "navbar-link" %>
               <%= link_to "Songs", songs_path, class: "navbar-link" %>
-              <% if is_current_or_true_user_admin? %>
-                <%= link_to "Admin", admin_users_path, class: "navbar-link" %>
-              <% end %>
+              <div class="text-left group flex items-center relative">
+                <span class="navbar-link cursor-pointer">Admin</span>
+
+                <div class="absolute left-1/2 -translate-x-1/2 translate-y-12 z-10 hidden group-hover:block bg-white border border-gray-200 rounded shadow-lg mt-2">
+                  <%= link_to "Users", admin_users_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                  <%= link_to "Events", admin_events_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                </div>
+              </div>
             </div>
           </div>
         </div>
