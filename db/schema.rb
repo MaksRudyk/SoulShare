@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_06_143033) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_29_231209) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -142,7 +142,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_06_143033) do
   create_table "ratings", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "song_id", null: false
-    t.integer "score", null: false
+    t.integer "rating", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["song_id"], name: "index_ratings_on_song_id"
