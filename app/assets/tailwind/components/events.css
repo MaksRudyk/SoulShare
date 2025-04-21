@@ -7,6 +7,22 @@
     @apply h-full;
   }
 
+  .event-title {
+    @apply text-lg font-medium tracking-tight max-lg:text-center truncate;
+  }
+
+  .event-date-container {
+    @apply mt-auto pt-4 text-gray-600;
+  }
+
+  .event-date {
+    @apply max-w-lg text-sm/6 max-lg:text-center;
+  }
+
+  .event-status {
+    @apply px-2 py-1 text-white font-medium rounded-md self-start;
+  }
+
   .event-card-container {
     @apply relative max-lg:row-start-1 h-full;
   }

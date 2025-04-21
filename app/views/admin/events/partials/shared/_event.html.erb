@@ -1,14 +1,14 @@
 <div id="<%= dom_id event %>" class="card">
   <%= link_to event do %>
     <div class="flex flex-row justify-between">
-      <p class="text-lg font-medium tracking-tight max-lg:text-center truncate"><%= event.title %></p>
-      <p class="<%= status_color(event.status) %> px-2 py-1 text-white font-medium rounded-md self-start">
+      <p class="event-title"><%= event.title %></p>
+      <p class="<%= status_color(event.status) %> event-status">
         <%= event.status %>
       </p>
     </div>
-    <div class="mt-auto pt-4 text-gray-600">
-      <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(event.starts_at, format: :event_start) %></p>
-      <p class="max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(event.ends_at, format: :event_end) %></p>
+    <div class="event-date-container">
+      <p class="event-date"><%= I18n.l(event.starts_at, format: :event_start) %></p>
+      <p class="event-date"><%= I18n.l(event.ends_at, format: :event_end) %></p>
     </div>
   <% end %>
   <div class="flex flex-row gap-3">
