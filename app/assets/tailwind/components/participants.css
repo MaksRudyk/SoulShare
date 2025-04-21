@@ -1,23 +1,15 @@
 @layer components {
 
-  .participants-container {
-    @apply relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0;
+  .participant-item {
+    @apply flex flex-row justify-between items-center mt-3 rounded-md py-3 px-3
   }
 
-  .participants-inner {
-    @apply relative max-lg:row-start-1 h-full;
+  .participant-body {
+    @apply flex flex-row items-center w-full;
   }
-
-  .participants-bg {
-    @apply absolute inset-px rounded-md bg-secondary;
-  }
-
-  .participants-content {
-    @apply relative flex h-full flex-col rounded-md;
-  }
-
-  .participants-body {
-    @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
+  
+  .participants {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0 rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col ring-1 shadow-sm ring-black/5;
   }
 
   .participants-header {
@@ -35,9 +27,4 @@
   .participants-empty-message {
     @apply flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3;
   }
-
-  .participants-overlay {
-    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
-  }
-
 }
