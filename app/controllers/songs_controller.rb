@@ -1,5 +1,6 @@
 class SongsController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
     @songs = collection
@@ -55,6 +56,12 @@ class SongsController < ApplicationController
 
   def resource
     collection.find(params[:id])
+  end
+
+  def check_role
+    return if user == resource.user
+
+    redirect_to songs_path, alert: "You are not authorized to edit this song"
   end
 
   def song_params
