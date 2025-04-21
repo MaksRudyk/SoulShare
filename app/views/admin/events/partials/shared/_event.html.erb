@@ -12,7 +12,7 @@
     </div>
   <% end %>
   <div class="flex flex-row gap-3">
-    <%= link_to "Edit", edit_admin_event_path(event), class: "submit-button" %>
-    <%= link_to "Delete", admin_event_path(event), data: { "turbo-method": :delete }, class: "submit-button" %>
+    <%= link_to "Edit", edit_admin_event_path(event), class: "outline-button w-auto" %>
+    <%= link_to "Delete", admin_event_path(event), data: { "turbo-method": :delete }, class: "submit-button w-auto" %>
   </div>
 </div>
