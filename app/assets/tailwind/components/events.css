@@ -92,7 +92,7 @@
   }
 
   .event-admin-container {
-    @apply flex flex-row-reverse justify-between mt-6;
+    @apply flex flex-col md:flex-row-reverse justify-between mt-6;
   }
 
   .event-admin-created-by {
