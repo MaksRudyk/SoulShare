@@ -1,31 +1,9 @@
 @layer components {
-
-  .profile-container {
-    @apply relative h-full mt-3;
-  }
-
-  .profile-inner {
-    @apply relative h-full;
-  }
-
-  .profile-bg {
-    @apply absolute inset-px rounded-md bg-secondary;
-  }
-
-  .profile-content {
-    @apply relative flex h-full flex-col rounded-md;
-  }
-
-  .profile-body {
-    @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
+  .profile {
+    @apply relative mt-3 rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col h-full ring-1 shadow-sm ring-black/5;
   }
 
   .profile-title {
     @apply text-lg font-medium;
   }
-
-  .profile-overlay {
-    @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
-  }
-
 }
