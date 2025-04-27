@@ -17,7 +17,7 @@
         </div>
       </div>
     <% end %>
-    <% if user_signed_in? && @current_user_participant.present? && !(@current_user_participant.guest?) %>
+    <% if user_signed_in? && @current_user_participant.present? && !@current_user_participant.guest? %>
       <%= render partial: "event_songs/partials/shared/actions_button", locals: { event_song: event_song } %>
     <% end %>
   </div>
