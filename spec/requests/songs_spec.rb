@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe "Songs", type: :request do
-  let(:song) { create(:song) }
+  let(:song) { create(:song, user: user) }
   let(:user) { create(:user) }
   let(:valid_attributes) { attributes_for(:song) }
   let(:invalid_attributes) { attributes_for(:song, :without_title) }
@@ -73,7 +73,7 @@ RSpec.describe "Songs", type: :request do
 
     context "when song is invalid" do
       it "does not update an song and renders new with unprocessable_entity status" do
-        patch song_path(song), params: { song: attributes_for(:song, :without_title) }
+        patch song_path(song), params: { song: invalid_attributes }
 
         expect(response).to be_unprocessable
       end
