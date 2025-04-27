@@ -14,7 +14,7 @@ class RatingsController < ApplicationController
       status = :unprocessable_entity
     end
 
-    render "ratings/update_rating", locals: { song: @song }, status:
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def update
@@ -29,7 +29,7 @@ class RatingsController < ApplicationController
       status = :unprocessable_entity
     end
 
-    render "ratings/update_rating", locals: { song: @song }, status:
+    render "ratings/update_rating", locals: { rating: @rating }, status:
   end
 
   def destroy
