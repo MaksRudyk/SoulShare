@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe "Users", type: :request do
-
   include_context :authorize_user
 
   describe "GET /index" do
