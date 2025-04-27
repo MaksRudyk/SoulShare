@@ -1,23 +1,4 @@
 @layer components {
-  .songs-container {
-    @apply relative basis-1/2 max-lg:row-start-1 h-full;
-  }
-
-  .songs-inner {
-    @apply relative max-lg:row-start-1 h-full;
-  }
-
-  .songs-bg {
-    @apply absolute inset-px rounded-md bg-secondary;
-  }
-
-  .songs-content {
-    @apply relative flex h-full flex-col rounded-md transition-colors;
-  }
-
-  .songs-body {
-    @apply py-3 sm:px-8 text-pretty h-full flex flex-col;
-  }
 
   .songs-header {
     @apply flex flex-row justify-between;
@@ -39,12 +20,12 @@
     @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
   }
 
-  .event-song-body {
-    @apply flex flex-row justify-between items-center mt-3 rounded-md py-3 px-3;
-  }
-
   .event-song-content {
     @apply flex flex-row items-center w-full hover:bg-accent px-3 py-2 rounded-md justify-between hover:text-white transition-colors;
+  }
+
+  .songs {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
   }
 
 }

@@ -1,0 +1,21 @@
+<div id="<%= dom_id event_participant %>" class="h-full">
+  <div class="participant-item">
+    <div class="participant-body">
+      <%= image_tag event_participant.user.user_avatar, class: "rounded-full size-11" %>
+      <div class="ms-3 font-medium flex flex-col w-full">
+        <div class="text-wrap">
+          <%= event_participant.user.name %>
+        </div>
+        <% if event_participant.is_private? %>
+          <div class="text-gray-500 ms-1">(private)</div>
+        <% end %>
+      </div>
+      <div class="text-gray-500 ms-1">
+        <%= event_participant.role %>
+      </div>
+    </div>
+    <% if user_can_edit?(event_participant) %>
+      <%= render partial: "event_participants/partials/shared/actions_button", locals: { event_participant: event_participant } %>
+    <% end %>
+  </div>
+</div>

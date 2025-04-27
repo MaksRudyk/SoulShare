@@ -1,8 +1,9 @@
 class SongsController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    @songs = Song.all
+    @songs = collection
   end
 
   def new
@@ -10,13 +11,12 @@ class SongsController < ApplicationController
   end
 
   def show
-    @song = Song.find(params[:id])
+    @song = resource
     @rating = @song.ratings.find_or_initialize_by(user: current_user)
   end
 
   def create
-    @song = Song.new(song_params)
-    @song.user = current_user
+    @song = current_user.songs.new(song_params)
 
     if @song.save
       redirect_to @song, notice: "Song was successfully created"
@@ -26,11 +26,11 @@ class SongsController < ApplicationController
   end
 
   def edit
-    @song = Song.find(params[:id])
+    @song = resource
   end
 
   def update
-    @song = Song.find(params[:id])
+    @song = resource
 
     if @song.update(song_params)
       redirect_to @song, notice: "Song was successfully updated"
@@ -40,14 +40,30 @@ class SongsController < ApplicationController
   end
 
   def destroy
-    @song = Song.find(params[:id])
+    @song = resource
 
-    @song.destroy!
-
-    redirect_to songs_path, status: :see_other, notice: "Song was successfully destroyed"
+    if @song.destroy
+      redirect_to songs_path, notice: "Song was successfully destroyed"
+    else
+      redirect_to @song, alert: "Oops! Something went wrong: #{@song.errors.full_messages.join(', ')}"
+    end
   end
 
   private
+
+  def collection
+    Song.ordered
+  end
+
+  def resource
+    collection.find(params[:id])
+  end
+
+  def check_role
+    return if user == resource.user
+
+    redirect_to songs_path, alert: "You are not authorized to edit this song"
+  end
 
   def song_params
     params.require(:song).permit(:title, :author, :lyrics, :genre)
