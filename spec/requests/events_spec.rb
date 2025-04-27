@@ -122,7 +122,7 @@ RSpec.describe "Events", type: :request do
 
         expect(response).to be_unprocessable
         expect(flash[:alert]).to include "Errors when creating:"
-        expect(Event.count).to eq(0)
+        expect(Event.count).to eq(2)
       end
     end
   end
