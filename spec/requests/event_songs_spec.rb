@@ -16,6 +16,7 @@ RSpec.describe "EventSongs", type: :request do
   describe "GET /new" do
     it "returns http success" do
       get new_event_event_song_path(event)
+
       expect(response).to be_successful
     end
   end
