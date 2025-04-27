@@ -12,7 +12,7 @@ module Admin
       impersonate_user(user)
 
       redirect_to root_path
-      return if user == true_user
+
       flash[:notice] = "You are now impersonating #{user.name}"
     end
 

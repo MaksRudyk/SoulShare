@@ -10,33 +10,32 @@ class EventsController < ApplicationController
   end
 
   def show
-    @event = Event.find(params[:id])
+    @event = resource
     @event_participant = EventParticipant.new
     @event_participants_count = @event.event_participants.count
-    @event_songs = @event.event_songs.order(:order)
+    @event_songs = @event.event_songs.ordered
     @current_user_participant = current_user_participant
     @event_participants = @event.visible_participants_for(@current_user_participant)
     @comments = @event.comments
   end
 
   def create
-    @event = Event.new(event_params)
-    @event.user = current_user
+    @event = current_user.events.new(event_params)
 
-    if @event.save
-      EventParticipant.create(user: current_user, role: "organizer", event: @event)
+    if @event.save_with_organizer
       redirect_to @event, notice: "Event was successfully created"
     else
+      flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}"
       render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @event = Event.find(params[:id])
+    @event = resource
   end
 
   def update
-    @event = Event.find(params[:id])
+    @event = resource
 
     if @event.update(event_params)
       redirect_to @event, notice: "Event was successfully updated"
@@ -46,28 +45,42 @@ class EventsController < ApplicationController
   end
 
   def destroy
-    @event = Event.find(params[:id])
-    @event.destroy!
+    @event = resource
 
-    redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
+    if @event.destroy
+      redirect_to events_path, status: :see_other, notice: "Event was successfully destroyed"
+    else
+      redirect_to @event, alert: "Oops! Event not deleted: #{@event.errors.full_messages.join(', ')}"
+    end
   end
 
   private
+
+  def collection
+    Event.all
+  end
+
+  def resource
+    collection.find(params[:id])
+  end
 
   def search_params
     params.permit(:query, :status_search)
   end
 
   def check_role
-    event = Event.find(params[:id])
+    event = resource
     current_user_participant = current_user.event_participants.find_by(event: event)
-    redirect_to event, notice: "You are not organizer of this event" unless current_user_participant.present? && current_user_participant.organizer?
+
+    return if current_user_participant.present? && current_user_participant.organizer?
+
+    redirect_to event, notice: "You are not organizer of this event"
   end
 
   def current_user_participant
     return unless user_signed_in?
 
-    @current_user_participant ||= current_user.event_participants.find_by(event: @event)
+    current_user.event_participants.find_by(event: @event)
   end
 
   def event_params

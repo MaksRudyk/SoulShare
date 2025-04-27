@@ -5,4 +5,6 @@ class EventSong < ApplicationRecord
 
   validates :order, presence: true, numericality: { greater_than: 0 }
   validates :order, uniqueness: { scope: :event_id }
+
+  scope :ordered, -> { order(:order) }
 end

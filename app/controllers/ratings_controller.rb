@@ -58,9 +58,7 @@ class RatingsController < ApplicationController
   end
 
   def rating_changed?
-    if resource.score == rating_params[:score].to_i
-      head :no_content
-    end
+    head :no_content if resource.score == rating_params[:score].to_i
   end
 
   def rating_params
