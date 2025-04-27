@@ -21,7 +21,7 @@
   </head>
   <body class="bg-background text-text flex flex-col h-screen">
 
-    <%= render 'layouts/partials/navbar' %>
+    <%= render 'layouts/partials/shared/navbar' %>
 
     <main class="container xl:px-50 mx-auto mt-6 px-3 flex-grow">
       <%= turbo_frame_tag "flash", class: "fixed top-20 right-0 z-10 overflow-hidden" do %>
@@ -33,7 +33,7 @@
       </div>
     </main>
 
-    <%= render "layouts/partials/footer" %>
+    <%= render "layouts/partials/shared/footer" %>
 
   </body>
 </html>

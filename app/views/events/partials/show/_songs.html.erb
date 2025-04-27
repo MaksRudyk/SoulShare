@@ -1,22 +1,14 @@
-<div class="songs-container">
-  <div class="songs-inner">
-    <div class="songs-bg"></div>
-    <div class="songs-content">
-      <div class="songs-body">
-        <div class="songs-header">
-          <div class="songs-header-inner">
-            <h1 class="songs-title">Songs</h1>
-            <div class="songs-count"><%= @event.event_songs.count %></div>
-          </div>
-          <%= link_to new_event_event_song_path(@event), class: "create-button" do %>
-            <i class="me-1 fa-solid fa-plus"></i>
-            Add song
-          <% end %>
-        </div>
-        <%= render partial: "event_songs/partials/shared/event_song", collection: @event_songs %>
-
-      </div>
+<div class="songs">
+  <div class="songs-header">
+    <div class="songs-header-inner">
+      <h1 class="songs-title">Songs</h1>
+      <div class="songs-count"><%= @event.event_songs.count %></div>
     </div>
+    <%= link_to new_event_event_song_path(@event), class: "create-button" do %>
+      <i class="me-1 fa-solid fa-plus"></i>
+      Add song
+    <% end %>
   </div>
-  <div class="songs-overlay"></div>
+  <%= render partial: "event_songs/partials/shared/event_song", collection: @event_songs %>
+
 </div>

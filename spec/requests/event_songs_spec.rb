@@ -2,7 +2,6 @@ require 'rails_helper'
 
 RSpec.describe "EventSongs", type: :request do
   let(:event) { create(:event) }
-  let(:user) { create(:user) }
   let(:song) { create(:song) }
   let(:order) { Faker::Number.between(from: 1, to: 10) }
   let(:duplicate_attributes) { attributes_for(:event_song, event_id: event.id, order: order, song_id: song.id) }
@@ -11,13 +10,13 @@ RSpec.describe "EventSongs", type: :request do
   let!(:event_participant) { create(:event_participant, :organizer, event: event, user: user) }
   let!(:event_song) { create(:event_song, event: event, order: order) }
 
-  before do
-    sign_in user
-  end
+  include_context :authorize_user
+
 
   describe "GET /new" do
     it "returns http success" do
       get new_event_event_song_path(event)
+
       expect(response).to be_successful
     end
   end

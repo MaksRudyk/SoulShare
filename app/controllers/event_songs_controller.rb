@@ -3,12 +3,12 @@ class EventSongsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def new
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_song = EventSong.new
   end
 
   def create
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @current_user_participant = current_user.event_participants.find_by(event: @event)
     @event_song = EventSong.new(event_song_params)
     @event_song.event_participant = @current_user_participant
@@ -22,12 +22,12 @@ class EventSongsController < ApplicationController
   end
 
   def edit
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_song = resource
   end
 
   def update
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_song = resource
 
     if @event_song.update(event_song_params)
@@ -38,21 +38,32 @@ class EventSongsController < ApplicationController
   end
 
   def destroy
-    @event = Event.find(params[:event_id])
+    @event = event_resource
     @event_song = resource
 
-    @event_song.destroy!
-    redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
+    if @event_song.destroy && @event_song.errors.empty?
+      redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
+    else
+      redirect_to @event, alert: "Oops! Errors happened when destroy: #{@event_song.errors.full_messages.join(', ')}"
+    end
   end
 
   private
 
+  def collection
+    EventSong.where(event: event_resource)
+  end
+
   def resource
-    EventSong.find(params[:id])
+    collection.find(params[:id])
+  end
+
+  def event_resource
+    Event.find(params[:event_id])
   end
 
   def check_role
-    event = Event.find(params[:event_id])
+    event = event_resource
     current_user_participant = current_user.event_participants.find_by(event: event)
 
     return if current_user_participant.present? && current_user_participant.role != "guest"
