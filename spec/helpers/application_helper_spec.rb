@@ -2,11 +2,10 @@ require 'rails_helper'
 
 describe ApplicationHelper, type: :helper do
   describe "#is_current_or_true_user_admin?" do
-    let(:current_user) { create(:user, :admin) }
-    let(:true_user) { create(:user) }
+    let(:user) { create(:user, :admin) }
 
     before do
-      sign_in current_user
+      sign_in user
     end
 
     context "when true_user is admin" do
@@ -21,7 +20,7 @@ describe ApplicationHelper, type: :helper do
 
     context "when true_user is not admin" do
       before do
-        current_user.update(role: User::USER)
+        user.update(role: User::USER)
       end
 
       it "returns false if current user is not admin and is the same as true user" do
