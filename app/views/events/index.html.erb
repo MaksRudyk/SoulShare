@@ -13,7 +13,7 @@
   <%= render "events/partials/shared/event_search_form" %>
 
   <div class="text-gray-500">
-    <%= search_results(@events) %>
+    Found <%= pluralize(@events.count, "event") %>
   </div>
 </div>
 
