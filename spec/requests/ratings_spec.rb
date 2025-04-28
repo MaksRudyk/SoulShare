@@ -51,19 +51,23 @@ describe "Ratings", type: :request do
         expect(flash[:notice]).to eq "Rating updated successfully"
       end
 
-      it "updates Rating but Song rating throws an error" do
-        allow_any_instance_of(Song).to receive(:update).and_return(false)
-
-        patch song_rating_path(song, rating, format: :turbo_stream), params: { rating: valid_attributes }
-
-        expect(flash[:alert]).to eq "Error: Song rating not updated"
-      end
-
       it "does not update the requested rating if score is not changed" do
         patch song_rating_path(song, rating, format: :turbo_stream), params: { rating: { score: rating.score } }
 
         expect(response).to be_no_content
         expect(flash[:notice]).to be_nil
+      end
+
+      context "with errors updating song rating" do
+        before do
+          allow_any_instance_of(Song).to receive(:update).and_return(false)
+        end
+
+        it "updates Rating but Song rating throws an error" do
+          patch song_rating_path(song, rating, format: :turbo_stream), params: { rating: valid_attributes }
+
+          expect(flash[:alert]).to eq "Error: Song rating not updated"
+        end
       end
     end
 
@@ -86,13 +90,19 @@ describe "Ratings", type: :request do
       expect(Rating.exists?(rating.id)).to be_falsey
     end
 
-    it "does not destroy the requested rating" do
-      allow_any_instance_of(Rating).to receive(:destroy).and_return(false)
+    context "with errors updating song rating" do
+      before do
+        allow_any_instance_of(Song).to receive(:update).and_return(false)
+      end
 
-      delete song_rating_path(song, rating)
+      it "does not destroy the requested rating" do
+        allow_any_instance_of(Rating).to receive(:destroy).and_return(false)
 
-      expect(response).to be_unprocessable
-      expect(flash[:alert]).to eq "Rating was not destroyed"
+        delete song_rating_path(song, rating)
+
+        expect(response).to be_unprocessable
+        expect(flash[:alert]).to eq "Rating was not destroyed"
+      end
     end
   end
 end
