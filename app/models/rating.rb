@@ -10,6 +10,8 @@ class Rating < ApplicationRecord
   after_save :calculate_song_rating
 
   def calculate_song_rating
-    UpgradeSongRating.call(song)
+    return if UpdateSongRating.call(song)
+
+    errors.add(:base, "Song rating not updated")
   end
 end

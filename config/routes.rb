@@ -32,6 +32,6 @@ Rails.application.routes.draw do
     resources :event_songs
   end
   resources :songs do
-    resources :ratings
+    resources :ratings, only: [ :create, :update, :destroy ]
   end
 end

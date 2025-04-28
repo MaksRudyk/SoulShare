@@ -6,10 +6,7 @@ RSpec.describe "Songs", type: :request do
   let(:valid_attributes) { attributes_for(:song) }
   let(:invalid_attributes) { attributes_for(:song, :without_title) }
 
-
-  before do
-    sign_in user
-  end
+  include_context :authorize_user
 
   describe "GET /index" do
     it "returns http success" do
