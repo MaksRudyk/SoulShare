@@ -3,7 +3,7 @@
 <h1 class="text-2xl font-bold my-3">Comments</h1>
 
 <div id="comments">
-  <% if @comments.exists? %>
+  <% if @comments.any? %>
     <%= render partial: "comments/partials/shared/comment", collection: @comments, locals: { event: @event } %>
   <% end %>
 </div>
