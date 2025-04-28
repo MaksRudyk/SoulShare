@@ -11,7 +11,7 @@ class OrganizerCreation
     if event_participant.save
       true
     else
-      @event.errors.add(:base, "Failed to create organizer for '#{@event.title.truncate(30)}' and user '#{@user.name}'")
+      @event.errors.add(:organizer, "Failed to create organizer for '#{@event.title.truncate(30)}' and user '#{@user.name}'")
       false
     end
   end

@@ -24,7 +24,7 @@ class EventsController < ApplicationController
     if @event.save_with_organizer
       redirect_to @event, notice: "Event was successfully created"
     else
-      flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}" if 
+      flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}" if @event.errors.include?(:organizer)
       render :new, status: :unprocessable_entity
     end
   end
