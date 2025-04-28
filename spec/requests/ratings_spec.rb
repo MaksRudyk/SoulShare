@@ -18,12 +18,16 @@ describe "Ratings", type: :request do
         expect(flash[:notice]).to eq "Rating created successfully"
       end
 
-      it "creates a new Rating but Song rating throws an error" do
-        allow_any_instance_of(Song).to receive(:update).and_return(false)
+      context "with errors updating song rating" do
+        before do
+          allow_any_instance_of(Song).to receive(:update).and_return(false)
+        end
 
-        post song_ratings_path(song, format: :turbo_stream), params: { rating: valid_attributes }
+        it "creates a new Rating but Song rating throws an error" do
+          post song_ratings_path(song, format: :turbo_stream), params: { rating: valid_attributes }
 
-        expect(flash[:alert]).to eq "Error: Song rating not updated"
+          expect(flash[:alert]).to eq "Error: Song rating not updated"
+        end
       end
     end
 
