@@ -1,0 +1,11 @@
+<div id="<%= dom_id user %>">
+  <% if user != true_user %>
+
+    <%= link_to impersonate_admin_user_path(user), data: { turbo_method: :post } do %>
+      <%= render partial: "admin/users/partials/user_card", locals: { user: user } %>
+    <% end %>
+    
+  <% else %>
+    <%= render partial: "admin/users/partials/user_card", locals: { user: user } %>
+  <% end %>
+</div>

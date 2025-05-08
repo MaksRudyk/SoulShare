@@ -16,6 +16,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+  namespace :admin do
+    resources :users, only: [ :index ] do
+      post :impersonate, on: :member
+      post :stop_impersonating, on: :collection
+    end
+  end
 
   resources :events do
     resources :event_participants do

@@ -7,7 +7,7 @@
     @apply mt-2 tracking-tight max-lg:text-center sm:flex sm:flex-row sm:justify-between;
   }
   .song-grid {
-    @apply grid lg:grid-cols-5 md:grid-cols-3 grid-cols-2 grid-rows-3 gap-5
+    @apply grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 grid-rows-3 gap-5
   }
 
   .song-card {

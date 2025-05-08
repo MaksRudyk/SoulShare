@@ -37,6 +37,7 @@ gem "fake_picture"
 gem "simple_form", github: "loqimean/simple_form", branch: "main"
 gem "inline_svg"
 gem "i18n"
+gem "pretender"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

@@ -18,6 +18,9 @@
             <div class="navbar-links">
               <%= link_to "Events", events_path, class: "navbar-link" %>
               <%= link_to "Songs", songs_path, class: "navbar-link" %>
+              <% if is_current_or_true_user_admin? %>
+                <%= link_to "Admin", admin_users_path, class: "navbar-link" %>
+              <% end %>
             </div>
           </div>
         </div>
@@ -38,6 +41,9 @@
       <div class="mobile-menu-links">
         <%= link_to "Events", events_path, class: "navbar-link" %>
         <%= link_to "Songs", songs_path, class: "navbar-link" %>
+        <% if is_current_or_true_user_admin? %>
+          <%= link_to "Admin", admin_users_path, class: "navbar-link" %>
+        <% end %>
       </div>
     </div>
   </nav>

@@ -1,0 +1,16 @@
+<div class="user">
+
+  <div class="user-header">
+    <div class="truncate">
+      <%= user.name %>
+    </div>
+    <% if user.admin? %>
+      <i class="fa-solid fa-shield-halved fa-lg text-gray-500"></i>
+    <% end %>
+  </div>
+
+  <div class="truncate">
+    (<%= user.email %>)
+  </div>
+
+</div>
