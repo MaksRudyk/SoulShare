@@ -1,0 +1,22 @@
+<div class="participants">
+  <div class="participants-header">
+    <h1 class="participants-title">Participants</h1>
+    <div class="participants-count"><%= @event_participants_count %></div>
+  </div>
+
+  <% if @event_participants.present? %>
+    <%= render partial: "event_participants/partials/shared/event_participant", collection: @event_participants %>
+  <% else %>
+
+    <% if @event_participants_count.eql?(0) %>
+      <div class="participants-empty-message">
+        No participants yet
+      </div>
+    <% else %>
+      <div class="participants-empty-message">
+        All participants are hiding :)
+      </div>
+    <% end %>
+
+  <% end %>
+</div>

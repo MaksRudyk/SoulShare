@@ -1,52 +1,14 @@
-<div class="show-buttons sm:flex sm:flex-row mb-5">
-  <%= link_to "Back to events", events_path %>
+<div class="flex">
+  <%= link_to events_path do %>
+    <%= render "shared/back_button" %>
+  <% end %>
 </div>
-<div class="relative max-lg:row-start-1 h-full">
-  <div class="absolute inset-px rounded-md bg-secondary"></div>
-  <div class="relative flex h-full flex-col overflow-hidden rounded-md transition-colors">
-    <div class="px-8 py-3 sm:px-10 text-pretty h-full flex flex-col">
-      <div class="mt-2 tracking-tight max-lg:text-center sm:flex sm:flex-row sm:justify-between">
+<%= render "events/partials/show/detailed_event" %>
 
-        <div class="text-lg font-medium">
-          <%= @event.title %>
-        </div>
+<%= render "events/partials/show/current_user_participant" %>
+<div class="md:flex md:flex-row">
+  <%= render "events/partials/show/songs" %>
 
-        <div data-controller="dropdown" class="relative ml-3">
-
-          <div class="actions-button">
-            <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="event-action-button" aria-expanded="false" aria-haspopup="true">
-              Actions
-            </button>
-          </div>
-
-          <div class="dropdown-menu-centered hidden" role="menu" aria-orientation="vertical" aria-labelledby="event-action-button" tabindex="-1"
-                  data-dropdown-target="menu"
-                  data-transition-enter="transition ease-out duration-100"
-                  data-transition-enter-start="transform opacity-0 scale-95"
-                  data-transition-enter-end="transform opacity-100 scale-100"
-                  data-transition-leave="transition ease-in duration-75"
-                  data-transition-leave-start="transform opacity-100 scale-100"
-                  data-transition-leave-end="transform opacity-0 scale-95">
-            <%= link_to "Edit this event", edit_event_path(@event), class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
-            <%= link_to "Destroy this event", @event, data: { "turbo-method": :delete }, class: "block px-4 py-2 text-sm text-text hover:bg-neutral-300" %>
-          </div>
-
-        </div>
-      </div>
-
-      <% if @event.description.present? %>
-        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= @event.description %></p>
-      <% else %>
-        <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center">No description</p>
-      <% end %>
-      <div class="mt-auto pt-4 text-gray-600">
-        <p class="mt-2 max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(@event.starts_at, format: :event_start) %></p>
-        <p class="max-w-lg text-sm/6 max-lg:text-center"><%= I18n.l(@event.ends_at, format: :event_end) %></p>
-      </div>
-
-    </div>
-  </div>
-  <div class="pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5"></div>
-</div>
-<div class="show-buttons sm:flex sm:flex-row mt-5 justify-center">
+  <div class="md:px-3 md:block hidden"></div>
+  <%= render "events/partials/show/participants" %>
 </div>

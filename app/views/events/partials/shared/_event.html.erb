@@ -4,8 +4,12 @@
       <div class="event-card-background"></div>
       <div class="event-card-content">
         <div class="event-card-inner">
-          <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
-
+          <div class="flex flex-row justify-between">
+            <p class="mt-2 text-lg font-medium tracking-tight max-lg:text-center"><%= truncate(event.title, length: 100) %></p>
+            <p class="<%= status_color(event.status) %> ms-3 px-2 py-1 text-white font-medium rounded-md self-start">
+              <%= event.status %>
+            </p>
+          </div>
           <% if event.description.present? %>
             <p class="mt-2 max-w-lg text-sm/6 text-gray-600 max-lg:text-center"><%= truncate(event.description, length: 75) %></p>
           <% else %>

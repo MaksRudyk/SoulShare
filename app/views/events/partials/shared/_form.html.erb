@@ -19,6 +19,14 @@
                 label_html: { class: "block font-medium text-sm/6" },
                 input_html: { class: "text-field" } %>
 
+  <div class="select-menu">
+    <%= f.input :status,
+                label_html: { class: "font-medium text-sm/6" },
+                collection: Event.statuses.keys,
+                include_blank: false,
+                include_hidden: false %>
+  </div>
+
   <%= f.button :submit, class: "submit-button mt-10" %>
 
 <% end %>

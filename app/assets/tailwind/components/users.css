@@ -1,0 +1,31 @@
+@layer components {
+
+  .user-grid {
+      @apply grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 grid-rows-3 gap-5
+  }
+
+  .user {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full rounded-md bg-secondary py-3 sm:px-8 px-3 text-pretty flex flex-col transition-colors hover:bg-background ring-1 shadow-sm ring-black/5;
+  }
+
+  .user-header {
+    @apply font-medium flex flex-row justify-between items-center;
+  }
+
+  .users-header {
+      @apply flex flex-row items-center my-3;
+  }
+
+  .current-impersonate {
+      @apply text-2xl font-bold text-center mt-3;
+  }
+
+  .users-header-hint {
+      @apply text-2xl font-medium text-gray-500 ms-3;
+  }
+
+  .users-header-text {
+      @apply text-4xl font-bold;
+  }
+
+}

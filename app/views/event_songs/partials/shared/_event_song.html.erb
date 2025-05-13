@@ -1,0 +1,25 @@
+<div id="<%= dom_id event_song %>" class="h-full">
+  <div class="flex flex-row justify-between items-center mt-3 rounded-md py-3 px-3">
+    <%= link_to song_path(event_song.song), class: "w-full" do %>
+      <div class="event-song-content">
+        <div class="text-gray-500">
+          <%= event_song_counter + 1 %>.
+        </div>
+        <div class="ms-3 font-medium flex flex-col w-full">
+          <%= event_song.song.title %>
+        </div>
+        <div class="text-gray-500 ms-1">
+          <% if event_song.is_performed? %>
+            <p class="text-nowrap">Performed</p>
+          <% else %>
+            <p class="text-nowrap">In queue</p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if user_signed_in? && @current_user_participant.present? && !@current_user_participant.guest? %>
+      <%= render partial: "event_songs/partials/shared/actions_button", locals: { event_song: event_song } %>
+    <% end %>
+  </div>
+
+</div>

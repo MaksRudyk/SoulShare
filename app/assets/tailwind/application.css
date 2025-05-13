@@ -3,14 +3,24 @@
 @import "./components/fields.css";
 @import "./components/buttons.css";
 @import "./components/events.css";
+@import "./components/songs.css";
+@import "./components/icons.css";
+@import "./components/selects.css";
+@import "./components/simple_form.css";
 @import "./components/links.css";
 @import "./components/containers.css";
 @import "./components/navbar.css";
+@import "./components/participants.css";
+@import "./components/event_songs.css";
+@import "./components/profile.css";
+@import "./components/footer.css";
+@import "./components/users.css";
+@import "./components/index_pages.css";
 
 @theme {
-    --color-text: #160f0c;
-    --color-background: #faf5f2;
-    --color-primary: #c56d48;
-    --color-secondary: #f7eeea;
-    --color-accent: #e77d50;
-  }
+  --color-text: #160f0c;
+  --color-background: #faf5f2;
+  --color-primary: #c56d48;
+  --color-secondary: #f7eeea;
+  --color-accent: #e77d50;
+}

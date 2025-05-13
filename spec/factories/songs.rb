@@ -3,7 +3,8 @@ FactoryBot.define do
     title { Faker::Music.album }
     author { Faker::Music.band }
     genre { Faker::Music.genre }
-    rating { Faker::Number.between(from: 1, to: 5) }
+    lyrics { Faker::Lorem.paragraphs(number: 3).join("\n\n") }
+    rating { Faker::Number.between(from: 1.0, to: 5.0) }
     user
 
     trait :without_title do

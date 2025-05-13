@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { sessions: "users/sessions" }
 
   devise_scope :user do
     get "/users/sign_out" => "devise/sessions#destroy"
@@ -16,6 +16,20 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+  namespace :admin do
+    resources :users, only: [ :index ] do
+      post :impersonate, on: :member
+      post :stop_impersonating, on: :collection
+    end
+  end
 
-  resources :events
+  resources :events do
+    resources :event_participants do
+      member do
+        delete :leave
+      end
+    end
+    resources :event_songs
+  end
+  resources :songs
 end

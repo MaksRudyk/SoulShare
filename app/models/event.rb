@@ -10,7 +10,7 @@ class Event < ApplicationRecord
   has_many :users, through: :event_participants
   has_many :comments, dependent: :destroy
 
-  enum :status, planned: "planned", ongoing: "ongoing", completed: "completed", canceled: "canceled"
+  enum :status, draft: "draft", open: "open", canceled: "canceled"
   enum :mode, automatic: "automatic", controlled: "controlled"
 
   validates :title, presence: true, length: { in: 2..255 }
@@ -21,18 +21,26 @@ class Event < ApplicationRecord
   validates :comments_enabled, inclusion: { in: [ true, false ] }
 
   validate :starts_at_must_be_before_ends_at
-  validate :times_must_be_in_future
+
+  def visible_participants_for(participant)
+    return event_participants if participant&.organizer?
+
+    event_participants.reject(&:is_private?)
+  end
+
+  def participant?(user)
+    event_participants.exists?(user: user, event: self)
+  end
+
+  def save_with_organizer
+    CreateEventWithOrganizer.new(self).call
+  end
+
+  private
 
   def starts_at_must_be_before_ends_at
     return if starts_at.blank? || ends_at.blank? || starts_at < ends_at
 
     errors.add(:starts_at, "needs to be earlier than ending of event")
-  end
-
-  def times_must_be_in_future
-    return if starts_at.blank? && ends_at.blank?
-
-    errors.add(:starts_at, "must be in the future") if starts_at.present? && starts_at < Time.current
-    errors.add(:ends_at, "must be in the future") if ends_at.present? && ends_at < Time.current
   end
 end

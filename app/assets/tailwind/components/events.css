@@ -26,4 +26,37 @@
   .event-card-overlay {
     @apply pointer-events-none absolute inset-px rounded-md ring-1 shadow-sm ring-black/5;
   }
+
+  .event {
+    @apply relative mt-5 h-full rounded-md bg-secondary px-8 py-3 sm:px-10 text-pretty flex flex-col overflow-hidden transition-colors ring-1 shadow-sm ring-black/5;
+  }
+
+  .event-header {
+    @apply mt-2 tracking-tight max-lg:text-center sm:flex sm:flex-row sm:justify-between;
+  }
+
+  .event-title-container {
+    @apply flex flex-row items-center;
+  }
+
+  .event-title {
+    @apply text-lg font-medium;
+  }
+
+  .event-status {
+    @apply ms-3 px-2 py-1 text-white font-medium rounded-md;
+  }
+
+  .event-description {
+    @apply mt-2 max-w-lg text-sm/6 text-gray-500 max-lg:text-center;
+  }
+
+  .event-dates {
+    @apply mt-auto pt-4 text-gray-500;
+  }
+
+  .event-date-text {
+    @apply mt-2 max-w-lg text-sm/6 max-lg:text-center;
+  }
+
 }

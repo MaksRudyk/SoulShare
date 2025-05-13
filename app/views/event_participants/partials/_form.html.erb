@@ -1,0 +1,19 @@
+<%= simple_form_for([event, event_participant]) do |f| %>
+  <div class="select-menu">
+    <%= f.input :role,
+                label_html: { class: "font-medium text-sm/6" },
+                collection: EventParticipant.roles.keys,
+                include_blank: false,
+                include_hidden: false %>
+  </div>
+
+  <%= f.input :is_private, as: :boolean,
+                        label_html: { class: "font-medium text-sm/6" },
+                        input_html: { class: "accent-primary mt-3" } %>
+
+  <%= f.input :is_commenting_disabled, as: :boolean,
+                        label_html: { class: "font-medium text-sm/6" },
+                        input_html: { class: "accent-primary mt-3" } %>
+
+  <%= f.button :submit, "Update participant", class: "submit-button" %>
+<% end %>

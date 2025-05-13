@@ -1,0 +1,24 @@
+<div data-controller="dropdown" class="relative ml-3">
+  <div class="actions-button">
+    <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" id="song-action-button" aria-expanded="false" aria-haspopup="true">
+      Actions
+    </button>
+  </div>
+  <div class="dropdown-menu-centered hidden" role="menu" aria-orientation="vertical" aria-labelledby="song-action-button" tabindex="-1"
+                  data-dropdown-target="menu"
+                  data-transition-enter="transition ease-out duration-100"
+                  data-transition-enter-start="transform opacity-0 scale-95"
+                  data-transition-enter-end="transform opacity-100 scale-100"
+                  data-transition-leave="transition ease-in duration-75"
+                  data-transition-leave-start="transform opacity-100 scale-100"
+                  data-transition-leave-end="transform opacity-0 scale-95">
+    <%= link_to edit_song_path(@song), class: "dropdown-item" do %>
+      <i class="fa-solid fa-pen text-primary me-1"></i>
+      Edit this song
+    <% end %>
+    <%= link_to @song, data: { "turbo-method": :delete }, class: "dropdown-item" do %>
+      <i class="fa-solid fa-trash text-primary me-1"></i>
+      Destroy this song
+    <% end %>
+  </div>
+</div>

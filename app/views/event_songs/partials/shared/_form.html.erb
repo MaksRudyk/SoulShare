@@ -1,0 +1,16 @@
+<%= simple_form_for([event, event_song]) do |f| %>
+
+  <%= f.association :song, required: true,
+                        label_html: { class: "font-medium text-sm/6" },
+                        input_html: { class: "text-field" } %>
+
+  <%= f.input :order, as: :integer,
+                        label_html: { class: "font-medium text-sm/6" },
+                        input_html: { class: "text-field" } %>
+
+  <%= f.input :is_performed, as: :boolean,
+                        label_html: { class: "font-medium text-sm/6" },
+                        input_html: { class: "accent-primary mt-3" } %>
+
+  <%= f.button :submit, class: "submit-button" %>
+<% end %>

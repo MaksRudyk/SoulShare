@@ -103,7 +103,7 @@ SimpleForm.setup do |config|
   end
 
   # vertical input for boolean
-  config.wrappers :vertical_boolean, tag: "fieldset", class: "mb-3",
+  config.wrappers :vertical_boolean, tag: "fieldset",
                                                       error_class: "form-group-invalid",
                                                       valid_class: "form-group-valid" do |b|
     b.use :html5

@@ -1,0 +1,20 @@
+<%= simple_form_for(song, url: polymorphic_path(song)) do |f| %>
+  <%= f.input :title,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
+
+  <%= f.input :author,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
+
+  <%= f.input :genre,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
+
+  <%= f.input :lyrics,
+              as: :text,
+              label_html: { class: "block font-medium text-sm/6" },
+              input_html: { class: "text-field" } %>
+
+  <%= f.button :submit, class: "submit-button mt-10" %>
+<% end %>

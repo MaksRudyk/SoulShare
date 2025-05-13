@@ -1,0 +1,25 @@
+<div class="event">
+  <div class="event-header">
+    <div class="event-title-container">
+      <p class="event-title"><%= @event.title %></p>
+      <p class="<%= status_color(@event.status) %> event-status">
+        <%= @event.status %>
+      </p>
+    </div>
+
+    <% if @current_user_participant.present? && @current_user_participant.organizer? %>
+      <%= render "events/partials/show/actions_button"%>
+    <% end %>
+  </div>
+
+  <% if @event.description.present? %>
+    <p class="event-description"><%= @event.description %></p>
+  <% else %>
+    <p class="event-description">No description</p>
+  <% end %>
+
+  <div class="event-dates">
+    <p class="event-date-text"><%= I18n.l(@event.starts_at, format: :event_start) %></p>
+    <p class="event-date-text"><%= I18n.l(@event.ends_at, format: :event_end) %></p>
+  </div>
+</div>

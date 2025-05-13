@@ -1,0 +1,30 @@
+@layer components {
+
+  .participant-item {
+    @apply flex flex-row justify-between items-center mt-3 rounded-md py-3 px-3
+  }
+
+  .participant-body {
+    @apply flex flex-row items-center w-full;
+  }
+  
+  .participants {
+    @apply relative basis-1/2 max-lg:row-start-1 h-full mt-5 md:mt-0 rounded-md bg-secondary py-3 sm:px-8 text-pretty flex flex-col ring-1 shadow-sm ring-black/5;
+  }
+
+  .participants-header {
+    @apply flex flex-row items-center;
+  }
+
+  .participants-title {
+    @apply text-2xl font-bold;
+  }
+
+  .participants-count {
+    @apply text-xl text-gray-500 ms-4;
+  }
+
+  .participants-empty-message {
+    @apply flex flex-row justify-between items-center mt-3 transition-colors rounded-md py-3;
+  }
+}
