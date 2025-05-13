@@ -20,6 +20,6 @@ events.each do |event|
   end
 
   songs.each_with_index do |song, j|
-    FactoryBot.create(:event_song, event_participant: current_user_participant, event: event, song: song, order: j + 1)
+    FactoryBot.create(:event_song, event_participant: event.event_participants.take, event: event, song: song, order: j + 1)
   end
 end
