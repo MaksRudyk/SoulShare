@@ -5,7 +5,7 @@ class OrganizerCreation
   end
 
   def call
-    return false if @event.nil? || @user.nil? || @event.event_participants.exists?(user: @user)
+    return false if @event.blank? || @user.blank? || @event.event_participants.exists?(user: @user)
 
     event_participant = @event.event_participants.new(user: @user, role: EventParticipant::ORGANIZER)
     if event_participant.save
