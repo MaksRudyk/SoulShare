@@ -1,0 +1,22 @@
+@layer components {
+    .footer {
+      @apply bg-background mt-15 inset-shadow-sm;
+    }
+  
+    .footer-container {
+      @apply container flex flex-col items-center justify-between p-6 mx-auto space-y-4 sm:space-y-0 sm:flex-row;
+    }
+  
+    .footer-logo {
+      @apply flex items-center text-2xl font-black whitespace-nowrap;
+    }
+  
+    .footer-text {
+      @apply text-sm text-gray-500;
+    }
+  
+    .footer-icons {
+      @apply mx-2 text-gray-500 hover:text-accent transition-colors;
+    }
+  }
+  

@@ -1,0 +1,21 @@
+<footer class="footer">
+  <div class="footer-container">
+    <%= link_to "SoulShare", root_path, class: "footer-logo" %>
+
+    <p class="footer-text">© Copyright <%= Time.now.year %>. All Rights Reserved.</p>
+
+    <div class="flex -mx-2">
+      <%= link_to "https://github.com/", class: "footer-icons" do %>
+        <i class="fa-brands fa-github fa-lg"></i>
+      <% end %>
+
+      <%= link_to "https://instagram.com/", class: "footer-icons" do %>
+        <i class="fa-brands fa-instagram fa-lg"></i>
+      <% end %>
+
+      <%= link_to "https://reddit.com/", class: "footer-icons" do %>
+        <i class="fa-brands fa-reddit fa-lg"></i>
+      <% end %>
+    </div>
+  </div>
+</footer>

@@ -5,7 +5,7 @@
   </div>
 
   <% if @event_participants.present? %>
-    <%= render partial: "event_participants/partials/event_participant", collection: @event_participants %>
+    <%= render partial: "event_participants/partials/shared/event_participant", collection: @event_participants %>
   <% else %>
 
     <% if @event_participants_count.eql?(0) %>

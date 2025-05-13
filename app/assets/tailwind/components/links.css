@@ -1,11 +1,11 @@
 @layer components {
 
-    .navbar-link {
-        @apply px-3 py-2 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white;
-    }
+  .navbar-link {
+      @apply px-3 py-2 text-sm font-medium transition-colors rounded-md text-text hover:bg-primary hover:text-white;
+  }
 
-    .edit-event-links {
-        @apply mt-5 flex flex-row justify-between;
-    }
+  .edit-event-links {
+      @apply mt-5 flex flex-row justify-between;
+  }
 
 }

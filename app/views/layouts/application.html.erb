@@ -19,17 +19,19 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="bg-background text-text">
+  <body class="bg-background text-text flex flex-col h-screen">
 
     <%= render 'layouts/partials/shared/navbar' %>
 
-    <main class="container xl:px-50 mx-auto mt-6 px-1">
+    <main class="container xl:px-50 mx-auto mt-6 px-3 flex-grow">
       <p class="notice"><%= notice %></p>
       <p class="alert"><%= alert %></p>
       <div class="centered-container">
         <%= yield %>
       </div>
     </main>
+
+    <%= render "layouts/partials/shared/footer" %>
 
   </body>
 </html>

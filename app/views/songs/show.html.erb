@@ -1,0 +1,32 @@
+<div class="flex">
+  <%= link_to songs_path do %>
+    <%= render partial: "shared/back_button" %>
+  <% end %>
+</div>
+<div class="song !h-auto">
+
+    <div class="song-header">
+      <div class="song-info-column">
+
+        <div class="song-title-rating-row">
+          <div class="song-title"><%= @song.title %></div>
+          <div class="song-rating"><i class="fa-solid fa-star me-1"></i><%= @song.rating %></div>
+        </div>
+
+        <div class="song-author">Author: <%= @song.author %></div>
+        <div class="song-genre">Genre: <%= @song.genre %></div>
+      </div>
+
+      <% if user_signed_in? && current_user == @song.user %>
+        <%= render "songs/partials/show/actions_button" %>
+      <% end %>
+
+    </div>
+
+    <div class="lyrics-section">
+      <p class="lyrics-title">Lyrics</p>
+      <%= simple_format(@song.lyrics) %>
+    </div>
+
+
+</div>

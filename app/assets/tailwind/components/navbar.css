@@ -21,7 +21,7 @@
     }
 
     .navbar-icon-opened {
-      @apply hidden stroke-primary size-6;
+      @apply stroke-primary size-6;
     }
 
     .navbar-main {
@@ -48,12 +48,12 @@
       @apply absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0;
     }
 
-    .avatar-image {
-      @apply rounded-full size-11;
-    }
+  .avatar-image {
+    @apply rounded-full size-11;
+  }
 
     .mobile-menu {
-      @apply hidden sm:hidden;
+      @apply sm:hidden;
     }
 
     .mobile-menu-links {

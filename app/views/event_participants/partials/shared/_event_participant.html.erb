@@ -15,7 +15,7 @@
       </div>
     </div>
     <% if user_can_edit?(event_participant) %>
-      <%= render partial: "event_participants/partials/actions_button", locals: { event_participant: event_participant } %>
+      <%= render partial: "event_participants/partials/shared/actions_button", locals: { event_participant: event_participant } %>
     <% end %>
   </div>
 </div>

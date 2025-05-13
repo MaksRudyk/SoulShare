@@ -1,0 +1,16 @@
+<div class="index-header">
+  <div class="index-header-inner">
+    <h1 class="index-header-title">Songs</h1>
+    <i class="ms-3 fa-solid fa-guitar fa-2xl"></i>
+  </div>
+  <%= link_to new_song_path, class: "create-button" do %>
+    <i class="me-1 fa-solid fa-plus"></i>
+    New song
+  <% end %>
+</div>
+
+<div id="songs" class="song-grid">
+
+  <%= render partial: "songs/partials/shared/song", collection: @songs %>
+
+</div>

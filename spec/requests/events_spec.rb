@@ -130,7 +130,8 @@ RSpec.describe "Events", type: :request do
       it "updates an event and redirects" do
         patch event_path(event), params: { event: valid_attributes }
 
-        expect(response).to be_redirect
+        expect(response).to redirect_to(event)
+        expect(flash[:notice]).to eq "Event was successfully updated"
       end
     end
 
