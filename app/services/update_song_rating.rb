@@ -15,6 +15,7 @@ class UpdateSongRating < BaseService
 
   def average_rating
     ratings = @song.ratings.map(&:score).compact
+
     return 0 if ratings.empty?
 
     ratings.sum / ratings.length.to_f
