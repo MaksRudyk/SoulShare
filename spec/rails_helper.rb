@@ -39,7 +39,10 @@ RSpec.configure do |config|
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')
   ]
-  config.include Devise::Test::IntegrationHelpers, type: :request  # examples within a transaction, remove the following line or assign false
+  Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
+  config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include Devise::Test::ControllerHelpers, type: :helper
+  # examples within a transaction, remove the following line or assign false
   # instead of true.
   config.use_transactional_fixtures = true
   # You can uncomment this line to turn off ActiveRecord support entirely.

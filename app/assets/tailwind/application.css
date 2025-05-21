@@ -16,6 +16,8 @@
 @import "./components/footer.css";
 @import "./components/users.css";
 @import "./components/index_pages.css";
+@import "./components/notifications.css";
+
 
 @theme {
   --color-text: #160f0c;
