@@ -24,7 +24,7 @@
     <%= render 'layouts/partials/shared/navbar' %>
 
     <main class="container xl:px-50 mx-auto mt-6 px-3 flex-grow">
-      <%= turbo_frame_tag "flash", class: "absolute top-20 right-0 z-10 overflow-hidden" do %>
+      <%= turbo_frame_tag "flash", class: "fixed top-20 right-0 z-10 overflow-hidden" do %>
         <%= render "shared/flash" %>
       <% end %>
 

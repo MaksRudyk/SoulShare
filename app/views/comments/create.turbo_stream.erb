@@ -1,0 +1,8 @@
+<% form_comment = comment.persisted? ? Comment.new : comment %>
+
+<% if comment.persisted? %>
+  <%= turbo_stream.append "comments", partial: "comments/partials/shared/comment", locals: { event: event, comment: comment } %>
+<% end %>
+
+<%= turbo_stream.replace "form_new_comment", partial: "comments/partials/shared/form", locals: { event: event, comment: form_comment} %>
+<%= turbo_stream.prepend "flash", partial: "shared/flash" %>

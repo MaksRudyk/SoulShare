@@ -10,13 +10,21 @@
 Chewy.strategy(:atomic) do
   current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456')
 
-  users = FactoryBot.create_list(:user, 10)
+  puts "Populate Users".green
+  users = FactoryBot.create_list(:user, 10, :with_avatar)
+
+  puts "Populate Events".green
   events = FactoryBot.create_list(:event, 10, user: current_user)
+
+  puts "Populate Songs".green
   songs = FactoryBot.create_list(:song, 10, user: current_user)
 
+  puts "Populate Participant, EventSongs and Comments".green
   events.each do |event|
     users.each do |user|
-      FactoryBot.create(:event_participant, user: user, event: event)
+      participant = FactoryBot.create(:event_participant, user: user, event: event)
+
+      FactoryBot.create(:comment, event: event, event_participant: participant)
     end
 
     songs.each_with_index do |song, j|

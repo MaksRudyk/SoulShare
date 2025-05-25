@@ -1,3 +1,5 @@
+require 'open-uri'
+
 FactoryBot.define do
   factory :user do
     # Devise
@@ -5,6 +7,17 @@ FactoryBot.define do
     email { Faker::Internet.email }
     password { Faker::Internet.password(min_length: 6) }
     bio { "Test bio" }
+
+    trait :with_avatar do
+      after(:build) do |user|
+        avatar_url = Faker::Avatar.image(size: "300x300", format: "png", set: "set5", bgset: "bg1")
+
+        user.avatar.attach(
+          io: URI.open(avatar_url),
+          filename: File.basename(avatar_url),
+        )
+      end
+    end
 
     trait :admin do
       role { User::ADMIN }

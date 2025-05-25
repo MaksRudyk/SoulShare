@@ -10,3 +10,4 @@ pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "font-awesome", to: "https://kit.fontawesome.com/475d26a4b1.js", preload: true
 pin "@stimulus-components/notification", to: "@stimulus-components--notification.js" # @3.0.0
 pin "stimulus-use" # @0.52.3
+pin "@stimulus-components/dialog", to: "@stimulus-components--dialog.js" # @1.0.1

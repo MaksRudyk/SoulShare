@@ -3,6 +3,7 @@
     <%= render "shared/back_button" %>
   <% end %>
 </div>
+
 <%= render "events/partials/show/detailed_event" %>
 
 <%= render "events/partials/show/current_user_participant" %>
@@ -11,4 +12,8 @@
 
   <div class="md:px-3 md:block hidden"></div>
   <%= render "events/partials/show/participants" %>
+</div>
+
+<div class="my-6">
+  <%= render "events/partials/show/comment_section" %>
 </div>
