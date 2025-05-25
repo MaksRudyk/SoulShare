@@ -74,20 +74,19 @@ class EventParticipantsController < ApplicationController
     @event = event_resource
     @current_user_participant = current_user.event_participants.find_by(event: @event)
 
-    return if !@current_user_participant.blank?  && !@current_user_participant.organizer?
+    return if @current_user_participant.present?  && !@current_user_participant.organizer?
 
     redirect_to @event, alert: "You can't leave the event"
   end
 
   def update_params
-    permitted_params = event_participant_params
+    event_participant_params.tap do |permitted_params|
+      next if @current_user_participant.blank?
+      next if !@current_user_participant.organizer?
+      next if @current_user_participant == @event_participant
 
-    return permitted_params if @current_user_participant.blank?
-    return permitted_params if !@current_user_participant.organizer?
-    return permitted_params if @current_user_participant == @event_participant
-
-    permitted_params[:role] = params[:event_participant][:role]
-    permitted_params
+      permitted_params[:role] = params[:event_participant][:role]
+    end
   end
 
   def collection

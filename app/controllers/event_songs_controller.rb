@@ -41,7 +41,7 @@ class EventSongsController < ApplicationController
     @event = event_resource
     @event_song = resource
 
-    if @event_song.destroy && @event_song.errors.empty?
+    if @event_song.destroy
       redirect_to @event, status: :see_other, notice: "Event song was successfully destroyed"
     else
       redirect_to @event, alert: "Oops! Errors happened when destroy: #{@event_song.errors.full_messages.join(', ')}"
