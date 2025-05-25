@@ -35,6 +35,10 @@ class User < ApplicationRecord
     end
   end
 
+  def self.grouped_collection_by_role
+    User.all.group_by(&:role).map { |key, value| [ key, value.take(2) ] }.sort
+  end
+
   private
 
   def add_default_avatar
