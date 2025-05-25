@@ -59,4 +59,6 @@ group :development do
 end
 
 gem "devise", "~> 4.9"
+
+gem "any_login"
 gem "chewy"

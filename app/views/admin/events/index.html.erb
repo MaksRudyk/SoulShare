@@ -1,0 +1,8 @@
+<div class="index-header-inner my-3">
+  <h1 class="index-header-title">Events</h1>
+  <i class="ms-3 fa-solid fa-calendar fa-2xl"></i>
+</div>
+
+<div id="events" class="flex flex-col gap-4">
+  <%= render partial: 'admin/events/partials/shared/event', collection: @events %>
+</div>

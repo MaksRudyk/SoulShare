@@ -1,0 +1,18 @@
+<div data-controller="dropdown" class="relative">
+  <button type="button" data-target="dropdown.button" data-action="click->dropdown#toggleMenu" class="navbar-link" id="admin-menu-button" aria-expanded="false" aria-haspopup="true">
+    Admin
+  </button>
+
+  <div class="dropdown-menu-centered w-auto hidden" role="menu" aria-orientation="vertical" aria-labelledby="admin-menu-button" tabindex="-1"
+        data-dropdown-target="menu"
+        data-transition-enter="transition ease-out duration-100"
+        data-transition-enter-start="transform opacity-0 scale-95"
+        data-transition-enter-end="transform opacity-100 scale-100"
+        data-transition-leave="transition ease-in duration-75"
+        data-transition-leave-start="transform opacity-100 scale-100"
+        data-transition-leave-end="transform opacity-0 scale-95">
+    <%= link_to "Users", admin_users_path, class: "dropdown-item" %>
+    <%= link_to "Events", admin_events_path, class: "dropdown-item" %>
+    <%= link_to "Songs", admin_songs_path, class: "dropdown-item" %>
+  </div>
+</div>

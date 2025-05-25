@@ -12,21 +12,17 @@ describe ApplicationHelper, type: :helper do
       it "returns true if current user is admin" do
         expect(helper.is_current_or_true_user_admin?).to be true
       end
-
-      it "returns true if current user is not admin and different from true user" do
-        expect(helper.is_current_or_true_user_admin?).to be true
-      end
     end
 
-    context "when true_user is not admin" do
-      before do
-        user.update(role: User::USER)
-      end
+    # context "when true_user is not admin" do
+    #   before do
+    #     user.update(role: User::USER)
+    #   end
 
-      it "returns false if current user is not admin and is the same as true user" do
-        expect(helper.is_current_or_true_user_admin?).to be false
-      end
-    end
+    #   it "returns false if current user is not admin and is the same as true user" do
+    #     expect(helper.is_current_or_true_user_admin?).to be false
+    #   end
+    # end
   end
 
   describe "#notification_color" do

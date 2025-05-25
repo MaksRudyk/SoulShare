@@ -1,0 +1,40 @@
+<div id="<%= dom_id song %>" class="song-card">
+  <%= link_to song_path(song) do %>
+    <div class="song-card-container">
+      <div class="song-card-background"></div>
+      <div class="song-card-content">
+        <div class="song-card-inner">
+          <div>
+            <div class="flex gap-3">
+              <p class="song-title"><%= truncate(song.title, length: 100) %></p>
+              <p class="<%= rating_color(song.rating) %> rating-badge">
+                <i class="fa-solid fa-star me-1"></i>
+                <span><%= song.rating %></span>
+              </p>
+            </div>
+            <p class="song-author"><%= song.author %></p>
+          </div>
+
+          <div class="admin-container">
+            <div class="admin-created-by">
+              <span class="font-medium text-xl">Created by:</span>
+              <div class="flex flex-row items-center">
+                <%= image_tag song.user.user_avatar, class: "rounded-full size-11 mr-3" %>
+                <span class="font-medium">
+                  <%= song.user.name %>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-row gap-3">
+              <%= link_to "Edit", edit_admin_song_path(song), class: "outline-button w-auto" %>
+              <%= link_to "Delete", admin_song_path(song), data: { "turbo-method": :delete }, class: "submit-button w-auto" %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="song-card-overlay"></div>
+    </div>
+  <% end %>
+</div>

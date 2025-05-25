@@ -1,0 +1,35 @@
+<div id="<%= dom_id event %>" class="card">
+  <%= link_to event do %>
+    <div class="flex flex-row justify-between">
+      <p class="event-title"><%= event.title %></p>
+      <p class="<%= status_color(event.status) %> event-status">
+        <%= event.status %>
+      </p>
+    </div>
+    <div class="event-date-container">
+      <p class="event-date"><%= I18n.l(event.starts_at, format: :event_start) %></p>
+      <p class="event-date"><%= I18n.l(event.ends_at, format: :event_end) %></p>
+    </div>
+    <div class="event-date-container">
+      <p><i class="fa-solid fa-user-group mr-1"></i><%= pluralize(event.event_participants.count, "participant") %></p>
+      <p><i class="fa-solid fa-guitar mr-1"></i><%= pluralize(event.event_songs.count, "song") %></p>
+    </div>
+  <% end %>
+
+  <div class="event-admin-container">
+    <div class="event-admin-created-by">
+      <span class="font-medium text-xl">Created by:</span>
+      <div class="flex flex-row items-center">
+        <%= image_tag event.user.user_avatar, class: "rounded-full size-11 mr-3" %>
+        <span class="font-medium">
+          <%= event.user.name %>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-row gap-3">
+      <%= link_to "Edit", edit_admin_event_path(event), class: "outline-button w-auto" %>
+      <%= link_to "Delete", admin_event_path(event), data: { "turbo-method": :delete }, class: "submit-button w-auto" %>
+    </div>
+  </div>
+</div>

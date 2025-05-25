@@ -83,5 +83,31 @@ RSpec.describe "Songs", type: :request do
 
       expect(response).to be_redirect
     end
+
+    context "when song is not destroyed" do
+      before do
+        allow_any_instance_of(Song).to receive(:destroy).and_return(false)
+      end
+
+      it "does not delete an song and renders show with unprocessable_entity status" do
+        delete song_path(song)
+
+        expect(response).to be_redirect
+        expect(flash[:alert]).to eq "Oops! Something went wrong: "
+      end
+    end
+
+    context "when user is not authorized" do
+      before do
+        allow_any_instance_of(Song).to receive(:user).and_return(create(:user))
+      end
+
+      it "redirects to root path with alert" do
+        delete song_path(song)
+
+        expect(response).to be_redirect
+        expect(flash[:alert]).to eq "You are not authorized to edit this song"
+      end
+    end
   end
 end

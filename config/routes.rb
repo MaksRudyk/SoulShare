@@ -21,6 +21,9 @@ Rails.application.routes.draw do
       post :impersonate, on: :member
       post :stop_impersonating, on: :collection
     end
+
+    resources :events
+    resources :songs
   end
 
   resources :events do

@@ -40,4 +40,16 @@ RSpec.describe User, type: :model do
       expect(user.user_avatar).to eq("/default_avatar.jpg")
     end
   end
+
+  context "#grouped_collection_by_role" do
+    let!(:admin_user) { create(:user, :admin) }
+    let!(:regular_users) { create_list(:user, 2) }
+
+    it "returns users grouped by role" do
+      expect(User.grouped_collection_by_role).to eq([
+        [ User::ADMIN, [ admin_user ] ],
+        [ User::USER, regular_users ]
+    ])
+    end
+  end
 end
