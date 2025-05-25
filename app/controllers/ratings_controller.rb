@@ -6,7 +6,7 @@ class RatingsController < ApplicationController
     @rating = current_user.ratings.new(rating_params)
     @song =  song_resource
 
-    if @rating.update(rating_params) && @rating.errors.empty?
+    if @rating.update(rating_params) && @rating.errors.blank?
       flash.now[:notice] = "Rating created successfully"
       status = :ok
     else
