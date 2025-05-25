@@ -50,6 +50,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
   gem "factory_bot_rails"
   gem "faker"
+  gem "awesome_print"
 end
 
 group :development do
@@ -60,3 +61,4 @@ end
 gem "devise", "~> 4.9"
 
 gem "any_login"
+gem "chewy"

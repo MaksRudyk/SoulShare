@@ -3,9 +3,8 @@ class EventsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    @events = collection
+    @events = EventsSearch.new(search_params, @events).search
   end
-
   def new
     @event = Event.new
   end
@@ -17,6 +16,7 @@ class EventsController < ApplicationController
     @event_songs = @event.event_songs.ordered
     @current_user_participant = current_user_participant
     @event_participants = @event.visible_participants_for(@current_user_participant)
+    @comments = @event.comments
   end
 
   def create
@@ -25,7 +25,7 @@ class EventsController < ApplicationController
     if @event.save_with_organizer
       redirect_to @event, notice: "Event was successfully created"
     else
-      flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}"
+      flash.now[:alert] = "Errors when creating: #{@event.errors.full_messages.join(', ')}" if @event.errors.include?(:organizer)
       render :new, status: :unprocessable_entity
     end
   end
@@ -62,6 +62,10 @@ class EventsController < ApplicationController
 
   def resource
     collection.find(params[:id])
+  end
+
+  def search_params
+    params.permit(:query, :status_search)
   end
 
   def check_role

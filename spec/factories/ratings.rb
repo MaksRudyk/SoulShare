@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :rating do
-    rating { Faker::Number.between(from: 0, to: 5) }
+    score { Faker::Number.between(from: 0, to: 5) }
     song
     user
 
@@ -8,8 +8,8 @@ FactoryBot.define do
       song { nil }
     end
 
-    trait :without_rating do
-      rating { nil }
+    trait :without_score do
+      score { nil }
     end
   end
 end

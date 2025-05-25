@@ -1,0 +1,8 @@
+<%= turbo_frame_tag "star_rating" do %>
+  <h1 class="text-xl text-center font-bold text-gray-800">Rate this song</h1>
+  <div class="flex flex-row justify-center items-center mb-3">
+
+    <%= RatingMethodService.call(rating)%>
+
+  </div>
+<% end %>

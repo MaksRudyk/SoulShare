@@ -12,6 +12,7 @@ class SongsController < ApplicationController
 
   def show
     @song = resource
+    @rating = @song.ratings.find_or_initialize_by(user: current_user)
   end
 
   def create
@@ -59,7 +60,7 @@ class SongsController < ApplicationController
   end
 
   def check_role
-    return if user == resource.user
+    return if current_user == resource.user
 
     redirect_to songs_path, alert: "You are not authorized to edit this song"
   end

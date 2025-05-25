@@ -7,7 +7,7 @@ RSpec.describe Rating, type: :model do
     end
 
     it 'is not valid without a rating' do
-      expect(build(:rating, :without_rating)).to be_invalid
+      expect(build(:rating, :without_score)).to be_invalid
     end
 
     it 'is not valid without a song' do

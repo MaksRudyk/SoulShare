@@ -5,16 +5,9 @@ class CreateEventWithOrganizer
 
   def call
     ActiveRecord::Base.transaction do
-      @event.save!
+      raise ActiveRecord::Rollback if !@event.save || !OrganizerCreation.new(@event).call
 
-      OrganizerCreation.new(@event).call
+      @event
     end
-
-    true
-  rescue StandardError => e
-    @event&.destroy
-    @event.errors.add(:base, "Event creation failed: #{e.message}")
-
-    false
   end
 end

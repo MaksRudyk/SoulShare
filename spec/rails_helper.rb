@@ -34,12 +34,18 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  config.before(:suite) do
+    Chewy.strategy(:bypass)
+  end
   config.include FactoryBot::Syntax::Methods
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')
   ]
-  config.include Devise::Test::IntegrationHelpers, type: :request  # examples within a transaction, remove the following line or assign false
+  Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
+  config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include Devise::Test::ControllerHelpers, type: :helper
+  # examples within a transaction, remove the following line or assign false
   # instead of true.
   config.use_transactional_fixtures = true
   # You can uncomment this line to turn off ActiveRecord support entirely.

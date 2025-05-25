@@ -7,17 +7,28 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456', role: "admin") if Rails.env.development?
+Chewy.strategy(:atomic) do
+  current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456')
 
-users = FactoryBot.create_list(:user, 10)
-events = FactoryBot.create_list(:event, 10, user: current_user)
-songs = FactoryBot.create_list(:song, 10, user: current_user)
+  puts "Populate Users".green
+  users = FactoryBot.create_list(:user, 10, :with_avatar)
 
-10.times do |i|
-  current_user_participant = FactoryBot.create(:event_participant, :organizer, user: current_user, event: events[i])
+  puts "Populate Events".green
+  events = FactoryBot.create_list(:event, 10, user: current_user)
 
-  10.times do |j|
-    FactoryBot.create(:event_participant, user: users[j], event: events[i])
-    FactoryBot.create(:event_song, event_participant: current_user_participant, event: events[i], song: songs[j], order: j+1)
+  puts "Populate Songs".green
+  songs = FactoryBot.create_list(:song, 10, user: current_user)
+
+  puts "Populate Participant, EventSongs and Comments".green
+  events.each do |event|
+    users.each do |user|
+      participant = FactoryBot.create(:event_participant, user: user, event: event)
+
+      FactoryBot.create(:comment, event: event, event_participant: participant)
+    end
+
+    songs.each_with_index do |song, j|
+      FactoryBot.create(:event_song, event_participant: event.event_participants.take, event: event, song: song, order: j + 1)
+    end
   end
 end

@@ -10,7 +10,7 @@
 
         <div class="song-title-rating-row">
           <div class="song-title"><%= @song.title %></div>
-          <div class="song-rating"><i class="fa-solid fa-star me-1"></i><%= @song.rating %></div>
+          <div class="song-rating"><i class="fa-solid fa-star me-1"></i><div id="rating-count"><%= @song.rating %></div></div>
         </div>
 
         <div class="song-author">Author: <%= @song.author %></div>
@@ -22,6 +22,8 @@
       <% end %>
 
     </div>
+
+      <%= render "ratings/partials/shared/star_rate", rating: @rating %>
 
     <div class="lyrics-section">
       <p class="lyrics-title">Lyrics</p>
