@@ -42,7 +42,12 @@
         <%= link_to "Events", events_path, class: "navbar-link" %>
         <%= link_to "Songs", songs_path, class: "navbar-link" %>
         <% if is_current_or_true_user_admin? %>
-          <%= render "layouts/partials/admin_dropdown" %>
+          <div>
+            <p class="navbar-link font-bold text-xl mt-3">Admin</p>
+            <%= link_to "Users", admin_users_path, class: "navbar-link" %>
+            <%= link_to "Events", admin_events_path, class: "navbar-link" %>
+            <%= link_to "Songs", admin_songs_path, class: "navbar-link" %>
+          </div>
         <% end %>
       </div>
     </div>

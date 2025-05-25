@@ -1,0 +1,9 @@
+@layer components {
+  .admin-container {
+    @apply flex flex-col md:flex-row-reverse justify-between mt-6;
+  }
+
+  .admin-created-by {
+    @apply flex flex-row items-center gap-3;
+  }
+}

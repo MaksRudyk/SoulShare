@@ -27,7 +27,7 @@
   }
 
   .song-card-inner {
-    @apply px-8 py-3 sm:px-10 text-pretty h-full flex flex-col justify-between;
+    @apply px-8 py-5 sm:px-10 text-pretty h-full flex flex-col justify-between;
   }
 
   .song-card-overlay {
@@ -37,37 +37,49 @@
   .song-details-row {
     @apply flex flex-row justify-between;
   }
-  
+
   .song-info-column {
     @apply flex flex-col;
   }
-  
+
   .song-title-rating-row {
     @apply flex flex-row items-center;
   }
-  
+
   .song-title {
     @apply text-2xl font-bold tracking-tight max-lg:text-center;
   }
-  
+
   .song-rating {
     @apply ms-5 text-gray-500 max-lg:text-center text-lg flex flex-row items-center;
   }
-  
+
   .song-author {
     @apply mt-2 text-gray-500 max-lg:text-center;
   }
-  
+
   .song-genre {
     @apply mt-2 text-gray-500 max-lg:text-center;
   }
-  
+
   .lyrics-section {
     @apply mx-5 text-center;
   }
-  
+
   .lyrics-title {
     @apply font-bold text-2xl mb-2;
+  }
+
+  .song-author {
+    @apply my-2 max-w-lg text-sm/6 text-gray-600 w-fit;
+  }
+
+  .rating-badge {
+    @apply px-2 py-1 text-white font-medium rounded-md text-center h-fit;
+  }
+
+  .song-title {
+    @apply text-lg font-medium tracking-tight;
   }
 
 }

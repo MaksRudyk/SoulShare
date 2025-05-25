@@ -19,6 +19,7 @@
 @import "./components/notifications.css";
 @import "./components/dialog.css";
 @import "./components/cards.css";
+@import "./components/admin.css";
 
 @theme {
   --color-text: #160f0c;

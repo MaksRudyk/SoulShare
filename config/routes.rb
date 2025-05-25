@@ -23,6 +23,7 @@ Rails.application.routes.draw do
     end
 
     resources :events
+    resources :songs
   end
 
   resources :events do
