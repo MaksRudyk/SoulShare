@@ -1,0 +1,21 @@
+<%= simple_form_for :event, url: events_path, method: :get, html: { class: "flex flex-row" } do |f| %>
+  <%= f.input :query,
+              input_html: { name: "query", value: params[:query], class: "text-field h-9" },
+              placeholder: "Search events...",
+              label: false,
+              wrapper_html: { class: "" } %>
+
+  <%= f.input :status_search,
+              collection: Event.statuses.keys,
+              label: false,
+              input_html: { name: "status_search", class: "select-menu-search" },
+              include_blank: "All statuses",
+              selected: params[:status_search].presence,
+              required: false,
+              wrapper_html: { class: "mx-3" } %>
+
+  <%= f.button :button,
+              class: "search-button" do %>
+    <i class="fa-solid fa-magnifying-glass"></i>
+  <% end %>
+<% end %>

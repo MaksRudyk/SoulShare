@@ -3,9 +3,8 @@ class EventsController < ApplicationController
   before_action :check_role, only: [ :edit, :update, :destroy ]
 
   def index
-    @events = collection
+    @events = EventsSearch.new(search_params, @events).search
   end
-
   def new
     @event = Event.new
   end
@@ -62,6 +61,10 @@ class EventsController < ApplicationController
 
   def resource
     collection.find(params[:id])
+  end
+
+  def search_params
+    params.permit(:query, :status_search)
   end
 
   def check_role

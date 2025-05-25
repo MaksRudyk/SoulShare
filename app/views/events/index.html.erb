@@ -8,8 +8,15 @@
     New event
   <% end %>
 </div>
+
+<div class="search-bar">
+  <%= render "events/partials/shared/event_search_form" %>
+
+  <div class="text-gray-500">
+    Found <%= pluralize(@events.count, "event") %>
+  </div>
+</div>
+
 <div id="events" class="event-grid">
-
   <%= render partial: 'events/partials/shared/event', collection: @events %>
-
 </div>
