@@ -8,7 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 Chewy.strategy(:atomic) do
-  current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456')
+  current_user = User.create!(email: 'user@example.com', name: "Username", password: '123456', password_confirmation: '123456', role: User::ADMIN)
 
   puts "Populate Users".green
   users = FactoryBot.create_list(:user, 10, :with_avatar)
@@ -21,6 +21,8 @@ Chewy.strategy(:atomic) do
 
   puts "Populate Participant, EventSongs and Comments".green
   events.each do |event|
+    FactoryBot.create(:event_participant, :organizer, user: current_user, event: event)
+
     users.each do |user|
       participant = FactoryBot.create(:event_participant, user: user, event: event)
 
