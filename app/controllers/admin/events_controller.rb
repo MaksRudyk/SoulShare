@@ -1,5 +1,10 @@
 class Admin::EventsController < EventsController
   before_action :require_admin
+  skip_before_action :check_role
+
+  def index
+    @events = collection
+  end
 
   def update
     @event = resource
