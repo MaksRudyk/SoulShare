@@ -1,4 +1,9 @@
 <%= simple_form_for(song, url: polymorphic_path(song)) do |f| %>
+  <% if song.persisted? %>
+    <%= f.input :cover_image, as: :file,
+                label_html: { class: "block font-medium text-sm/6" },
+                input_html: { class: "text-field" } %>
+  <% end %>
   <%= f.input :title,
               label_html: { class: "block font-medium text-sm/6" },
               input_html: { class: "text-field" } %>
