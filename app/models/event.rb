@@ -13,6 +13,13 @@ class Event < ApplicationRecord
   enum :status, draft: "draft", open: "open", canceled: "canceled"
   enum :mode, automatic: "automatic", controlled: "controlled"
 
+  scope :ordered, -> { order(starts_at: :desc) }
+  scope :upcoming, -> {
+    where("starts_at > ? AND status = ?", Time.current, statuses[:open])
+  }
+  scope :random, -> { order(Arel.sql("RANDOM()")) }
+  scope :published, -> { where.not(status: statuses[:draft]) }
+
   validates :title, presence: true, length: { in: 2..255 }
   validates :status, presence: true, inclusion: { in: statuses.keys }
   validates :mode, presence: true, inclusion: { in: modes.keys }
